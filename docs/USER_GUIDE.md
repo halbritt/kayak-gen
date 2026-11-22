@@ -265,6 +265,13 @@ is near zero; set `topsides.bilge_round_m` (for example `0.07`, or a
 `ramp` distribution with `forward: 0.07, aft: 0.0`) to fair the bilge
 across the waterline join and scale explicit `rocker` smoothly across the
 draft without shifting keel rocker or adding a forward keel groove.
+Where per-station section transitions still leave a longitudinal ripple or
+reversal along submerged waterlines (`waterline_hollow_max_deg` /
+`form.waterline_hollow_max_deg`), set `distribution_v2.surface_fairing`
+(for example `{"target_beam_m": 0.5005}`, or `{}` to hold the hull's own
+`0.1016 m` class waterline beam) to fit the keel-to-seam net jointly as one
+tensor-product cubic B-spline surface while preserving the stem tips, keel,
+and sheer seam (RFC 0091).
 
 In an active search, `form.*` metrics may be objectives when the spec
 sets `objectives_explicit_exploratory`. Per-load righting arms

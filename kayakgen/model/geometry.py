@@ -30,6 +30,7 @@ from kayakgen.model.distribution_v2 import (
     LongitudinalDistribution,
 )
 from kayakgen.model.hull import Hull
+from kayakgen.model.surface_fairing import cosine_station_grid, fit_half_surface, interp_linear_axis
 
 PartType = Literal["hull", "deck"]
 
@@ -773,6 +774,11 @@ def _solve_d3_banded(fid: np.ndarray, lw: np.ndarray, rhs: np.ndarray) -> np.nda
     return out
 
 
+_SURFACE_FAIRING_NET_CACHE: dict[
+    str, tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]
+] = {}
+
+
 def _resample_outline_by_turning(points: np.ndarray, n: int) -> np.ndarray:
     steps = np.diff(points, axis=0)
     length = np.concatenate(([0.0], np.cumsum(np.linalg.norm(steps, axis=1))))
@@ -821,6 +827,9 @@ class DistributionV2Geometry(HullGeometry):
         self.num_stations = self.NUM_STATIONS
         self.num_points = self.NUM_POINTS
         self._faired_cache: dict[float, tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
+        self._surface_fairing_cache: (
+            tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray] | None
+        ) = None
 
     # ----- coordinate helpers -----
 
@@ -880,6 +889,8 @@ class DistributionV2Geometry(HullGeometry):
         """Sample the starboard-quarter hull arc at ``x`` (Nx2 y/z)."""
 
         n_points = self.num_points if num_points is None else num_points
+        if self.spec.surface_fairing is not None:
+            return _resample_outline_by_turning(self._surface_faired_half_section(x)[0], n_points)
         if self._bilge_round_at(x) > 1e-4:
             return _resample_outline_by_turning(self._faired_half_section(x)[0], n_points)
         return self._raw_hull_quarter_section(x, n_points, rocker_smooth_weight=self._bilge_rocker_weight(x))
@@ -959,6 +970,11 @@ class DistributionV2Geometry(HullGeometry):
         flare = float(np.radians(self.spec.bow_flare_deg)) if x < 0.0 else 0.0
         exponent = 4.0 + 6.0 * flare
         topsides = self.spec.topsides
+        if self.spec.surface_fairing is not None:
+            if topsides is None:
+                _, up_f, _ = self._surface_faired_half_section(x)
+                return _resample_outline_by_turning(up_f[::-1], self.num_points)
+            return self._rounded_upper_quarter(x)
         if topsides is None:
             ys = np.linspace(0.0, half_b_safe, self.num_points)
             rel = ys / half_b_safe
@@ -1060,6 +1076,9 @@ class DistributionV2Geometry(HullGeometry):
         or with a rounded shoulder the middle of the blend.
         """
 
+        if self.spec.surface_fairing is not None:
+            _, up_fair, middle = self._surface_faired_half_section(x)
+            return up_fair, middle
         if self._bilge_round_at(x) > 1e-4:
             _, up_fair, middle = self._faired_half_section(x)
             return up_fair, middle
@@ -1196,6 +1215,116 @@ class DistributionV2Geometry(HullGeometry):
         self._faired_cache[key] = res
         return res
 
+    def _pre_surface_faired_section(self, x: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        if self._bilge_round_at(x) > 1e-4:
+            return self._faired_half_section(x)
+        lo = self._raw_hull_quarter_section(
+            x, self._TANGENT_SAMPLES, rocker_smooth_weight=self._bilge_rocker_weight(x)
+        )
+        up, mid = self._raw_upper_outline(x)
+        return lo, up, mid
+
+    def _ensure_surface_fairing_net(
+        self,
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        if self._surface_fairing_cache is not None:
+            return self._surface_fairing_cache
+        cache_key = self.hull.design_hash()
+        cached = _SURFACE_FAIRING_NET_CACHE.get(cache_key)
+        if cached is not None:
+            self._surface_fairing_cache = cached
+            return cached
+        sf = self.spec.surface_fairing
+        assert sf is not None
+        n_st, n_g = sf.fit_stations, sf.fit_half_girth_points
+        xs_net = cosine_station_grid(self.L, n_st)
+        seam_y = np.zeros(n_st)
+        seam_z = np.zeros(n_st)
+        keel_z = np.zeros(n_st)
+        half_rings: list[np.ndarray] = []
+        for i, x in enumerate(xs_net):
+            xc = float(np.clip(x, -0.5 * self.L + 1e-5, 0.5 * self.L - 1e-5))
+            lo, up, mid = self._pre_surface_faired_section(xc)
+            if self.spec.topsides is not None:
+                idx_mid = int(np.argmin(np.linalg.norm(up - mid, axis=1)))
+                stbd_low = np.vstack((lo, up[1 : idx_mid + 1]))
+            else:
+                stbd_low = lo
+            seg = np.concatenate(([0.0], np.cumsum(np.linalg.norm(np.diff(stbd_low, axis=0), axis=1))))
+            s_u = np.linspace(0.0, float(seg[-1]), n_g)
+            yh = np.interp(s_u, seg, stbd_low[:, 0])
+            zh = np.interp(s_u, seg, stbd_low[:, 1])
+            if i == 0 or i == n_st - 1:
+                yh[:] = 0.0
+            else:
+                yh[0] = 0.0
+            seam_y[i], seam_z[i], keel_z[i] = float(yh[-1]), float(zh[-1]), float(zh[0])
+            half_rings.append(np.column_stack((yh, zh)))
+        raw_net = np.asarray(half_rings, dtype=float)
+        beam_h = (float(keel_z.min()) + sf.beam_control_draft_m) if sf.beam_control_draft_m is not None else None
+        faired = fit_half_surface(
+            xs_net,
+            raw_net,
+            beam_h,
+            sf.target_beam_m,
+            longitudinal_spans=sf.longitudinal_spans,
+            transverse_spans=sf.transverse_spans,
+            end_preserve_m=sf.end_preserve_m,
+            end_blend_m=sf.end_blend_m,
+            boundary_preserve_frac=sf.boundary_preserve_frac,
+        )
+        if len(_SURFACE_FAIRING_NET_CACHE) >= 32:
+            _SURFACE_FAIRING_NET_CACHE.pop(next(iter(_SURFACE_FAIRING_NET_CACHE)))
+        _SURFACE_FAIRING_NET_CACHE[cache_key] = (xs_net, faired, seam_y, seam_z, keel_z)
+        self._surface_fairing_cache = _SURFACE_FAIRING_NET_CACHE[cache_key]
+        return self._surface_fairing_cache
+
+    def faired_hull_seam_net(
+        self, n_stations: int | None = None, n_half_girth: int | None = None
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        """Return ``(xs, half_rings, seam_y, seam_z, keel_z)`` on the whole-surface design net."""
+        if self.spec.surface_fairing is None:
+            raise ValueError("faired_hull_seam_net requires distribution_v2.surface_fairing to be set")
+        xs_net, half, seam_y, seam_z, keel_z = self._ensure_surface_fairing_net()
+        out_xs, out_half = xs_net.copy(), half.copy()
+        out_sy, out_sz, out_kz = seam_y.copy(), seam_z.copy(), keel_z.copy()
+        if n_stations is not None and n_stations != len(xs_net):
+            target = cosine_station_grid(self.L, n_stations)
+            out_sy, out_sz, out_kz = (np.interp(target, xs_net, v) for v in (seam_y, seam_z, keel_z))
+            out_half = interp_linear_axis(xs_net, out_half, target, axis=0)
+            out_xs = target
+        if n_half_girth is not None and n_half_girth != out_half.shape[1]:
+            g_src = np.linspace(0.0, 1.0, out_half.shape[1])
+            out_half = interp_linear_axis(g_src, out_half, np.linspace(0.0, 1.0, n_half_girth), axis=1)
+        return out_xs, out_half, out_sy, out_sz, out_kz
+    def _surface_faired_half_section(self, x: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        sf = self.spec.surface_fairing
+        assert sf is not None
+        if self._half_breadth_at(x) <= 1e-4 or (
+            sf.end_preserve_m > 1e-3 and abs(x) >= 0.5 * self.L - 1e-5
+        ):
+            return self._pre_surface_faired_section(x)
+        xs_net, faired_half, _, _, _ = self._ensure_surface_fairing_net()
+        pos = int(np.clip(np.searchsorted(xs_net, x), 1, len(xs_net) - 1))
+        w = float((x - xs_net[pos - 1]) / max(xs_net[pos] - xs_net[pos - 1], 1e-12))
+        stbd = (1.0 - w) * faired_half[pos - 1] + w * faired_half[pos]
+        stbd[0, 0] = 0.0
+        _, up_pre, mid_pre = self._pre_surface_faired_section(x)
+        if self.spec.topsides is None:
+            stbd[-1, 1] = 0.0
+            scale_y = float(stbd[-1, 0]) / max(float(up_pre[0, 0]), 1e-9)
+            up_out = np.column_stack((up_pre[:, 0] * scale_y, up_pre[:, 1]))
+            up_out[0] = stbd[-1]
+            up_out[-1, 0] = 0.0
+            return stbd, up_out, up_out[0].copy()
+        idx_mid = int(np.argmin(np.linalg.norm(up_pre - mid_pre, axis=1)))
+        comb = np.vstack((stbd, up_pre[idx_mid + 1 :]))
+        k_wl = int(np.clip(np.searchsorted(comb[:, 1], 0.0), 1, len(comb) - 2))
+        dz_w = float(comb[k_wl, 1] - comb[k_wl - 1, 1])
+        a_w = -float(comb[k_wl - 1, 1]) / dz_w if abs(dz_w) > 1e-12 else 0.0
+        pt_wl = np.array([float(comb[k_wl - 1, 0] + a_w * (comb[k_wl, 0] - comb[k_wl - 1, 0])), 0.0])
+        return np.vstack((comb[:k_wl], [pt_wl])), np.vstack(([pt_wl], comb[k_wl:])), stbd[-1].copy()
+
     def _rounded_upper_quarter(self, x: float) -> np.ndarray:
         """Mesh ring of the rounded upper outline, centreline to waterline edge.
 
@@ -1213,6 +1342,9 @@ class DistributionV2Geometry(HullGeometry):
         more closely than the mesh ring, for measures of local shape.
         """
 
+        if self.spec.surface_fairing is not None:
+            lo_fair, up_fair, _ = self._surface_faired_half_section(x)
+            return lo_fair, up_fair
         if self.spec.topsides is not None and self.spec.topsides.bilge_round_m is not None:
             lo_fair, up_fair, _ = self._faired_half_section(x)
             return lo_fair, up_fair
@@ -1334,6 +1466,16 @@ class DistributionV2Geometry(HullGeometry):
 
     def waterplane(self, n: int = 200) -> np.ndarray:
         xs = np.linspace(-self.L / 2.0, self.L / 2.0, n)
+        if self.spec.surface_fairing is not None:
+            half = np.array(
+                [
+                    0.0
+                    if self._half_breadth_at(float(x)) <= 1e-4
+                    else float(self._surface_faired_half_section(float(x))[0][-1, 0])
+                    for x in xs
+                ]
+            )
+            return np.column_stack((xs, half))
         if self.spec.topsides is not None and self.spec.topsides.bilge_round_m is not None:
             half = np.array(
                 [
@@ -1349,6 +1491,9 @@ class DistributionV2Geometry(HullGeometry):
 
     def keel_line(self, n: int = 200) -> np.ndarray:
         xs = np.linspace(-self.L / 2.0, self.L / 2.0, n)
+        if self.spec.surface_fairing is not None:
+            zs = np.array([float(self._surface_faired_half_section(float(x))[0][0, 1]) for x in xs])
+            return np.column_stack((xs, np.minimum(zs, 0.0)))
         if self.spec.topsides is not None and self.spec.topsides.bilge_round_m is not None:
             zs = np.array([float(self._faired_half_section(float(x))[0][0, 1]) for x in xs])
             return np.column_stack((xs, np.minimum(zs, 0.0)))
@@ -1375,6 +1520,8 @@ class DistributionV2Geometry(HullGeometry):
         for x in xs:
             half_b = self._half_breadth_at(float(x))
             if topsides is None:
+                if self.spec.surface_fairing is not None and half_b > 1e-4:
+                    half_b = float(self._surface_faired_half_section(float(x))[0][-1, 0])
                 rows.append((float(x), half_b, 0.0))
                 continue
             if topsides.shoulder_round_m is not None:
@@ -1409,7 +1556,11 @@ class DistributionV2Geometry(HullGeometry):
         if topsides is None:
             return False
         half_b = self._half_breadth_at(x)
-        if topsides.shoulder_round_m is not None or topsides.bilge_round_m is not None:
+        if (
+            topsides.shoulder_round_m is not None
+            or topsides.bilge_round_m is not None
+            or self.spec.surface_fairing is not None
+        ):
             # A rounded side is tumblehome only where nothing above the
             # waterline stands wider than the waterline.
             upper = self._upper_outline(x)[0]

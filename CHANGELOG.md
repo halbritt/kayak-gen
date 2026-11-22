@@ -6,6 +6,15 @@ Release notes for the kayakgen CLI, desktop and web frontends, and Python packag
 
 ### Added
 
+- RFC 0091: `distribution_v2.surface_fairing` (`SurfaceFairingSpec`) fits the
+  keel-to-seam hull and topsides net jointly on a pure-NumPy tensor-product
+  cubic B-spline with `C^2` stem and girth-boundary fades, locking the class
+  waterline beam at `beam_control_draft_m` (to `target_beam_m` or the unfaired
+  hull's own beam there) and exposing `faired_hull_seam_net` on
+  `DistributionV2Geometry`. `FormMetrics` adds `waterline_hollow_max_deg` and
+  `waterline_hollow_x_m` (`form.waterline_hollow_max_deg` in sweeps and active
+  searches) to detect outward chord-turn reversals on submerged waterlines.
+  Hulls without `surface_fairing` remain byte-identical.
 - `mise.toml` test tasks: `test` (focused pytest, selector required), `lint`,
   `test:fast` and `test:full` (the existing gate scripts, run through the
   host's `host:exec` for a deadline and child cleanup). `scripts/test-python.sh`

@@ -657,6 +657,7 @@ def _evaluate_candidate(
         summary["form.waterline_knuckle_max_deg"] = form.waterline_knuckle_max_deg
         summary["form.upper_hollow_max_deg"] = form.upper_hollow_max_deg
         summary["form.plan_hollow_max_deg"] = form.plan_hollow_max_deg
+        summary["form.waterline_hollow_max_deg"] = form.waterline_hollow_max_deg
     summary.update(load_case_gz_summary)
 
     return CandidateRecord(

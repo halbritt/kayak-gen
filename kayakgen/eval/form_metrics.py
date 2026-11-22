@@ -120,6 +120,8 @@ class FormMetrics(BaseModel):
     upper_hollow_x_m: float | None = None
     plan_hollow_max_deg: float | None = Field(default=None, ge=0.0)
     plan_hollow_x_m: float | None = None
+    waterline_hollow_max_deg: float | None = Field(default=None, ge=0.0)
+    waterline_hollow_x_m: float | None = None
     method: Literal["section_envelope_v1"] = "section_envelope_v1"
     notes: list[str] = Field(default_factory=list)
 
@@ -328,6 +330,47 @@ def _plan_hollow(
     return float(turn[outboard].sum()), float(points[1:-1][worst, 0])
 
 
+def _waterline_hollow(
+    xs: np.ndarray,
+    station_rings: list[list[np.ndarray]],
+    keel_min_z: float,
+    class_draft_m: float,
+    span_xi: float,
+) -> tuple[float, float]:
+    """Largest outward chord turn (deg) across 50 mm spans on 0.50..1.00 class-draft waterlines."""
+
+    if xs.shape[0] < 11:
+        return 0.0, 0.0
+    half_length = float(max(abs(xs[0]), abs(xs[-1])))
+    dx = float(xs[1] - xs[0])
+    h_step = max(1, round(0.05 / max(dx, 1e-9)))
+    best_deg, best_x = 0.0, 0.0
+    body_xi = min(span_xi, 0.82)
+    for frac in (0.60, 0.75, 0.90, 1.00):
+        z = keel_min_z + frac * class_draft_m
+        yb = np.array([_half_breadth_at_height(rings, z) for rings in station_rings])
+        wet = np.flatnonzero(yb > 1e-5)
+        margin = 2 * h_step
+        if wet.size < 2 * margin + 2 * h_step + 3:
+            continue
+        yw = yb[wet[0] + margin : wet[-1] - margin + 1]
+        xw = xs[wet[0] + margin : wet[-1] - margin + 1]
+        if len(yw) < 2 * h_step + 1:
+            continue
+        ang = np.arctan2(yw[h_step:] - yw[:-h_step], h_step * dx)
+        trn = np.degrees(ang[h_step:] - ang[:-h_step])
+        xc = xw[h_step:-h_step]
+        valid = np.abs(xc) <= body_xi * half_length
+        if not np.any(valid):
+            continue
+        trn_v, xc_v = trn[valid], xc[valid]
+        pk = int(np.argmax(trn_v))
+        if trn_v[pk] > best_deg and trn_v[pk] > 1e-6:
+            best_deg = float(trn_v[pk])
+            best_x = float(xc_v[pk])
+    return best_deg, best_x
+
+
 def evaluate_form_metrics(
     hull: Hull,
     *,
@@ -440,8 +483,10 @@ def evaluate_form_metrics(
     # geometry that can give the true outline is measured on that.
     fine_outline = getattr(geom, "half_section_outline", None)
     hollow_deg, hollow_x = 0.0, 0.0
+    wl_rings: list[list[np.ndarray]] = []
     for x, h, d in zip(xs, hull_rings, deck_rings):
         if abs(float(x)) > knuckle_span_xi * half_length:
+            wl_rings.append([h, d])
             continue
         if callable(fine_outline):
             lower, above_joint = fine_outline(float(x))
@@ -450,7 +495,9 @@ def evaluate_form_metrics(
         elif h.shape[0] >= 3 and d.shape[0] >= 3:
             lower, above_joint = h[h.shape[0] // 2 :], d[d.shape[0] // 2 :][::-1]
         else:
+            wl_rings.append([h, d])
             continue
+        wl_rings.append([lower, above_joint])
         at_joint, above, height = _outline_knuckles(lower, above_joint, float(knuckle_probe_m))
         hollow = _outline_hollow(lower, above_joint)
         if hollow > hollow_deg:
@@ -461,6 +508,9 @@ def evaluate_form_metrics(
             knuckle_deg, knuckle_x, knuckle_z = above, float(x), height
 
     plan_hollow_deg, plan_hollow_x = _plan_hollow(xs, 0.5 * overall, float(knuckle_span_xi))
+    wl_hollow_deg, wl_hollow_x = _waterline_hollow(
+        xs, wl_rings, float(keel_z.min()), float(class_ratio_draft_m), float(knuckle_span_xi)
+    )
 
     return FormMetrics(
         class_ratio_draft_m=float(class_ratio_draft_m),
@@ -495,5 +545,7 @@ def evaluate_form_metrics(
         upper_hollow_x_m=hollow_x,
         plan_hollow_max_deg=plan_hollow_deg,
         plan_hollow_x_m=plan_hollow_x,
+        waterline_hollow_max_deg=wl_hollow_deg,
+        waterline_hollow_x_m=wl_hollow_x,
         notes=notes,
     )

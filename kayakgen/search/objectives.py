@@ -368,6 +368,18 @@ OBJECTIVE_METADATA: dict[str, ObjectiveMetadata] = {
         availability_conditions=["form_metrics_evaluator_ran"],
         default_objective_eligible=False,
     ),
+    "form.waterline_hollow_max_deg": ObjectiveMetadata(
+        metric="form.waterline_hollow_max_deg",
+        label="Outward turn in submerged waterlines",
+        unit="deg",
+        direction="min",
+        source_evaluator="form",
+        availability_rule="present when form metrics evaluator runs",
+        role="explicit_exploratory",
+        display_format="{value:.2f}",
+        availability_conditions=["form_metrics_evaluator_ran"],
+        default_objective_eligible=False,
+    ),
     "form.max_overall_beam_m": ObjectiveMetadata(
         metric="form.max_overall_beam_m",
         label="Maximum overall beam",

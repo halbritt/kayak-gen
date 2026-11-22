@@ -310,3 +310,13 @@ against its retained evidence packet and the installed Pincite classifier.
 An **attribution correction** is a separate record that preserves a refused
 original and identifies where a removed citation was served or why it was
 withdrawn. It creates no runtime verification or acceptance evidence.
+
+## Whole-surface fairing
+
+**SurfaceFairingSpec** (`surface_fairing`, RFC 0091): optional `distribution_v2`
+value object configuring whole-surface tensor-product cubic B-spline fairing from
+keel to sheer/shoulder seam with quintic stem/boundary fades and optional
+class-draft breadth locking (`beam_control_draft_m`, `target_beam_m`).
+**Waterline hollow** (`waterline_hollow_max_deg`, `form.waterline_hollow_max_deg`):
+largest outward signed chord turn across `~50 mm` spans on `0.50..1.00`
+class-draft waterlines within `knuckle_span_xi` (`0` when convex).

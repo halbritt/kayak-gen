@@ -9,6 +9,7 @@ from kayakgen.model.distribution_v2 import (
     LongitudinalDistribution,
     PolynomialDistribution,
     RampDistribution,
+    SurfaceFairingSpec,
     UniformDistribution,
 )
 from kayakgen.model.geometry import (
@@ -41,6 +42,7 @@ __all__ = [
     "PolynomialDistribution",
     "RampDistribution",
     "Range",
+    "SurfaceFairingSpec",
     "UniformDistribution",
     "design_advisory",
     "design_warning_messages",

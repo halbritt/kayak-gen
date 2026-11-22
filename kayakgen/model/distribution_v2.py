@@ -427,6 +427,36 @@ class TopsidesSpec(BaseModel):
         return data
 
 
+class SurfaceFairingSpec(BaseModel):
+    """Whole-surface tensor-product cubic B-spline hull fairing (RFC 0091).
+
+    Fits the keel-to-seam hull and topsides net jointly across longitudinal
+    stations and normalized girth while preserving stem tips, keel depth and
+    tangent, and the upper seam boundary. When ``beam_control_draft_m`` is set,
+    one symmetric breadth mode locks the class waterline beam at that height
+    above the lowest keel point (to ``target_beam_m`` when given, or to the
+    unfaired hull's own beam at that height otherwise).
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    longitudinal_spans: int = Field(default=12, ge=4, le=64)
+    transverse_spans: int = Field(default=22, ge=6, le=96)
+    fit_stations: int = Field(default=441, ge=41, le=2001)
+    fit_half_girth_points: int = Field(default=129, ge=17, le=513)
+    end_preserve_m: float = Field(default=0.25, ge=0.0, le=1.5, allow_inf_nan=False)
+    end_blend_m: float = Field(default=0.35, gt=0.0, le=2.0, allow_inf_nan=False)
+    boundary_preserve_frac: float = Field(default=0.12, gt=0.0, lt=0.45, allow_inf_nan=False)
+    beam_control_draft_m: float | None = Field(default=0.1016, gt=0.0, le=1.0, allow_inf_nan=False)
+    target_beam_m: float | None = Field(default=None, gt=0.0, le=2.0, allow_inf_nan=False)
+
+    @model_validator(mode="after")
+    def _check_beam_control(self) -> "SurfaceFairingSpec":
+        if self.target_beam_m is not None and self.beam_control_draft_m is None:
+            raise ValueError("target_beam_m requires beam_control_draft_m to be set")
+        return self
+
+
 class DistributionV2Spec(BaseModel):
     """Explicit-distribution geometry payload (RFC 0048).
 
@@ -506,6 +536,11 @@ class DistributionV2Spec(BaseModel):
     # flare from the stage 1 curve at 1 down to vertical at 2. Omitted
     # while unset.
     section_side_exponent: Union[float, LongitudinalDistribution, None] = None
+
+    # RFC 0091. Optional whole-surface cubic B-spline fairing from keel to
+    # sheer/shoulder seam; omitted from serialized output while unset so all
+    # existing records and identities stay byte-identical.
+    surface_fairing: SurfaceFairingSpec | None = None
 
     @model_validator(mode="after")
     def _check_sheer_plan_against_waterline(self) -> "DistributionV2Spec":
@@ -588,4 +623,6 @@ class DistributionV2Spec(BaseModel):
                 data.pop("section_exponent", None)
             if self.section_side_exponent is None:
                 data.pop("section_side_exponent", None)
+            if self.surface_fairing is None:
+                data.pop("surface_fairing", None)
         return data

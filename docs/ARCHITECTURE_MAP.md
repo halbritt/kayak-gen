@@ -107,6 +107,7 @@ kayakgen/
 │   ├── classes.py               KayakClass, CLASSES, class lookup helpers
 │   ├── geometry.py              HullGeometry + section_for_closed_body
 │   ├── hull.py
+│   ├── surface_fairing.py       RFC 0091 pure-NumPy whole-surface B-spline fit
 │   └── distribution_v2.py       RFC 0048 LongitudinalDistribution +
 │                                 DistributionV2Spec (6 cross-section families)
 ├── search/                   # Sweep + compare + Pareto + active search

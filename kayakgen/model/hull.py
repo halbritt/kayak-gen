@@ -113,6 +113,11 @@ class Hull(BaseModel):
                     "geometry_kind='distribution_v2' refuses non-default bow_rake / "
                     "stern_rake; rake is reported but does not drive the V2 loft"
                 )
+            sf = self.distribution_v2.surface_fairing
+            if sf is not None and 2.0 * (sf.end_preserve_m + sf.end_blend_m) >= self.length_m:
+                raise ValueError(
+                    "surface_fairing end_preserve_m + end_blend_m on both ends must be less than length_m"
+                )
         return self
 
     def record_hash(self) -> str:
