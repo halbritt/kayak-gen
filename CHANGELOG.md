@@ -10,11 +10,12 @@ Release notes for the kayakgen CLI, desktop and web frontends, and Python packag
   `test:fast` and `test:full` (the existing gate scripts, run through the
   host's `host:exec` for a deadline and child cleanup). `scripts/test-python.sh`
   finds the interpreter, including from a linked worktree.
-- RFC 0089 stage 9: `topsides.bilge_round_m` (above `0` to `0.2` m) fairs the
-  submerged bilge and design-waterline join into the lower topside strip with a
+- RFC 0089 stage 9: `topsides.bilge_round_m` (scalar in `(0, 0.2]` m or
+  `LongitudinalDistribution` in `[0, 0.2]` m) fairs the submerged bilge and
+  design-waterline join into the lower topside strip with a keel-pinned,
   `C^2`-clamped `D^3` batten and scales explicit `rocker` vertically across the
-  draft so `round` sections pick up no forward keel groove. Hulls without the
-  field remain byte-identical.
+  draft so `round` sections keep their keel rocker line and pick up no forward
+  keel groove. Hulls without the field remain byte-identical.
 - RFC 0089 stage 8: `FormMetrics` adds `plan_hollow_max_deg` and
   `plan_hollow_x_m`, summing degrees the starboard overall plan outline turns
   outboard from bow to stern within `knuckle_span_xi` (`0` for a convex plan

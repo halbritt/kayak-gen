@@ -261,9 +261,10 @@ and `form.max_overall_beam_m` bounds the true maximum beam.
 When an upright forward `round` section (`section_side_exponent >= 2`)
 meets the topside strip vertically, the curvature jump at `z = 0` can
 still shade as a submerged bilge ridge even when `waterline_knuckle_max_deg`
-is near zero; set `topsides.bilge_round_m` (for example `0.08`) to fair
-the bilge across the waterline join and scale explicit `rocker` smoothly
-across the draft without a forward keel groove.
+is near zero; set `topsides.bilge_round_m` (for example `0.07`, or a
+`ramp` distribution with `forward: 0.07, aft: 0.0`) to fair the bilge
+across the waterline join and scale explicit `rocker` smoothly across the
+draft without shifting keel rocker or adding a forward keel groove.
 
 In an active search, `form.*` metrics may be objectives when the spec
 sets `objectives_explicit_exploratory`. Per-load righting arms

@@ -30,11 +30,18 @@ FIXTURE = Path(__file__).parent / "fixtures" / "hulls" / "needle18-v2.json"
 STATIONS = (-0.75, -0.45, -0.2, 0.0, 0.35, 0.7)
 
 
-def _chined_forward_hull(bilge_round_m: float | None = None) -> Hull:
+def _chined_forward_hull(bilge_round_m: object = None) -> Hull:
     payload = Hull.model_validate_json(FIXTURE.read_text()).model_dump()
     v2 = payload["distribution_v2"]
     v2["rocker"] = {"schema_version": "1", "kind": "polynomial", "coefficients": [0.0, 0.0, 0.012]}
-    v2["section_side_exponent"] = {"schema_version": "1", "kind": "ramp", "forward": 2.0, "aft": 1.2}
+    v2["section_side_exponent"] = {
+        "schema_version": "1",
+        "kind": "ramp",
+        "forward": 2.0,
+        "aft": 1.0,
+        "forward_xi": -0.28,
+        "aft_xi": 0.15,
+    }
     topsides: dict[str, object] = {
         "sheer_beam_ratio": 0.85,
         "sheer_height_frac": 0.75,
@@ -170,3 +177,41 @@ def test_bilge_round_preserves_unrounded_sheer_corner_and_supports_active_search
     complete = [c for c in run_payload["candidates"] if c["status"] == "complete"]
     assert len(complete) == 3
     assert len({c["parameters"][key] for c in complete}) > 1
+
+
+def test_bilge_round_pins_keel_rocker_and_accepts_longitudinal_ramp() -> None:
+    unfaired = _chined_forward_hull()
+    scalar_faired = _chined_forward_hull(bilge_round_m=0.075)
+    ramped = _chined_forward_hull(
+        bilge_round_m={
+            "schema_version": "1",
+            "kind": "ramp",
+            "forward": 0.075,
+            "aft": 0.0,
+            "forward_xi": -0.35,
+            "aft_xi": 0.10,
+        }
+    )
+    g0 = unfaired.to_geometry()
+    gs = scalar_faired.to_geometry()
+    gr = ramped.to_geometry()
+
+    np.testing.assert_allclose(gs.keel_line(41)[:, 1], g0.keel_line(41)[:, 1], atol=1e-12)
+    np.testing.assert_allclose(gr.keel_line(41)[:, 1], g0.keel_line(41)[:, 1], atol=1e-12)
+    for frac in (-0.45, -0.35, 0.0, 0.35, 0.45):
+        x = frac * unfaired.length_m
+        assert gs.half_section_outline(x)[0][0, 1] == pytest.approx(
+            g0.half_section_outline(x)[0][0, 1], abs=1e-12
+        )
+
+    x_aft = 0.35 * unfaired.length_m
+    lo0, up0 = g0.half_section_outline(x_aft)
+    lor, upr = gr.half_section_outline(x_aft)
+    np.testing.assert_allclose(lor, lo0, atol=1e-12)
+    np.testing.assert_allclose(upr, up0, atol=1e-12)
+    for bad_ramp in (
+        {"schema_version": "1", "kind": "ramp", "forward": 0.0, "aft": 0.0},
+        {"schema_version": "1", "kind": "ramp", "forward": -0.02, "aft": 0.05},
+    ):
+        with pytest.raises(ValidationError):
+            _chined_forward_hull(bilge_round_m=bad_ramp)

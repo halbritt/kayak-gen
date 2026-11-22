@@ -859,18 +859,33 @@ class DistributionV2Geometry(HullGeometry):
         value = _sample_scalar_or_distribution(self.spec.chine_radius_m, xi)
         return float(max(value, 0.0))
 
+    def _bilge_round_at(self, x: float) -> float:
+        topsides = self.spec.topsides
+        if topsides is None or topsides.bilge_round_m is None:
+            return 0.0
+        return topsides.sample_bilge_round_m(self._xi_for_x(x))
+
+    def _bilge_rocker_weight(self, x: float) -> float:
+        topsides = self.spec.topsides
+        if topsides is None or topsides.bilge_round_m is None:
+            return 0.0
+        if isinstance(topsides.bilge_round_m, (int, float)):
+            return 1.0
+        peak = topsides.max_bilge_round_m()
+        return float(np.clip(self._bilge_round_at(x) / max(peak, 1e-9), 0.0, 1.0))
+
     # ----- canonical body construction -----
 
     def _hull_quarter_section(self, x: float, num_points: int | None = None) -> np.ndarray:
         """Sample the starboard-quarter hull arc at ``x`` (Nx2 y/z)."""
 
         n_points = self.num_points if num_points is None else num_points
-        if self.spec.topsides is not None and self.spec.topsides.bilge_round_m is not None:
+        if self._bilge_round_at(x) > 1e-4:
             return _resample_outline_by_turning(self._faired_half_section(x)[0], n_points)
-        return self._raw_hull_quarter_section(x, n_points)
+        return self._raw_hull_quarter_section(x, n_points, rocker_smooth_weight=self._bilge_rocker_weight(x))
 
     def _raw_hull_quarter_section(
-        self, x: float, num_points: int | None = None, *, smooth_rocker: bool = False
+        self, x: float, num_points: int | None = None, *, rocker_smooth_weight: float = 0.0
     ) -> np.ndarray:
         n_points = self.num_points if num_points is None else num_points
 
@@ -921,20 +936,16 @@ class DistributionV2Geometry(HullGeometry):
             )
         if rocker != 0.0:
             arc = arc.copy()
-            if smooth_rocker:
+            ys = arc[:, 0]
+            y_max = float(max(ys.max(), 1e-9))
+            z_lin = np.minimum(arc[:, 1] + rocker * (1.0 - ys / y_max), 0.0)
+            if rocker_smooth_weight > 0.0:
                 scale = max(draft_safe - rocker, 1e-4) / draft_safe
-                arc[:, 1] = np.minimum(arc[:, 1] * scale, 0.0)
-                arc[-1, 1] = 0.0
+                z_sm = np.minimum(arc[:, 1] * scale, 0.0)
+                z_sm[-1] = 0.0
+                arc[:, 1] = (1.0 - rocker_smooth_weight) * z_lin + rocker_smooth_weight * z_sm
             else:
-                # The explicit rocker shifts only the keel: linearly
-                # attenuate the lift from full at y = 0 to zero at the
-                # gunwale so the waterline ring count and gunwale z stay
-                # invariant across stations.
-                ys = arc[:, 0]
-                y_max = float(max(ys.max(), 1e-9))
-                attenuation = 1.0 - ys / y_max
-                lift = rocker * attenuation
-                arc[:, 1] = np.minimum(arc[:, 1] + lift, 0.0)
+                arc[:, 1] = z_lin
         return arc
 
     def _deck_quarter_section(self, x: float) -> np.ndarray:
@@ -954,7 +965,7 @@ class DistributionV2Geometry(HullGeometry):
             z = freeboard_safe * (1.0 - rel**exponent)
             return np.column_stack((ys, z))
 
-        if topsides.shoulder_round_m is not None or topsides.bilge_round_m is not None:
+        if topsides.shoulder_round_m is not None or self._bilge_round_at(x) > 1e-4:
             return self._rounded_upper_quarter(x)
 
         # RFC 0088: the upper arc runs centreline -> sheer over the deck,
@@ -1049,7 +1060,7 @@ class DistributionV2Geometry(HullGeometry):
         or with a rounded shoulder the middle of the blend.
         """
 
-        if self.spec.topsides is not None and self.spec.topsides.bilge_round_m is not None:
+        if self._bilge_round_at(x) > 1e-4:
             _, up_fair, middle = self._faired_half_section(x)
             return up_fair, middle
         return self._raw_upper_outline(x)
@@ -1123,33 +1134,37 @@ class DistributionV2Geometry(HullGeometry):
         return points, blend[self._BLEND_SAMPLES // 2].copy()
 
     def _faired_half_section(self, x: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-        """Symmetric D3 minimum-curvature-variation batten fairing across keel and bilge."""
+        """Two-sided C2-clamped D3 bilge fairing with invariant keel depth."""
 
         key = float(x)
         cached = self._faired_cache.get(key)
         if cached is not None:
             return cached
-        topsides = self.spec.topsides
-        assert topsides is not None and topsides.bilge_round_m is not None
-        span_m = float(topsides.bilge_round_m)
-        lo = self._raw_hull_quarter_section(key, self._TANGENT_SAMPLES, smooth_rocker=True)
+        span_m = self._bilge_round_at(key)
+        w_rk = self._bilge_rocker_weight(key)
+        lo = self._raw_hull_quarter_section(key, self._TANGENT_SAMPLES, rocker_smooth_weight=w_rk)
         up, middle = self._raw_upper_outline(key)
+        if span_m <= 1e-4:
+            res = (lo, up, middle)
+            self._faired_cache[key] = res
+            return res
         comb = np.vstack((lo, up[1:]))
         s_all = _arc_length(comb)
         s_wl = float(_arc_length(lo)[-1])
         s_sheer = s_wl + float(np.linalg.norm(middle - up[0]))
         reach_up = min(
-            1.6 * span_m,
-            0.72 * max(s_sheer - s_wl, 0.0),
+            1.5 * span_m,
+            0.68 * max(s_sheer - s_wl, 0.0),
+            0.085,
             float(s_all[-1] - s_wl) - 1e-4,
         )
-        if s_wl < 0.004 or reach_up < 0.004:
+        if s_wl < 0.003 or reach_up < 0.003:
             res = (lo, up, middle)
             self._faired_cache[key] = res
             return res
 
         s_end = s_wl + reach_up
-        i_lock = int(np.searchsorted(s_all, s_end))
+        i_hi = int(np.searchsorted(s_all, s_end))
         n = 193
         sg = np.linspace(0.0, s_end, n)
         ds = sg[1] - sg[0]
@@ -1159,22 +1174,20 @@ class DistributionV2Geometry(HullGeometry):
         zm = np.r_[z0[:0:-1], z0]
         sm = np.r_[-sg[:0:-1], sg]
         m = len(ym)
-        eff_span = min(span_m, 0.45 * s_end)
+        eff_span = min(span_m, 0.44 * s_wl)
         lam = ((eff_span / ds) ** 6) * 0.015
-        u_ramp = np.clip(
-            (np.abs(sm) - (s_wl + 0.30 * reach_up)) / max(0.70 * reach_up, 1e-6),
-            0.0,
-            1.0,
-        )
-        fid = 1.0 + 400.0 * (u_ramp**5)
+        u_up = np.clip((np.abs(sm) - (s_wl + 0.30 * reach_up)) / max(0.70 * reach_up, 1e-6), 0.0, 1.0)
+        s_floor = max(s_wl - 1.5 * span_m, 0.0)
+        u_dn = np.clip((s_floor - np.abs(sm)) / max(s_floor, 1e-6), 0.0, 1.0) if s_floor > 0.01 else 0.0
+        fid = 1.0 + 400.0 * (u_up**5) + 25.0 * (u_dn**4)
         fid[:3] = fid[-3:] = 1e8
-        rhs = np.column_stack((fid * ym, fid * zm))
-        sol = _solve_d3_banded(fid, np.full(m - 3, lam), rhs)[n - 1 :]
-        yf, zf = sol[:, 0], sol[:, 1]
-        yf[0] = 0.0
+        fid[n - 1] = 1e8
+        sol = _solve_d3_banded(fid, np.full(m - 3, lam), np.column_stack((fid * ym, fid * zm)))[n - 1 :]
+        yf, zf = sol[:, 0].copy(), sol[:, 1].copy()
+        yf[0], zf[0] = 0.0, z0[0]
         yf[-3:], zf[-3:] = y0[-3:], z0[-3:]
+        faired = np.vstack((np.column_stack((yf, zf)), comb[i_hi + 1 :]))
 
-        faired = np.vstack((np.column_stack((yf, zf)), comb[i_lock + 1 :]))
         k_wl = int(np.clip(np.searchsorted(faired[:, 1], 0.0), 1, len(faired) - 2))
         dz_w = float(faired[k_wl, 1] - faired[k_wl - 1, 1])
         a_w = -float(faired[k_wl - 1, 1]) / dz_w if abs(dz_w) > 1e-12 else 0.0
@@ -1234,8 +1247,9 @@ class DistributionV2Geometry(HullGeometry):
         quadrant; a degenerate arc reads as vertical.
         """
 
-        smooth = self.spec.topsides is not None and self.spec.topsides.bilge_round_m is not None
-        arc = self._raw_hull_quarter_section(x, self._TANGENT_SAMPLES, smooth_rocker=smooth)
+        arc = self._raw_hull_quarter_section(
+            x, self._TANGENT_SAMPLES, rocker_smooth_weight=self._bilge_rocker_weight(x)
+        )
         edge = arc[-1]
         span = float(max(np.ptp(arc[:, 0]), np.ptp(arc[:, 1]), 1e-12))
         for point in arc[-2::-1]:

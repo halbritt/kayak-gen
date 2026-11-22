@@ -305,8 +305,10 @@ class TopsidesSpec(BaseModel):
     distance shortens by itself where the section is small.
 
     ``bilge_round_m`` (RFC 0089 stage 9) fairs the submerged bilge and
-    waterline join across the stated span while scaling explicit rocker
-    smoothly across the draft so round sections pick up no keel groove.
+    waterline join across the stated span (scalar or
+    :class:`LongitudinalDistribution`) while scaling explicit rocker
+    smoothly across the draft so round sections pick up no keel groove
+    and keel depth stays invariant.
 
     The RFC 0089 fields are omitted from serialized output while unset.
     """
@@ -320,9 +322,7 @@ class TopsidesSpec(BaseModel):
     shoulder_round_m: float | None = Field(
         default=None, gt=0.0, le=SHOULDER_ROUND_MAX_M, allow_inf_nan=False
     )
-    bilge_round_m: float | None = Field(
-        default=None, gt=0.0, le=BILGE_ROUND_MAX_M, allow_inf_nan=False
-    )
+    bilge_round_m: Union[float, LongitudinalDistribution, None] = None
 
     @model_validator(mode="after")
     def _check_ranges(self) -> "TopsidesSpec":
@@ -354,6 +354,19 @@ class TopsidesSpec(BaseModel):
                     "deck_crown_exponent must stay within "
                     f"[{DECK_CROWN_EXPONENT_MIN}, {DECK_CROWN_EXPONENT_MAX}] along the hull"
                 )
+        if self.bilge_round_m is not None:
+            if isinstance(self.bilge_round_m, (int, float)):
+                val = float(self.bilge_round_m)
+                if not np.isfinite(val) or val <= 0.0 or val > BILGE_ROUND_MAX_M:
+                    raise ValueError(f"bilge_round_m must be finite and in (0, {BILGE_ROUND_MAX_M}]")
+            else:
+                bilge = _sample_scalar_or_longitudinal(self.bilge_round_m, _TOPSIDES_VALIDATION_XI)
+                if not np.isfinite(bilge).all():
+                    raise ValueError("bilge_round_m must be finite")
+                if bilge.min() < 0.0 or bilge.max() > BILGE_ROUND_MAX_M or bilge.max() <= 0.0:
+                    raise ValueError(
+                        f"bilge_round_m distribution must stay in [0, {BILGE_ROUND_MAX_M}] with positive peak"
+                    )
         return self
 
     def sample_sheer_beam_ratio(self, xi: float) -> float:
@@ -384,6 +397,20 @@ class TopsidesSpec(BaseModel):
             return None
         value = float(_sample_scalar_or_longitudinal(self.deck_crown_exponent, xi)[0])
         return float(min(max(value, DECK_CROWN_EXPONENT_MIN), DECK_CROWN_EXPONENT_MAX))
+
+    def sample_bilge_round_m(self, xi: float) -> float:
+        if self.bilge_round_m is None:
+            return 0.0
+        value = float(_sample_scalar_or_longitudinal(self.bilge_round_m, xi)[0])
+        return float(min(max(value, 0.0), BILGE_ROUND_MAX_M))
+
+    def max_bilge_round_m(self) -> float:
+        if self.bilge_round_m is None:
+            return 0.0
+        if isinstance(self.bilge_round_m, (int, float)):
+            return float(self.bilge_round_m)
+        vals = _sample_scalar_or_longitudinal(self.bilge_round_m, _TOPSIDES_VALIDATION_XI)
+        return float(min(max(float(vals.max()), 0.0), BILGE_ROUND_MAX_M))
 
     @model_serializer(mode="wrap")
     def _omit_unset_rfc0089_fields(self, handler):  # type: ignore[no-untyped-def]

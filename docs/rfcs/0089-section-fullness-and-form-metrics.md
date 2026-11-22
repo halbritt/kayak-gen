@@ -584,16 +584,24 @@ the same stations, linearly attenuating explicit `rocker` by `1 - y / y_max`
 gave `dz / dy = -rocker / y_max` at `y = 0`, indenting a flat-keel `round`
 section into a shallow W-groove where rocker rises toward the stems.
 
-`TopsidesSpec.bilge_round_m` (above 0, at most 0.2 m, scalar, omitted from
-output while unset) fairs across both features:
+`TopsidesSpec.bilge_round_m` (above 0 to 0.2 m as a scalar, or 0 to 0.2 m
+with a positive peak as a `LongitudinalDistribution`, omitted from output
+while unset) fairs across both features without shifting keel rocker:
 
 - Explicit `rocker` scales the raw lower arc vertically by
-  `(draft - rocker) / draft` instead of tilting the floor with `1 - y / y_max`,
-  keeping `dz / dy = 0` at the keel of a `round` section.
+  `(draft - rocker) / draft` (blended smoothly with `bilge_round_m` when
+  longitudinal) instead of tilting the floor with `1 - y / y_max`, keeping
+  `dz / dy = 0` at the keel of a `round` section.
 - The combined lower arc and lower topside strip up to
-  `s_wl + min(1.6 * bilge_round_m, 0.72 * (s_sheer - s_wl))` are mirrored
+  `s_wl + min(1.5 * bilge_round_m, 0.70 * (s_sheer - s_wl))` are mirrored
   across `y = 0` and solved as a minimum-curvature-variation (`D^3`) batten
-  with `C^2` clamping into the upper topside strip below the sheer shoulder.
+  whose span is bounded by `0.44 * s_wl`, with the keel depth `(0, z_keel)`
+  pinned and `C^2` clamping into the upper topside strip below the sheer
+  shoulder. Pinning the keel and scaling the span with `s_wl` keeps the keel
+  rocker line and waterline length invariant at the stems, and a
+  `RampDistribution` (`forward > 0, aft = 0`) lets a hull with upright
+  forward sides and flared aft sides fair the forebody bilge while leaving
+  the midship and aft sections unchanged.
 - The faired half-section is split back at `z = 0` so hull and deck rings still
   join on the design waterline, `waterplane` and `keel_line` read the faired
   section, and existing hulls without `bilge_round_m` remain unchanged, byte
