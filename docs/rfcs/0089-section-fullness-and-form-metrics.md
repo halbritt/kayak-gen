@@ -1,6 +1,6 @@
 # RFC 0089: Section fullness, form metrics and multi-load righting arms
 
-Status: landed stages 1 to 8 (section exponent, form metrics, load-case GZ table; tumblehome, sheer plan, deck crown, search admission; foot room; section knuckles; rounded shoulder; upright section sides; longitudinal ramp; plan-outline hollow)
+Status: landed stages 1 to 9 (section exponent, form metrics, load-case GZ table; tumblehome, sheer plan, deck crown, search admission; foot room; section knuckles; rounded shoulder; upright section sides; longitudinal ramp; plan-outline hollow; bilge round)
 Date: 2026-11-11
 Context: RFC 0048 (`distribution_v2`), RFC 0088 (topsides), RFC 0043
 (high-angle GZ), RFC 0053 (turning metrics), RFC 0049/0068 (identity);
@@ -570,15 +570,46 @@ view, and `max_overall_beam_m` was not exposed to sweeps or searches.
 
 Tests: `tests/test_rfc0089_plan_fairness.py`.
 
+## Stage 9: bilge fairing
+
+Upright forward `round` sections (`section_side_exponent >= 2`) meet the
+design waterline vertically with finite curvature (`b / d^2`, around 18 to
+21 m^-1 on a 2:1 quarter-ellipse), while the `TopsidesSpec` quadratic strip
+leaves `z = 0` along that vertical tangent at ~1.5 to 2 m^-1. Because the
+tangents match, `waterline_knuckle_max_deg` reads near zero, yet curvature
+drops almost tenfold across `z = 0` and shades as a submerged chine along the
+forebody. Lowering `section_side_exponent` forward tilted the hull tangent
+outboard at `z = 0` and widened the rounded paddle-catch zone by 5 to 7 cm. At
+the same stations, linearly attenuating explicit `rocker` by `1 - y / y_max`
+gave `dz / dy = -rocker / y_max` at `y = 0`, indenting a flat-keel `round`
+section into a shallow W-groove where rocker rises toward the stems.
+
+`TopsidesSpec.bilge_round_m` (above 0, at most 0.2 m, scalar, omitted from
+output while unset) fairs across both features:
+
+- Explicit `rocker` scales the raw lower arc vertically by
+  `(draft - rocker) / draft` instead of tilting the floor with `1 - y / y_max`,
+  keeping `dz / dy = 0` at the keel of a `round` section.
+- The combined lower arc and lower topside strip up to
+  `s_wl + min(1.6 * bilge_round_m, 0.72 * (s_sheer - s_wl))` are mirrored
+  across `y = 0` and solved as a minimum-curvature-variation (`D^3`) batten
+  with `C^2` clamping into the upper topside strip below the sheer shoulder.
+- The faired half-section is split back at `z = 0` so hull and deck rings still
+  join on the design waterline, `waterplane` and `keel_line` read the faired
+  section, and existing hulls without `bilge_round_m` remain unchanged, byte
+  for byte.
+
+Tests: `tests/test_rfc0089_stage9_bilge_round.py`.
+
 Still open: hull plan and draft as scalar search variables (a search
 cannot yet vary the waterline outline or hold displacement while it
-varies the section), a knuckle measure below the waterline, and probe
-and span as sweep options.
+varies the section), a curvature-jump diagnostic below the waterline, and
+probe and span as sweep options.
 
 ## Domain Modeling
 
 `FormMetrics` is a read model beside `TurningMetrics`. `SheerPlan` is a
 value object owned by `TopsidesSpec`; `RampDistribution` joins
 `LongitudinalDistribution`. "Section exponent", "class ratio", "catch
-zone", "tumblehome", "sheer plan" and "ramp distribution" are added to
-`UBIQUITOUS_LANGUAGE.md`.
+zone", "tumblehome", "sheer plan", "shoulder round", "bilge round" and
+"ramp distribution" are added to `UBIQUITOUS_LANGUAGE.md`.

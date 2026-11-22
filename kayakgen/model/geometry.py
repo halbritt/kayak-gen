@@ -717,6 +717,79 @@ def _arc_length(points: np.ndarray) -> np.ndarray:
     return np.concatenate(([0.0], np.cumsum(np.linalg.norm(np.diff(points, axis=0), axis=1))))
 
 
+def _solve_d3_banded(fid: np.ndarray, lw: np.ndarray, rhs: np.ndarray) -> np.ndarray:
+    """Solve (diag(fid) + D3.T @ diag(lw) @ D3) X = rhs in O(m) via 7-diagonal LDL^T."""
+
+    m = len(fid)
+    d0 = fid.copy()
+    d0[:-3] += lw
+    d0[1:-2] += 9.0 * lw
+    d0[2:-1] += 9.0 * lw
+    d0[3:] += lw
+    d1 = np.zeros(m - 1)
+    d1[:-2] -= 3.0 * lw
+    d1[1:-1] -= 9.0 * lw
+    d1[2:] -= 3.0 * lw
+    d2 = np.zeros(m - 2)
+    d2[:-1] += 3.0 * lw
+    d2[1:] += 3.0 * lw
+    d3 = -lw.copy()
+
+    l1, l2, l3 = np.zeros(m - 1), np.zeros(m - 2), np.zeros(m - 3)
+    for j in range(m):
+        dj = d0[j]
+        if j + 1 < m:
+            v1 = d1[j]
+            l1[j] = v1 / dj
+            d0[j + 1] -= l1[j] * v1
+        if j + 2 < m:
+            v2 = d2[j]
+            l2[j] = v2 / dj
+            d0[j + 2] -= l2[j] * v2
+            d1[j + 1] -= l1[j] * v2
+        if j + 3 < m:
+            v3 = d3[j]
+            l3[j] = v3 / dj
+            d0[j + 3] -= l3[j] * v3
+            d1[j + 2] -= l2[j] * v3
+            d2[j + 1] -= l1[j] * v3
+
+    out = rhs.copy()
+    for j in range(m):
+        if j + 1 < m:
+            out[j + 1] -= l1[j] * out[j]
+        if j + 2 < m:
+            out[j + 2] -= l2[j] * out[j]
+        if j + 3 < m:
+            out[j + 3] -= l3[j] * out[j]
+    out /= d0[:, None]
+    for j in range(m - 1, -1, -1):
+        if j + 1 < m:
+            out[j] -= l1[j] * out[j + 1]
+        if j + 2 < m:
+            out[j] -= l2[j] * out[j + 2]
+        if j + 3 < m:
+            out[j] -= l3[j] * out[j + 3]
+    return out
+
+
+def _resample_outline_by_turning(points: np.ndarray, n: int) -> np.ndarray:
+    steps = np.diff(points, axis=0)
+    length = np.concatenate(([0.0], np.cumsum(np.linalg.norm(steps, axis=1))))
+    heading = np.unwrap(np.arctan2(steps[:, 1], steps[:, 0]))
+    turning = np.concatenate(([0.0, 0.0], np.cumsum(np.abs(np.diff(heading)))))
+    weight = length / max(float(length[-1]), 1e-15)
+    if turning[-1] > 1e-12:
+        weight = 0.5 * weight + 0.5 * turning / float(turning[-1])
+    at = np.linspace(0.0, 1.0, n)
+    ring = np.column_stack(
+        (np.interp(at, weight, points[:, 0]), np.interp(at, weight, points[:, 1]))
+    )
+    ring[0] = points[0]
+    ring[-1] = points[-1]
+    return ring
+
+
 class DistributionV2Geometry(HullGeometry):
     """Distribution-model strategy implementing RFC 0048.
 
@@ -747,6 +820,7 @@ class DistributionV2Geometry(HullGeometry):
         self.spec: DistributionV2Spec = hull.distribution_v2
         self.num_stations = self.NUM_STATIONS
         self.num_points = self.NUM_POINTS
+        self._faired_cache: dict[float, tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
 
     # ----- coordinate helpers -----
 
@@ -790,6 +864,14 @@ class DistributionV2Geometry(HullGeometry):
     def _hull_quarter_section(self, x: float, num_points: int | None = None) -> np.ndarray:
         """Sample the starboard-quarter hull arc at ``x`` (Nx2 y/z)."""
 
+        n_points = self.num_points if num_points is None else num_points
+        if self.spec.topsides is not None and self.spec.topsides.bilge_round_m is not None:
+            return _resample_outline_by_turning(self._faired_half_section(x)[0], n_points)
+        return self._raw_hull_quarter_section(x, n_points)
+
+    def _raw_hull_quarter_section(
+        self, x: float, num_points: int | None = None, *, smooth_rocker: bool = False
+    ) -> np.ndarray:
         n_points = self.num_points if num_points is None else num_points
 
         family: CrossSectionFamily = self.spec.cross_section_family
@@ -838,16 +920,21 @@ class DistributionV2Geometry(HullGeometry):
                 chine_count=self.spec.multi_chine_count,
             )
         if rocker != 0.0:
-            # The explicit rocker shifts only the keel: linearly
-            # attenuate the lift from full at y = 0 to zero at the
-            # gunwale so the waterline ring count and gunwale z stay
-            # invariant across stations.
             arc = arc.copy()
-            ys = arc[:, 0]
-            y_max = float(max(ys.max(), 1e-9))
-            attenuation = 1.0 - ys / y_max
-            lift = rocker * attenuation
-            arc[:, 1] = np.minimum(arc[:, 1] + lift, 0.0)
+            if smooth_rocker:
+                scale = max(draft_safe - rocker, 1e-4) / draft_safe
+                arc[:, 1] = np.minimum(arc[:, 1] * scale, 0.0)
+                arc[-1, 1] = 0.0
+            else:
+                # The explicit rocker shifts only the keel: linearly
+                # attenuate the lift from full at y = 0 to zero at the
+                # gunwale so the waterline ring count and gunwale z stay
+                # invariant across stations.
+                ys = arc[:, 0]
+                y_max = float(max(ys.max(), 1e-9))
+                attenuation = 1.0 - ys / y_max
+                lift = rocker * attenuation
+                arc[:, 1] = np.minimum(arc[:, 1] + lift, 0.0)
         return arc
 
     def _deck_quarter_section(self, x: float) -> np.ndarray:
@@ -867,7 +954,7 @@ class DistributionV2Geometry(HullGeometry):
             z = freeboard_safe * (1.0 - rel**exponent)
             return np.column_stack((ys, z))
 
-        if topsides.shoulder_round_m is not None:
+        if topsides.shoulder_round_m is not None or topsides.bilge_round_m is not None:
             return self._rounded_upper_quarter(x)
 
         # RFC 0088: the upper arc runs centreline -> sheer over the deck,
@@ -962,6 +1049,12 @@ class DistributionV2Geometry(HullGeometry):
         or with a rounded shoulder the middle of the blend.
         """
 
+        if self.spec.topsides is not None and self.spec.topsides.bilge_round_m is not None:
+            _, up_fair, middle = self._faired_half_section(x)
+            return up_fair, middle
+        return self._raw_upper_outline(x)
+
+    def _raw_upper_outline(self, x: float) -> tuple[np.ndarray, np.ndarray]:
         topsides = self.spec.topsides
         v = np.linspace(0.0, 1.0, self._FINE_DECK_SAMPLES)
         rel = np.cos(0.5 * np.pi * v)
@@ -1029,6 +1122,67 @@ class DistributionV2Geometry(HullGeometry):
         points = np.vstack((strip[s < s_a], blend, deck[rel < r_b]))
         return points, blend[self._BLEND_SAMPLES // 2].copy()
 
+    def _faired_half_section(self, x: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Symmetric D3 minimum-curvature-variation batten fairing across keel and bilge."""
+
+        key = float(x)
+        cached = self._faired_cache.get(key)
+        if cached is not None:
+            return cached
+        topsides = self.spec.topsides
+        assert topsides is not None and topsides.bilge_round_m is not None
+        span_m = float(topsides.bilge_round_m)
+        lo = self._raw_hull_quarter_section(key, self._TANGENT_SAMPLES, smooth_rocker=True)
+        up, middle = self._raw_upper_outline(key)
+        comb = np.vstack((lo, up[1:]))
+        s_all = _arc_length(comb)
+        s_wl = float(_arc_length(lo)[-1])
+        s_sheer = s_wl + float(np.linalg.norm(middle - up[0]))
+        reach_up = min(
+            1.6 * span_m,
+            0.72 * max(s_sheer - s_wl, 0.0),
+            float(s_all[-1] - s_wl) - 1e-4,
+        )
+        if s_wl < 0.004 or reach_up < 0.004:
+            res = (lo, up, middle)
+            self._faired_cache[key] = res
+            return res
+
+        s_end = s_wl + reach_up
+        i_lock = int(np.searchsorted(s_all, s_end))
+        n = 193
+        sg = np.linspace(0.0, s_end, n)
+        ds = sg[1] - sg[0]
+        y0 = np.interp(sg, s_all, comb[:, 0])
+        z0 = np.interp(sg, s_all, comb[:, 1])
+        ym = np.r_[-y0[:0:-1], y0]
+        zm = np.r_[z0[:0:-1], z0]
+        sm = np.r_[-sg[:0:-1], sg]
+        m = len(ym)
+        eff_span = min(span_m, 0.45 * s_end)
+        lam = ((eff_span / ds) ** 6) * 0.015
+        u_ramp = np.clip(
+            (np.abs(sm) - (s_wl + 0.30 * reach_up)) / max(0.70 * reach_up, 1e-6),
+            0.0,
+            1.0,
+        )
+        fid = 1.0 + 400.0 * (u_ramp**5)
+        fid[:3] = fid[-3:] = 1e8
+        rhs = np.column_stack((fid * ym, fid * zm))
+        sol = _solve_d3_banded(fid, np.full(m - 3, lam), rhs)[n - 1 :]
+        yf, zf = sol[:, 0], sol[:, 1]
+        yf[0] = 0.0
+        yf[-3:], zf[-3:] = y0[-3:], z0[-3:]
+
+        faired = np.vstack((np.column_stack((yf, zf)), comb[i_lock + 1 :]))
+        k_wl = int(np.clip(np.searchsorted(faired[:, 1], 0.0), 1, len(faired) - 2))
+        dz_w = float(faired[k_wl, 1] - faired[k_wl - 1, 1])
+        a_w = -float(faired[k_wl - 1, 1]) / dz_w if abs(dz_w) > 1e-12 else 0.0
+        pt_wl = np.array([float(faired[k_wl - 1, 0] + a_w * (faired[k_wl, 0] - faired[k_wl - 1, 0])), 0.0])
+        res = (np.vstack((faired[:k_wl], [pt_wl])), np.vstack(([pt_wl], faired[k_wl:])), middle)
+        self._faired_cache[key] = res
+        return res
+
     def _rounded_upper_quarter(self, x: float) -> np.ndarray:
         """Mesh ring of the rounded upper outline, centreline to waterline edge.
 
@@ -1036,21 +1190,7 @@ class DistributionV2Geometry(HullGeometry):
         its turning, so a tight shoulder gets the points it needs.
         """
 
-        points = self._upper_outline(x)[0][::-1]
-        steps = np.diff(points, axis=0)
-        length = np.concatenate(([0.0], np.cumsum(np.linalg.norm(steps, axis=1))))
-        heading = np.unwrap(np.arctan2(steps[:, 1], steps[:, 0]))
-        turning = np.concatenate(([0.0, 0.0], np.cumsum(np.abs(np.diff(heading)))))
-        weight = length / max(float(length[-1]), 1e-15)
-        if turning[-1] > 1e-12:
-            weight = 0.5 * weight + 0.5 * turning / float(turning[-1])
-        at = np.linspace(0.0, 1.0, self.num_points)
-        ring = np.column_stack(
-            (np.interp(at, weight, points[:, 0]), np.interp(at, weight, points[:, 1]))
-        )
-        ring[0] = points[0]
-        ring[-1] = points[-1]
-        return ring
+        return _resample_outline_by_turning(self._upper_outline(x)[0][::-1], self.num_points)
 
     def half_section_outline(self, x: float) -> tuple[np.ndarray, np.ndarray]:
         """Fine starboard half outline at ``x`` as ``(lower, upper)``.
@@ -1060,7 +1200,10 @@ class DistributionV2Geometry(HullGeometry):
         more closely than the mesh ring, for measures of local shape.
         """
 
-        return self._hull_quarter_section(x, self._TANGENT_SAMPLES), self._upper_outline(x)[0]
+        if self.spec.topsides is not None and self.spec.topsides.bilge_round_m is not None:
+            lo_fair, up_fair, _ = self._faired_half_section(x)
+            return lo_fair, up_fair
+        return self._raw_hull_quarter_section(x, self._TANGENT_SAMPLES), self._raw_upper_outline(x)[0]
 
     def _sheer_point(self, x: float) -> tuple[float, float]:
         """Sheer ``(half_breadth, z)`` at ``x`` for a hull with topsides.
@@ -1091,7 +1234,8 @@ class DistributionV2Geometry(HullGeometry):
         quadrant; a degenerate arc reads as vertical.
         """
 
-        arc = self._hull_quarter_section(x, self._TANGENT_SAMPLES)
+        smooth = self.spec.topsides is not None and self.spec.topsides.bilge_round_m is not None
+        arc = self._raw_hull_quarter_section(x, self._TANGENT_SAMPLES, smooth_rocker=smooth)
         edge = arc[-1]
         span = float(max(np.ptp(arc[:, 0]), np.ptp(arc[:, 1]), 1e-12))
         for point in arc[-2::-1]:
@@ -1176,11 +1320,24 @@ class DistributionV2Geometry(HullGeometry):
 
     def waterplane(self, n: int = 200) -> np.ndarray:
         xs = np.linspace(-self.L / 2.0, self.L / 2.0, n)
+        if self.spec.topsides is not None and self.spec.topsides.bilge_round_m is not None:
+            half = np.array(
+                [
+                    0.0
+                    if self._half_breadth_at(float(x)) <= 1e-4
+                    else float(self._faired_half_section(float(x))[0][-1, 0])
+                    for x in xs
+                ]
+            )
+            return np.column_stack((xs, half))
         half = np.array([self._half_breadth_at(float(x)) for x in xs])
         return np.column_stack((xs, half))
 
     def keel_line(self, n: int = 200) -> np.ndarray:
         xs = np.linspace(-self.L / 2.0, self.L / 2.0, n)
+        if self.spec.topsides is not None and self.spec.topsides.bilge_round_m is not None:
+            zs = np.array([float(self._faired_half_section(float(x))[0][0, 1]) for x in xs])
+            return np.column_stack((xs, np.minimum(zs, 0.0)))
         zs = np.array(
             [-self._draft_at(float(x)) + self._rocker_at(float(x)) for x in xs]
         )
@@ -1238,10 +1395,11 @@ class DistributionV2Geometry(HullGeometry):
         if topsides is None:
             return False
         half_b = self._half_breadth_at(x)
-        if topsides.shoulder_round_m is not None:
+        if topsides.shoulder_round_m is not None or topsides.bilge_round_m is not None:
             # A rounded side is tumblehome only where nothing above the
             # waterline stands wider than the waterline.
-            return bool(float(self._upper_outline(x)[0][:, 0].max()) <= max(half_b, 1e-4) + 1e-9)
+            upper = self._upper_outline(x)[0]
+            return bool(float(upper[:, 0].max()) <= float(upper[0, 0]) + 1e-9)
         return bool(topsides.sheer_half_breadth(self._xi_for_x(x), half_b) < half_b)
 
     def section_area(self, x: float) -> float:

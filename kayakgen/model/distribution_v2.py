@@ -228,6 +228,7 @@ SECTION_SIDE_EXPONENT_MAX = 6.0
 SHEER_HEIGHT_FRAC_MIN = 0.05
 SHEER_HEIGHT_FRAC_MAX = 0.95
 SHOULDER_ROUND_MAX_M = 0.2
+BILGE_ROUND_MAX_M = 0.2
 _TOPSIDES_VALIDATION_XI = np.linspace(-1.0, 1.0, 201)
 
 
@@ -303,8 +304,11 @@ class TopsidesSpec(BaseModel):
     no corner, and the sheer is where that curve is widest. The
     distance shortens by itself where the section is small.
 
-    The three RFC 0089 fields are omitted from serialized output while
-    unset.
+    ``bilge_round_m`` (RFC 0089 stage 9) fairs the submerged bilge and
+    waterline join across the stated span while scaling explicit rocker
+    smoothly across the draft so round sections pick up no keel groove.
+
+    The RFC 0089 fields are omitted from serialized output while unset.
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -315,6 +319,9 @@ class TopsidesSpec(BaseModel):
     deck_crown_exponent: Union[float, LongitudinalDistribution, None] = None
     shoulder_round_m: float | None = Field(
         default=None, gt=0.0, le=SHOULDER_ROUND_MAX_M, allow_inf_nan=False
+    )
+    bilge_round_m: float | None = Field(
+        default=None, gt=0.0, le=BILGE_ROUND_MAX_M, allow_inf_nan=False
     )
 
     @model_validator(mode="after")
@@ -388,6 +395,8 @@ class TopsidesSpec(BaseModel):
                 data.pop("deck_crown_exponent", None)
             if self.shoulder_round_m is None:
                 data.pop("shoulder_round_m", None)
+            if self.bilge_round_m is None:
+                data.pop("bilge_round_m", None)
         return data
 
 

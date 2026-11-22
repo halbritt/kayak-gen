@@ -258,6 +258,12 @@ a concave waist or flare step in plan view and widen the hull past
 `sheer_plan`; `plan_hollow_max_deg` (`form.plan_hollow_max_deg`) reports
 the degrees the overall plan silhouette turns outboard from bow to stern,
 and `form.max_overall_beam_m` bounds the true maximum beam.
+When an upright forward `round` section (`section_side_exponent >= 2`)
+meets the topside strip vertically, the curvature jump at `z = 0` can
+still shade as a submerged bilge ridge even when `waterline_knuckle_max_deg`
+is near zero; set `topsides.bilge_round_m` (for example `0.08`) to fair
+the bilge across the waterline join and scale explicit `rocker` smoothly
+across the draft without a forward keel groove.
 
 In an active search, `form.*` metrics may be objectives when the spec
 sets `objectives_explicit_exploratory`. Per-load righting arms
