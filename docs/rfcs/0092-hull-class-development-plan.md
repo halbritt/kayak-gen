@@ -1,6 +1,6 @@
 # RFC 0092 · From a hull-class brief to a reproducible hull release
 
-Status: proposed for owner review
+Status: accepted (D086)
 
 Date: 2026-12-02
 
@@ -12,7 +12,7 @@ Evidence baseline: kayak-gen `7273205`; kayak-10-9 `228457c`. The v0.2.6 tag res
 
 The 10.9 retrospective attributes roughly 37 hours to searching and 26 to deciding whether apparent gains were real. Three searches totaling about 12 hours produced apparent gains that failed later checks. The largest individual category was waiting, about 40 hours, including about 25 with the owner away and nothing queued. A faster solver addresses only part of this history. An early replay of the failed comparisons is a testable intervention. These are estimates from four lead-session accounts, with overlapping work assigned to one category. I did not recount the hours or event counts. Node costs and several contributors' sessions were outside that accounting. No savings estimate below assumes all those hours are recoverable.
 
-**Approve the first milestone independently.** It ends with an offline account of two specific hulls, one whose apparent advantage disappears and one whose comparative result survives. Approving the plan schedules neither a K1 design nor a long search. At each subsequent milestone the owner can accept the evidence, change the brief, or stop.
+**Milestone 1 comes first.** It ends with an offline account of two specific hulls, one whose apparent advantage disappears and one whose comparative result survives. Approving the plan schedules neither a K1 design nor a long search. At each subsequent milestone the owner can accept the evidence, change the brief, or stop.
 
 ## What a designer receives
 
@@ -27,7 +27,7 @@ Estimates are engineering days for one contributor familiar with the code, inclu
 
 | Package | Deliverable | Depends on | Days |
 | --- | --- | --- | ---: |
-| A | Class brief, decision sheet and generated search inputs | Owner accepts schema direction | 3–5 |
+| A | Class brief, decision sheet and generated search inputs | Schema direction accepted in D086 | 3–5 |
 | B | Reference registry, frame and baseline replay | Can start alongside A | 3–5 |
 | C | Term-by-term objective and gate qualification with finalist replay | A, B | 7–12 |
 | D | Constraint pricing and campaign admission | C | 3–5 |
@@ -150,7 +150,7 @@ Run focused fixture checks while developing each package. Put unit/frame/claim c
 
 ## Owner decision sheet
 
-Answer once with the numbers you want to change and “use recommendations” for the rest. “Defer” is a valid answer to any item. Approval of an engineering direction is separate from authority to rent, run for hours, fabricate or publish a release.
+On 2026-12-02 the owner accepted all twelve recommendations as written. The table records the adopted directions, including the choices deferred to commissioning. The first milestone is the 10.9 replay. Its results go to the owner for review. Spending, hours-long runs, fabrication and release publication retain their per-run approval requirements.
 
 | # | Choice and recommendation | What the answer controls |
 | ---: | --- | --- |
@@ -173,6 +173,6 @@ Qualification and a small exact finalist replay move **before** pricing or scali
 
 The plan retains the 10.9 repository as evidence. It excludes a wholesale port of its thresholds, host scripts, boat geometry and archive naming, edits to historic releases, a hosted CFD farm, a full UI redesign and any physical K1 work. Offer the brief, holds and reports through CLI first, then reuse their records in the existing web workspace. Shop process qualification and calibrated hydrodynamic claims have external evidence dependencies. A software milestone cannot complete them.
 
-**Evidence and domain boundaries.** Inspect kayak-gen RFCs 0044, 0051, 0054, 0068, 0069, 0072–0077, 0081–0084 and 0088–0091 with the files cited above. The existing Hull keeps physical design identity. The brief is a versioned input, a qualification applies to a method and envelope, and the release manifest refers to selected immutable outputs. Register any new durable terms through the domain-model and glossary process at implementation. The decision log records approvals once made.
+**Evidence and domain boundaries.** Inspect kayak-gen RFCs 0044, 0051, 0054, 0068, 0069, 0072–0077, 0081–0084 and 0088–0091 with the files cited above. The existing Hull keeps physical design identity. The brief is a versioned input, a qualification applies to a method and envelope, and the release manifest refers to selected immutable outputs. Register any new durable terms through the domain-model and glossary process at implementation. Decision D086 records the approval.
 
 For the historical replay, the retained v16 finalist file has SHA-256 prefix `6795db62223e` and the v18 finalist file `9ab35a03c754`. These identify input file bytes. The v18 verification summary records six hulls and three verified finalists. The two files and recorded verdicts were inspected for this proposal. A fresh numerical replay is the first milestone's deliverable. Historical context comes from retrospective findings B, C1–C10 and F, and from the lead evidence extracts for the v6 catch and friction changes, v7 independent solver comparison, v16 friction decomposition and v18 finalist verification. The historical counts and reported gains remain attributed to their original methods.
