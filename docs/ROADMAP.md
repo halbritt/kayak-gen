@@ -5,6 +5,10 @@ kayak and which hull shapes the search can explore. The [RFC index](rfcs/README.
 records the individual design decisions. The [user guide](USER_GUIDE.md)
 describes the commands available today.
 
+The [proposed hull-class development plan](rfcs/0092-hull-class-development-plan.md)
+uses the 10.9 campaign as a replay fixture and a future K1 brief to test transfer
+from requirements through verification, female tooling, laminate and hull release.
+
 ## Evidence still needed
 
 | Area | Available today | What would advance it |
