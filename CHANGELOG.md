@@ -6,6 +6,8 @@ Release notes for the kayakgen CLI, desktop and web frontends, and Python packag
 
 ### Added
 
+- Added RFC 0092 campaign pricing, bounded CPU rehearsals, checkpoint restore, roster stopping decisions and staged finalist verification under `presearch`.
+
 - Added `construction-survey` for lower-shell tooling sections, inspected cavity STLs and installed ply estimates.
 
 - Added the `presearch` CLI for class-brief compilation, reference-frame comparisons, method controls and replay of historical 10.9 finalist decisions (RFC 0092).

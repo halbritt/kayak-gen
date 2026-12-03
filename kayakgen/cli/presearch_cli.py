@@ -88,3 +88,45 @@ def historical_command(directory: Path):
         }
 
     _emit(report)
+
+
+@presearch_app.command("price")
+def price_command(
+    brief: Path, registry: Path, qualification: Path, proposal: Path, rehearsal: Path | None = None
+):
+    """Price permitted trades against qualified measurements and a rehearsal."""
+    from kayakgen.search.campaign_pricing import price_campaign
+
+    _emit(lambda: price_campaign(brief, registry, qualification, proposal, rehearsal))
+
+
+@presearch_app.command("rehearse")
+def rehearse_command(spec: Path, profile: Path, out: Path):
+    """Exercise a bounded search on the selected host and retain its checkpoints."""
+    from kayakgen.search.campaign_rehearsal import rehearse
+
+    _emit(lambda: rehearse(spec, profile, out))
+
+
+@presearch_app.command("restore")
+def restore_command(pull: Path, destination: Path):
+    """Verify a durable rehearsal checkpoint and reconstruct it in a new directory."""
+    from kayakgen.search.campaign_rehearsal import restore_checkpoint
+
+    _emit(lambda: restore_checkpoint(pull, destination))
+
+
+@presearch_app.command("stop")
+def stop_command(policy: Path):
+    """Apply the declared stopping rule to the expected search chains."""
+    from kayakgen.search.campaign_finalists import stop_campaign
+
+    _emit(lambda: stop_campaign(policy))
+
+
+@presearch_app.command("verify-finalists")
+def verify_command(contract: Path, stage: int = 2):
+    """Replay a staged comparison using the contract's pinned evidence."""
+    from kayakgen.search.campaign_finalists import verify_finalists
+
+    _emit(lambda: verify_finalists(contract, stage=stage))

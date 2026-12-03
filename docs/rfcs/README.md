@@ -99,7 +99,7 @@ and its evidence requirements are in the [roadmap](../ROADMAP.md).
 | [0089](0089-section-fullness-and-form-metrics.md) | landed stages 1 to 9 | Fuller `round` sections, class ratio and catch-zone beam, righting arms at several loads; tumblehome, fair sheer plan, deck crown, search admission; foot room; section knuckles; rounded shoulder; upright section sides; longitudinal ramp; plan-outline hollow; bilge round |
 | [0090](0090-openfoam-release-provenance.md) | landed per-run OpenFOAM release provenance | Local installation selection and evidence on v2512 and v2606 |
 | [0091](0091-whole-surface-hull-fairing.md) | landed whole-surface cubic B-spline hull fairing + waterline hollow diagnostic | Tensor-product keel-to-seam hull fairing (`SurfaceFairingSpec`) and submerged-waterline turn reversal diagnostic (`waterline_hollow_max_deg`) |
-| [0092](0092-hull-class-development-plan.md) | accepted | From a hull-class brief to a reproducible hull release, including comparative verification, female tooling and laminate evidence |
+| [0092](0092-hull-class-development-plan.md) | accepted | Hull-class development plan. M1 owner-approved. [M2 execution evidence](../research/rfc0092/milestone2/README.md) and initial lower-shell tooling and material controls |
 
 ## Template
 

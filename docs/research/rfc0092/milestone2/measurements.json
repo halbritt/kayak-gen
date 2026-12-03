@@ -1,0 +1,156 @@
+{
+  "baseline": {
+    "cli_elapsed_seconds": {
+      "brief": 0.5695847938768566,
+      "rehearsal": 8.995783451013267,
+      "price": 0.4966588269453496,
+      "restore": 0.45358690503053367,
+      "native-stop": 0.4617142570205033,
+      "roster": 0.452134344028309,
+      "plateau": 0.44209070480428636,
+      "stage-one": 0.4609073270112276,
+      "both-stages": 0.4556859808508307
+    },
+    "touring": {
+      "workload_sha256": "d0012bb321922ed499376baec7d2390d3598e6b0d6a634f3b1178821788a3b00",
+      "search_spec_sha256": "134436cd1a2840a45e5d9598f0b0564f9357b9a3df3b8ae5443da92694d1231b",
+      "host_rehearsal_seconds": 8.46624994603917,
+      "feasible": 4,
+      "completed": 4,
+      "hulls_per_hour": 1700.871116702249,
+      "budget_stop": "stop_budget",
+      "admission": "propose",
+      "scope": "fixture_only",
+      "estimated_cost": 0.0,
+      "eligible_trades": [
+        "resolved beam trade"
+      ],
+      "time_to_admission_s": 10.062027071835473,
+      "restored_snapshot_sha256": "95121cc94aec72a799ebb361f5d81e40bfac3a6bb13a49748e958a11d9f587c4"
+    },
+    "v18": {
+      "single_chain_plateau_control": "stop_plateau",
+      "roster_decision": "continue",
+      "evaluations": 55760,
+      "verification_contract_sha256": "08a6c06769ac099120f7fa48759d02950674b062a7b87ab47150b592639697ec",
+      "eligible_stage_one": [],
+      "eligible_complete": [
+        "iter021_cand010",
+        "iter032_cand014",
+        "iter036_cand018"
+      ],
+      "time_to_finalist_verdict_s": 0.4556859808508307,
+      "seconds_per_eligible_finalist_replay": 0.15189532695027688,
+      "currency": "USD",
+      "assumed_local_incremental_hourly_price": 0,
+      "incremental_replay_cost_per_eligible_finalist": 0.0
+    },
+    "runtime": {
+      "machine": "x86_64",
+      "python": "3.12.3",
+      "dependencies": {
+        "numpy": "2.4.4",
+        "numpy-stl": "3.2.0",
+        "pydantic": "2.13.4"
+      },
+      "cpu_affinity": [
+        0,
+        1
+      ]
+    },
+    "recovery_control": {
+      "workload_sha256": "d881595ed5c940b1e3d4f52797f0a6c86fa3baa0b14331578dc307131f488143",
+      "search_spec_sha256": "bf6b59076306e4ef512f5fef9653e5cfca0d1253d3e2c518d2cb08642c4d2ef3",
+      "interrupted_pull_bytes_copied": 860,
+      "snapshot_sha256": "a7199f317b47793d35243fe5f4f018a22d997934bebb760e5c7046753ffde747",
+      "restored_count": 2,
+      "unpulled_evaluations_recomputed": 2,
+      "restored_seconds": 0.00579467904753983,
+      "resume_wall_seconds": 0.2003255260642618,
+      "original_final_frontier": [
+        "5e0629abd8e519cd28c41b0508ea9dd40966fc156391539b8f259f74432960ef"
+      ],
+      "restored_final_frontier": [
+        "5e0629abd8e519cd28c41b0508ea9dd40966fc156391539b8f259f74432960ef"
+      ],
+      "all_candidate_keys_identical": true
+    }
+  },
+  "repeat": {
+    "cli_elapsed_seconds": {
+      "brief": 0.460676372051239,
+      "rehearsal": 8.968344318913296,
+      "price": 0.46274082409217954,
+      "restore": 0.45137988799251616,
+      "native-stop": 0.4530011850874871,
+      "roster": 0.4757761717773974,
+      "plateau": 0.5359076971653849,
+      "stage-one": 0.512885111849755,
+      "both-stages": 0.49749268707819283
+    },
+    "touring": {
+      "workload_sha256": "d0012bb321922ed499376baec7d2390d3598e6b0d6a634f3b1178821788a3b00",
+      "search_spec_sha256": "134436cd1a2840a45e5d9598f0b0564f9357b9a3df3b8ae5443da92694d1231b",
+      "host_rehearsal_seconds": 8.49513319390826,
+      "feasible": 4,
+      "completed": 4,
+      "hulls_per_hour": 1695.0881959480091,
+      "budget_stop": "stop_budget",
+      "admission": "propose",
+      "scope": "fixture_only",
+      "estimated_cost": 0.0,
+      "eligible_trades": [
+        "resolved beam trade"
+      ],
+      "time_to_admission_s": 9.891761515056714,
+      "restored_snapshot_sha256": "151536e833bf44a2b47a076929d5bbf3605a8acdb2a51848d3ca8575fad8963a"
+    },
+    "v18": {
+      "single_chain_plateau_control": "stop_plateau",
+      "roster_decision": "continue",
+      "evaluations": 55760,
+      "verification_contract_sha256": "08a6c06769ac099120f7fa48759d02950674b062a7b87ab47150b592639697ec",
+      "eligible_stage_one": [],
+      "eligible_complete": [
+        "iter021_cand010",
+        "iter032_cand014",
+        "iter036_cand018"
+      ],
+      "time_to_finalist_verdict_s": 0.49749268707819283,
+      "seconds_per_eligible_finalist_replay": 0.16583089569273093,
+      "currency": "USD",
+      "assumed_local_incremental_hourly_price": 0,
+      "incremental_replay_cost_per_eligible_finalist": 0.0
+    },
+    "runtime": {
+      "machine": "x86_64",
+      "python": "3.12.3",
+      "dependencies": {
+        "numpy": "2.4.4",
+        "numpy-stl": "3.2.0",
+        "pydantic": "2.13.4"
+      },
+      "cpu_affinity": [
+        0,
+        1
+      ]
+    },
+    "recovery_control": {
+      "workload_sha256": "d881595ed5c940b1e3d4f52797f0a6c86fa3baa0b14331578dc307131f488143",
+      "search_spec_sha256": "bf6b59076306e4ef512f5fef9653e5cfca0d1253d3e2c518d2cb08642c4d2ef3",
+      "interrupted_pull_bytes_copied": 860,
+      "snapshot_sha256": "5a418272e5eef89fa73761bde37e85086cb4d57cb9897628b48411d3a2ab2540",
+      "restored_count": 2,
+      "unpulled_evaluations_recomputed": 2,
+      "restored_seconds": 0.0076716679614037275,
+      "resume_wall_seconds": 0.207259968155995,
+      "original_final_frontier": [
+        "5e0629abd8e519cd28c41b0508ea9dd40966fc156391539b8f259f74432960ef"
+      ],
+      "restored_final_frontier": [
+        "5e0629abd8e519cd28c41b0508ea9dd40966fc156391539b8f259f74432960ef"
+      ],
+      "all_candidate_keys_identical": true
+    }
+  }
+}

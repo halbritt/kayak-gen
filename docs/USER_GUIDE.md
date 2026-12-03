@@ -299,6 +299,8 @@ The qualification packet names each active requirement, its source-bound method,
 
 The [Milestone 1 evidence](research/rfc0092/README.md) explains the two finalist decisions. Use `presearch replay docs/research/rfc0092/fixtures/finalists.json` for just the finalist arithmetic. The historical command also checks the archived geometry, CFD and seakeeping controls.
 
+For a campaign proposal, start with the [local rehearsal](examples/campaign-rehearsal/README.md) and pass its measured rate and execution identity into the [pricing example](examples/campaign-pricing/README.md). `presearch restore` verifies a pull before rebuilding a ledger in a fresh directory. The [finalist example](examples/campaign-finalists/README.md) shows how to apply `presearch stop` to an expected roster and `presearch verify-finalists` to a pinned two-stage comparison. The [Milestone 2 measurement](research/rfc0092/milestone2/README.md) runs the commands together.
+
 ### `construction-survey`
 
 Use a hull and a construction profile to generate lower-shell sections and bounded installed ply mass. With `--tool-dir DIRECTORY`, the command stages split cavity STLs and a manifest after checking the serialized solids. The [worked split-shell example](examples/construction/README.md) gives the command, units, geometric limits and material assumptions.

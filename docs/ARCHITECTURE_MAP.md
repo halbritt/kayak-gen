@@ -10,7 +10,9 @@ definitions and `docs/DDD.md` for aggregate ownership.
 
 ## Pre-search verification
 
-`kayakgen presearch` connects the class brief in `search.class_brief` with the source and frame in `eval.reference_registry`. `search.method_qualification` binds the method controls to both inputs. The historical replay modules in `search` consume the [Milestone 1 fixtures](research/rfc0092/README.md). The command reads local evidence and returns machine-readable decisions. Search execution is a separate operation.
+`kayakgen presearch` connects the class brief in `search.class_brief` with the source and frame in `eval.reference_registry`. `search.method_qualification` binds the method controls to both inputs. The historical replay modules in `search` consume the [Milestone 1 fixtures](research/rfc0092/README.md). The verification commands read local evidence and return machine-readable decisions.
+
+`search.campaign_rehearsal` exercises the existing active-search runner on a declared host profile. Its checkpoint module captures verified snapshots of native runner state. `search.campaign_pricing` consumes the execution identity, measured rate, brief and qualification packet to price permitted trades. `search.campaign_finalists` reconciles chain ownership and uses the declared two-stage gate contract to evaluate finalists.
 
 `services.construction_survey` samples the lower exterior at the tooling station planes and integrates ply area on the same grid. `services.cavity_segments` writes and inspects each tool solid. The construction survey binds the geometry using `Hull.design_hash()` and records the material and tooling profile.
 

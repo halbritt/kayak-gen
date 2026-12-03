@@ -4,7 +4,7 @@ Status: accepted (D086)
 
 Date: 2026-12-02
 
-[Milestone 1 replay and outstanding seakeeping control](../research/rfc0092/README.md).
+The owner approved the [Milestone 1 replay](../research/rfc0092/README.md) on 2026-12-03 (D088). The repaired historical seakeeping failure remains open. See the [Milestone 2 execution and verdicts](../research/rfc0092/milestone2/README.md) and [concurrent lower-shell tooling and material controls](../examples/construction/README.md).
 
 Evidence baseline: kayak-gen `7273205`; kayak-10-9 `228457c`. The v0.2.6 tag resolves to `d893565`. The subsequent commit corrected Plate 5. Preserve both identities when comparing a release asset with source.
 
