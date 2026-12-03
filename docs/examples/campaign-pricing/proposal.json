@@ -1,0 +1,24 @@
+{
+  "schema_version": "1",
+  "decision_source": "Synthetic touring demonstration, 5 s over 5 km at each requested power, local budget example",
+  "brief_sha256": "ec93a583570c8b44b94973fdbf594252ccff07305439749d95bde477c0ba3721",
+  "qualification_sha256": "a32c459d7d538b92e72d912664dd485a598cad771479f82f1ce0159e8c8cdb65",
+  "evidence": {
+    "path": "paired-speeds.json",
+    "sha256": "92071393c28c2c83f8194cec73e58378b5177f38d05e199521d72bc184750013"
+  },
+  "profile_sha256": "d236b38225be8596a2aa82330c51154df870dfe94fc133442e3e616935802089",
+  "workload_sha256": "364c99cb812e08404c6125315b21dff48ebf5a6c985772d55eeed9630cc3b2b2",
+  "powers_w": [
+    100,
+    160
+  ],
+  "distance_m": 5000,
+  "minimum_gain_s": 5,
+  "minimum_trials": 2,
+  "max_elapsed_s": 3600,
+  "verification_seconds": 60,
+  "currency": "USD",
+  "hourly_price": 0,
+  "max_cost": 0
+}

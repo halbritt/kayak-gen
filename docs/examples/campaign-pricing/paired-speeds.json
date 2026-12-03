@@ -1,0 +1,168 @@
+{
+  "schema_version": "1",
+  "brief_sha256": "ec93a583570c8b44b94973fdbf594252ccff07305439749d95bde477c0ba3721",
+  "qualification_sha256": "a32c459d7d538b92e72d912664dd485a598cad771479f82f1ce0159e8c8cdb65",
+  "baseline_design_hash": "92238cbe165f965e0c5f68c75317073d471f064f97c77d0557afa908beae2b68",
+  "source": "Synthetic arithmetic and decision controls. All speeds and constraint readings are fixtures.",
+  "evidence_class": "synthetic",
+  "speed_method": "Analytic touring speed fixture with coarse and fine readings in metres per second",
+  "operating_pose": "Identical declared running-pose method at the brief load",
+  "speed_studies": [
+    {
+      "power_w": 100,
+      "error_m_s": 0.0002,
+      "resolution_m_s": 0.003,
+      "controls": [
+        {
+          "expected_m_s": 2.0,
+          "observed_m_s": {
+            "coarse": 2.0001,
+            "fine": 2.0
+          }
+        },
+        {
+          "expected_m_s": 2.002,
+          "observed_m_s": {
+            "coarse": 2.0021,
+            "fine": 2.002
+          }
+        },
+        {
+          "expected_m_s": 3.5,
+          "observed_m_s": {
+            "coarse": 3.5001,
+            "fine": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "power_w": 160,
+      "error_m_s": 0.0002,
+      "resolution_m_s": 0.003,
+      "controls": [
+        {
+          "expected_m_s": 2.0,
+          "observed_m_s": {
+            "coarse": 2.0001,
+            "fine": 2.0
+          }
+        },
+        {
+          "expected_m_s": 2.002,
+          "observed_m_s": {
+            "coarse": 2.0021,
+            "fine": 2.002
+          }
+        },
+        {
+          "expected_m_s": 3.5,
+          "observed_m_s": {
+            "coarse": 3.5001,
+            "fine": 3.5
+          }
+        }
+      ]
+    }
+  ],
+  "baseline": [
+    {
+      "power_w": 100,
+      "speed_m_s": 2.5
+    },
+    {
+      "power_w": 160,
+      "speed_m_s": 3.0
+    }
+  ],
+  "trials": [
+    {
+      "label": "resolved beam trade",
+      "design_hash": "8ca050bc2b91630fa17fe1183bd8048cdae9dbf6bfa9c7ce8aa1d8b427ac2c87",
+      "changes": {
+        "beam_oa_m": 0.56
+      },
+      "conditions": "matched",
+      "requirement_values": {
+        "overall-beam": 0.56,
+        "wetted-area": 2.49
+      },
+      "readings": [
+        {
+          "power_w": 100,
+          "speed_m_s": 2.525
+        },
+        {
+          "power_w": 160,
+          "speed_m_s": 3.03
+        }
+      ]
+    },
+    {
+      "label": "below resolution",
+      "design_hash": "008b81c2cac139c15175a7270c790cfb3bc4cb2e212e8f7fdbcd53456e80730e",
+      "changes": {
+        "beam_oa_m": 0.54
+      },
+      "conditions": "matched",
+      "requirement_values": {
+        "overall-beam": 0.54,
+        "wetted-area": 2.49
+      },
+      "readings": [
+        {
+          "power_w": 100,
+          "speed_m_s": 2.501
+        },
+        {
+          "power_w": 160,
+          "speed_m_s": 3.001
+        }
+      ]
+    },
+    {
+      "label": "fixed width violation",
+      "design_hash": "ddd9eba36d53f74a5bd28cb94cf0af0cb1b180727792d925604897cf267514bf",
+      "changes": {
+        "beam_oa_m": 0.625
+      },
+      "conditions": "matched",
+      "requirement_values": {
+        "overall-beam": 0.625,
+        "wetted-area": 2.49
+      },
+      "readings": [
+        {
+          "power_w": 100,
+          "speed_m_s": 2.53
+        },
+        {
+          "power_w": 160,
+          "speed_m_s": 3.05
+        }
+      ]
+    },
+    {
+      "label": "relaxed historical comparison",
+      "design_hash": "d84887dbb621ff36cd1670667c40b5ca1f1756a9a7376aa92bde88786c560af0",
+      "changes": {
+        "beam_oa_m": 0.535
+      },
+      "conditions": "historical_counterfactual",
+      "requirement_values": {
+        "overall-beam": 0.535,
+        "wetted-area": 2.49
+      },
+      "readings": [
+        {
+          "power_w": 100,
+          "speed_m_s": 2.54
+        },
+        {
+          "power_w": 160,
+          "speed_m_s": 3.06
+        }
+      ]
+    }
+  ]
+}
