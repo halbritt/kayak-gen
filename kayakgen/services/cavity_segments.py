@@ -44,16 +44,35 @@ def _inspect(path: Path, segment: dict, envelope: list[float], tolerance: float)
     vertices, faces = np.unique(triangles.reshape(-1, 3), axis=0, return_inverse=True)
     faces = faces.reshape(-1, 3)
     edges = np.concatenate((faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]))
-    _, counts = np.unique(np.sort(edges, axis=1), axis=0, return_counts=True)
+    _, edge_ids, counts = np.unique(
+        np.sort(edges, axis=1), axis=0, return_inverse=True, return_counts=True
+    )
     if (counts != 2).any() or len(np.unique(edges, axis=0)) != len(edges):
         raise ValueError("serialized cavity has an open, non-manifold or misoriented edge")
+    # A disconnected inclusion can itself be a closed, consistently oriented shell.
+    face_pairs = (np.argsort(edge_ids.ravel()) % len(faces)).reshape(-1, 2)
+    neighbors = [[] for _ in faces]
+    for first, second in face_pairs:
+        neighbors[first].append(second)
+        neighbors[second].append(first)
+    reached = {0}
+    pending = [0]
+    while pending:
+        for neighbor in neighbors[pending.pop()]:
+            if neighbor not in reached:
+                reached.add(neighbor)
+                pending.append(neighbor)
+    if len(reached) != len(faces):
+        raise ValueError("serialized cavity contains disconnected shells")
     volume = (
         np.einsum("ij,ij->i", triangles[:, 0], np.cross(triangles[:, 1], triangles[:, 2])).sum() / 6
     )
     if volume <= 0:
         raise ValueError("serialized cavity has nonpositive signed volume")
     dims = np.ptp(vertices, axis=0)
-    if np.any(dims > np.asarray(envelope) + tolerance):
+    # STL rounding and cavity-section tolerances have separate meanings.
+    roundoff = 2 * np.spacing(np.max(np.abs(vertices), axis=0).astype(np.float32))
+    if np.any(dims > np.asarray(envelope) + roundoff):
         raise ValueError("serialized cavity exceeds the shop envelope")
     # Compare against the original design sections in metres at every sampled plane.
     # Read station coordinates from STL so missing planes or reversed offsets fail.
@@ -89,13 +108,7 @@ def write_cavity_segments(survey: dict, destination: Path) -> dict:
     destination.parent.mkdir(parents=True, exist_ok=True)
     parts = []
     # A common bed keeps adjacent end faces coincident at every split.
-    bed = (
-        min(
-            min(p[1] for row in s["cavity_sections"] for p in row["yz_m"])
-            for s in survey["segments"]
-        )
-        - profile["backing_depth_m"]
-    )
+    bed = survey["bed_z_m"]
     with TemporaryDirectory(dir=destination.parent, prefix=".cavity-") as staging:
         bundle = Path(staging) / "tool"
         bundle.mkdir()

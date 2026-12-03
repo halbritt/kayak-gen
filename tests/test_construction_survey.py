@@ -100,7 +100,32 @@ def test_readback_rejects_wrong_section_and_backing_outside_shop(tmp_path):
     section["cavity_sections"][1]["yz_m"][10][1] += 0.02
     with pytest.raises(ValueError, match="section coordinates"):
         _inspect(bundle / manifest["parts"][0]["file"], section, profile.shop_envelope_m, 1e-6)
-    shallow = profile.model_copy(update={"shop_envelope_m": (3, 1, 0.13)})
+    shallow = profile.model_copy(
+        update={"shop_envelope_m": (3, 1, 0.13), "inspection_tolerance_m": 0.02}
+    )
     with pytest.raises(ValueError, match="shop envelope"):
         write_cavity_segments(construction_survey(hull, shallow), tmp_path / "shallow")
     assert not (tmp_path / "shallow").exists()
+
+
+def test_serialized_cavity_rejects_disconnected_inclusion(tmp_path):
+    from stl import Mode, mesh
+
+    from kayakgen.services.cavity_segments import _inspect, write_cavity_segments
+
+    profile = ConstructionProfile.model_validate_json(PROFILE.read_bytes())
+    survey = construction_survey(Hull(), profile)
+    bundle = tmp_path / "tool"
+    manifest = write_cavity_segments(survey, bundle)
+    path = bundle / manifest["parts"][0]["file"]
+    data = mesh.Mesh.from_file(str(path)).data
+    tetra = mesh.Mesh(np.zeros(4, dtype=mesh.Mesh.dtype))
+    points = np.array(
+        [[-0.375, 0, -0.06], [-0.1875, 0.015, -0.06], [-0.1875, -0.015, -0.06], [-0.1875, 0, -0.03]]
+    )
+    tetra.vectors[:] = points[[[0, 1, 2], [0, 3, 1], [0, 2, 3], [1, 3, 2]]]
+    mesh.Mesh(np.concatenate((data, tetra.data))).save(str(path), mode=Mode.BINARY)
+    with pytest.raises(ValueError, match="disconnected"):
+        _inspect(
+            path, survey["segments"][0], profile.shop_envelope_m, profile.inspection_tolerance_m
+        )

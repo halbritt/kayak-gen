@@ -113,6 +113,7 @@ def construction_survey(hull: Hull, profile: ConstructionProfile) -> dict:
     geometry = hull.to_geometry()
     start = 0.0
     segments = []
+    z_ranges = []
     for segment in profile.segments:
         xs = (
             np.linspace(start, segment.end_fraction, profile.intervals_per_segment + 1) - 0.5
@@ -129,11 +130,7 @@ def construction_survey(hull: Hull, profile: ConstructionProfile) -> dict:
         undercut = np.any(np.diff(sections[:, :, 0], axis=1) < -1e-10, axis=1)
         extents = np.ptp(rings.reshape(-1, 3), axis=0)
         extents[1] += 2 * profile.flange_width_m
-        exceeds = [
-            axis
-            for axis, size, limit in zip("xyz", extents, profile.shop_envelope_m)
-            if size > limit + 1e-10
-        ]
+        z_ranges.append((float(sections[:, :, 1].min()), float(sections[:, :, 1].max())))
         segments.append(
             {
                 "start_fraction": start,
@@ -142,14 +139,22 @@ def construction_survey(hull: Hull, profile: ConstructionProfile) -> dict:
                 "cavity_sections": [
                     {"x_m": float(x), "yz_m": section.tolist()} for x, section in zip(xs, sections)
                 ],
-                "sampled_extents_with_side_flanges_m": extents.tolist(),
-                "shop_envelope_exceeded_axes": exceeds,
+                "tool_extents_m": extents.tolist(),
                 "undercut_stations_x_m": xs[undercut].tolist(),
                 "schedule": [group.model_dump() for group in segment.schedule],
                 **panel_estimate(area, segment.schedule, profile.materials),
             }
         )
         start = segment.end_fraction
+    bed = min(z_min for z_min, _ in z_ranges) - profile.backing_depth_m
+    for segment, (_, top) in zip(segments, z_ranges):
+        extents = segment["tool_extents_m"]
+        extents[2] = top - bed
+        segment["shop_envelope_exceeded_axes"] = [
+            axis
+            for axis, size, limit in zip("xyz", extents, profile.shop_envelope_m)
+            if size > limit + 1e-12
+        ]
     masses = [s["installed_ply_mass_kg"] for s in segments]
     return {
         "schema_version": "lower-shell-survey/1",
@@ -159,6 +164,7 @@ def construction_survey(hull: Hull, profile: ConstructionProfile) -> dict:
         "datum": "design frame in metres, amidships x=0, starboard +y, up +z",
         "surface": "lower hull, port to starboard boundary of the geometry hull part",
         "segments": segments,
+        "bed_z_m": bed,
         "installed_ply_mass_kg": np.sum(masses, axis=0).tolist()
         if all(m is not None for m in masses)
         else None,
