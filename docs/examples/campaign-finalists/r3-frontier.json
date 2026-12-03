@@ -1,0 +1,11 @@
+{
+  "basis": "Single-chain replay of arm_strict_r3: best recorded ledger gain.",
+  "contract": {
+    "path": "verify.json",
+    "sha256": "08a6c06769ac099120f7fa48759d02950674b062a7b87ab47150b592639697ec"
+  },
+  "entrants": [
+    "iter003_cand018"
+  ],
+  "schema_version": "kayakgen.finalist-roster/1"
+}

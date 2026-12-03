@@ -1,0 +1,16 @@
+{
+  "campaign": "v18",
+  "chain": "arm_strict",
+  "direction": "max",
+  "metric": "speed_gain",
+  "stages": [
+    {
+      "best": 0.002704619200053197,
+      "complete": true,
+      "evaluated": 960,
+      "feasible": 245,
+      "index": 1
+    }
+  ],
+  "unit": "kn"
+}

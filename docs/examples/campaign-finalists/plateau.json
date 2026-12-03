@@ -1,0 +1,26 @@
+{
+  "at_budget": "hold_missing",
+  "campaign": "v18",
+  "chains": {
+    "arm_strict_r3": {
+      "copies": [
+        {
+          "owner": "final",
+          "record": {
+            "path": "final-arm_strict_r3.json",
+            "sha256": "c672ed12c6fa145170179b64fe79ba6e4aa2cffee6d638190a10cb75874a4429"
+          }
+        }
+      ],
+      "owner": "final"
+    }
+  },
+  "direction": "max",
+  "evaluation_budget": 1000000,
+  "metric": "speed_gain",
+  "minimum_stages": 4,
+  "resolution": 0.0002,
+  "schema_version": "1",
+  "unit": "kn",
+  "window": 3
+}

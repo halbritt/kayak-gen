@@ -1,0 +1,28 @@
+{
+  "boat_commit": "57bd4ae22d9a9c7a4b332e9a9193966b9cf1f88c",
+  "sources": {
+    "final/arm_strict/progress.json": "66e818807cc0af9c821b837e4296e9f72bba00bfaef0cf93b8cf1f2bf91eda42",
+    "final/arm_strict_r1/progress.json": "b7c799682c0e77fb80483aea29487e2ec6a6c25136601f1bfae4d3f8a829fd3b",
+    "final/arm_strict_r2/progress.json": "4ea7e6d61a0719a94416ade3fdf3c106c8650edcabda6e57ad79d12c5631f9fe",
+    "final/arm_strict_r3/progress.json": "fbca7eeb734d7bec17e0ab92b7e00f338c8d0381f9ebc93478ea6befe7911673",
+    "final/arm_strict_r4/progress.json": "0246497ce6c76537bae53ad03d4ead86c7be908efd0e0336ae62d0034b5c6f9e",
+    "final/arm_strict_r5/progress.json": "a3431d5dfa835eaa9fe353497cc21cb769f29f50d6b03b7327cdd5f84aeb4658",
+    "original/arm_strict/progress.json": "ca38cb1e328e4aa9196822c7341efa95cd6893d781dacbb6e32dbae9c0ccdfa3",
+    "original/arm_strict_r1/progress.json": "0f477989d8d3b39a0467725fcd7e23c8c947dca2c6c1eac9a4cf7fd2c206ad23",
+    "r5/stage05/ledger.jsonl": "972411f57453d1f3ab03cf5b373e8ea2be2193571b67f08183442fea4932614c",
+    "r5/stage05/state.json": "e74047d845c7be5bf466556a566e90ce485e21b53efbdb25b72f5bb0494af533",
+    "seakeeping/iter021_cand010/candidate.hull.json": "59db2a3c271fa22d9a308f395b6c69a1185a6da11ffe53787f88cbedf677dbde",
+    "seakeeping/iter021_cand010/capytaine_seakeeping.json": "1318e4809d167ed79ffa37036d0d7a1955b4cb5f4d42df343d5b870f6dbe5a85",
+    "seakeeping/iter032_cand014/candidate.hull.json": "88d181c28c2e8d7a764b51cd913e3427aa0b24dd5fa416c60d52ded8ae7a65be",
+    "seakeeping/iter032_cand014/capytaine_seakeeping.json": "90b1cea7c8b1def278f675c3596026684fb83994244e449dec0f74c8d1030d49",
+    "seakeeping/iter036_cand018/candidate.hull.json": "9ab35a03c754bbd95b0b61456a21f8e90bd0c79f6ff1d801ad4fbf30f56456c5",
+    "seakeeping/iter036_cand018/capytaine_seakeeping.json": "502e081c82b651d2cf4b11292de4aed5c75c820e5b5454a3461f82e0e60845fd",
+    "tier01/iter021_cand010/candidate.hull.json": "59db2a3c271fa22d9a308f395b6c69a1185a6da11ffe53787f88cbedf677dbde",
+    "tier01/iter021_cand010/tier01_metrics.json": "7e1d7f3ffa5cd91610202bb5e9d56e991724de4d231e2794e054723596cc1f76",
+    "tier01/iter032_cand014/candidate.hull.json": "88d181c28c2e8d7a764b51cd913e3427aa0b24dd5fa416c60d52ded8ae7a65be",
+    "tier01/iter032_cand014/tier01_metrics.json": "7b5b5ba16670ef4fff212a91d2a65576653e9cc18dad99ab671d2961d11fb867",
+    "tier01/iter036_cand018/candidate.hull.json": "9ab35a03c754bbd95b0b61456a21f8e90bd0c79f6ff1d801ad4fbf30f56456c5",
+    "tier01/iter036_cand018/tier01_metrics.json": "46334e0d5dc436bcf557842c92cbe0d88e162b0ca7208a47c85f9fdfd777085f",
+    "verification_summary": "8d5cf01f7bf5586ba5f1b9b0e80cca6410f724928c84ed733837f9e6eb4b69be"
+  }
+}

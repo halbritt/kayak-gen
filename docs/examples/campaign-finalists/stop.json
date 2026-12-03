@@ -1,0 +1,100 @@
+{
+  "at_budget": "hold_missing",
+  "campaign": "v18",
+  "chains": {
+    "arm_strict": {
+      "copies": [
+        {
+          "owner": "original",
+          "record": {
+            "path": "original-arm_strict.json",
+            "sha256": "8bfa7025cadd18b00a6e38f3bfa9ae7abdf046717b207af1383a9c3b5840aa4f"
+          }
+        },
+        {
+          "owner": "final",
+          "record": {
+            "path": "final-arm_strict.json",
+            "sha256": "52116a42152c3290a4be9a17755d8d8670a1a9ef46dab16ac2779595aa5e2277"
+          }
+        }
+      ],
+      "owner": "final"
+    },
+    "arm_strict_r1": {
+      "copies": [
+        {
+          "owner": "original",
+          "record": {
+            "path": "original-arm_strict_r1.json",
+            "sha256": "d99b26926f3fed7893665cddaf8b1650c49534fc8c9db15eea1925ac276d6e01"
+          }
+        },
+        {
+          "owner": "final",
+          "record": {
+            "path": "final-arm_strict_r1.json",
+            "sha256": "b1f373913ee36cbc92186751ff85147159313a7602e14d92901714a8ae2009e3"
+          }
+        }
+      ],
+      "owner": "final"
+    },
+    "arm_strict_r2": {
+      "copies": [
+        {
+          "owner": "final",
+          "record": {
+            "path": "final-arm_strict_r2.json",
+            "sha256": "e963b1612c2ecee0ce9136a99daf8f57a59a42c212d058a0ec5c1c4fc3321f92"
+          }
+        }
+      ],
+      "owner": "final"
+    },
+    "arm_strict_r3": {
+      "copies": [
+        {
+          "owner": "final",
+          "record": {
+            "path": "final-arm_strict_r3.json",
+            "sha256": "c672ed12c6fa145170179b64fe79ba6e4aa2cffee6d638190a10cb75874a4429"
+          }
+        }
+      ],
+      "owner": "final"
+    },
+    "arm_strict_r4": {
+      "copies": [
+        {
+          "owner": "final",
+          "record": {
+            "path": "final-arm_strict_r4.json",
+            "sha256": "bad26d563b004b202f0589b18278e094fffec1159d78ffed3eb357aa379ad77d"
+          }
+        }
+      ],
+      "owner": "final"
+    },
+    "arm_strict_r5": {
+      "copies": [
+        {
+          "owner": "final",
+          "record": {
+            "path": "final-arm_strict_r5.json",
+            "sha256": "6db86a45f658c1a17c77f657413389dc89bd21ddbaf3821f7d453f819cceb382"
+          }
+        }
+      ],
+      "owner": "final"
+    }
+  },
+  "direction": "max",
+  "evaluation_budget": 1000000,
+  "metric": "speed_gain",
+  "minimum_stages": 4,
+  "resolution": 0.0002,
+  "schema_version": "1",
+  "unit": "kn",
+  "window": 3
+}

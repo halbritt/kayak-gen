@@ -1,0 +1,79 @@
+{
+  "campaign": "v18",
+  "chain": "arm_strict_r4",
+  "direction": "max",
+  "metric": "speed_gain",
+  "stages": [
+    {
+      "best": 0.0027100303947061497,
+      "complete": true,
+      "evaluated": 961,
+      "feasible": 281,
+      "index": 1
+    },
+    {
+      "best": 0.0029334937717540774,
+      "complete": true,
+      "evaluated": 961,
+      "feasible": 228,
+      "index": 2
+    },
+    {
+      "best": 0.0029920742327827674,
+      "complete": true,
+      "evaluated": 961,
+      "feasible": 244,
+      "index": 3
+    },
+    {
+      "best": 0.0030101968806108084,
+      "complete": true,
+      "evaluated": 961,
+      "feasible": 284,
+      "index": 4
+    },
+    {
+      "best": 0.0030179316223897246,
+      "complete": true,
+      "evaluated": 963,
+      "feasible": 232,
+      "index": 5
+    },
+    {
+      "best": 0.0030329826779693647,
+      "complete": true,
+      "evaluated": 961,
+      "feasible": 233,
+      "index": 6
+    },
+    {
+      "best": 0.0030378911005192557,
+      "complete": true,
+      "evaluated": 961,
+      "feasible": 181,
+      "index": 7
+    },
+    {
+      "best": 0.003077247369093724,
+      "complete": true,
+      "evaluated": 962,
+      "feasible": 191,
+      "index": 8
+    },
+    {
+      "best": 0.003077247369093724,
+      "complete": true,
+      "evaluated": 962,
+      "feasible": 164,
+      "index": 9
+    },
+    {
+      "best": 0.003077247369093724,
+      "complete": true,
+      "evaluated": 961,
+      "feasible": 180,
+      "index": 10
+    }
+  ],
+  "unit": "kn"
+}

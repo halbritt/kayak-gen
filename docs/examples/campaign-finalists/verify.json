@@ -1,0 +1,433 @@
+{
+  "baseline": "distribution_v2_v2:096b37dcb356d66fd0c1577ed0e0d96f001348e7c97456c54ebf1aa35da0794a",
+  "campaign": "v18",
+  "candidates": {
+    "iter003_cand018": {
+      "design": "distribution_v2_v2:34d37314b21d2b779269b76eb52e6421aa3859e821e90e3111d95e9c5d621009"
+    },
+    "iter006_cand016": {
+      "design": "distribution_v2_v2:8dcb4520e27094b080c30ba2c21114cd6bb3cec54bc70beed5a68d8055b52aa5"
+    },
+    "iter021_cand010": {
+      "design": "distribution_v2_v2:62d9d827dcde53a0543b2fa85b124e7e9bab8bf78e6b9399e17e0c81f7a94cc5",
+      "stage2": {
+        "path": "iter021_cand010-exact.json",
+        "sha256": "27403ec93897509b930157c0bc532090b029a745ba696b90b4745cdfb7fd70e7"
+      }
+    },
+    "iter029_cand013": {
+      "design": "distribution_v2_v2:db21f731a9fd3c608efa3e3f5437e87c751488c43c0efe43d21b0476572bc4ad"
+    },
+    "iter032_cand014": {
+      "design": "distribution_v2_v2:331546e2bfe28839c0ae52bed227fdc1982e5bf3919ac633e38aefb3ec36c8bd",
+      "stage2": {
+        "path": "iter032_cand014-exact.json",
+        "sha256": "252a912b545a0b1c4269f7d86b7cd33f7d63dd100a9274d1cc782b39fcc59433"
+      }
+    },
+    "iter036_cand018": {
+      "design": "distribution_v2_v2:32f88a7e3f3ee3b9827964b1dc3a0bdf2d486d92b8b3bc56d052fa7fdf8bdba2",
+      "stage2": {
+        "path": "iter036_cand018-exact.json",
+        "sha256": "f696138c8f5c1f83c886ca4af66b5770e7758ce3c11db434846c73bbcbf9cd66"
+      }
+    }
+  },
+  "conditions": "v18 gates 18, historical load and running-pose contract",
+  "schema_version": "1",
+  "stage1_gates": {
+    "gain": {
+      "comparison": "lt",
+      "limit": -0.05,
+      "unit": "N"
+    },
+    "no_loss": {
+      "comparison": "le",
+      "limit": 0,
+      "unit": "N"
+    }
+  },
+  "stage1_method": "v18 paired wave-field, wf60/wf80",
+  "stage2_gates": {
+    "buttock_0075_peak_deg": {
+      "comparison": "gt",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "catch_width_mm": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "entry_hollow_depth_mm": {
+      "comparison": "gt",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "entry_pinch_deg": {
+      "comparison": "gt",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "foot_clear_height_m": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "foot_clear_width_m": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "forebody_dk_ds_max": {
+      "comparison": "gt",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "forebody_k_min": {
+      "comparison": "gt",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "forebody_keel_groove_mm": {
+      "comparison": "gt",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "gm_225_cm": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "gz_225_10_mm": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "gz_225_20_mm": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "gz_225_30_mm": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "has_surface_fairing": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "kayakgen_waterline_hollow": {
+      "comparison": "gt",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "kn_225_120w": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "kn_225_40w": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "kn_225_60w": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "kn_225_90w": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "l4_m_min": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "l_oa_m_max": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "lcb_225_mm": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_bow_dips_4.5kn_bow_quarter_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_bow_dips_4.5kn_bow_quarter_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_bow_dips_4.5kn_following_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_bow_dips_4.5kn_following_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_bow_dips_4.5kn_head_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_bow_dips_4.5kn_head_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_bow_dips_4.5kn_stern_quarter_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_bow_dips_4.5kn_stern_quarter_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_bow_dips_5.7kn_bow_quarter_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_bow_dips_5.7kn_bow_quarter_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_bow_dips_5.7kn_following_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_bow_dips_5.7kn_following_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_bow_dips_5.7kn_head_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_bow_dips_5.7kn_head_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_bow_dips_5.7kn_stern_quarter_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_bow_dips_5.7kn_stern_quarter_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_pitch_4.5kn_following_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_pitch_4.5kn_following_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_pitch_4.5kn_stern_quarter_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_pitch_4.5kn_stern_quarter_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_pitch_5.7kn_following_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_pitch_5.7kn_following_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_pitch_5.7kn_stern_quarter_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_pitch_5.7kn_stern_quarter_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_roll_4.5kn_following_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_roll_4.5kn_following_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_roll_4.5kn_stern_quarter_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_roll_4.5kn_stern_quarter_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_roll_5.7kn_following_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_roll_5.7kn_following_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_roll_5.7kn_stern_quarter_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_roll_5.7kn_stern_quarter_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_seat_acc_4.5kn_bow_quarter_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_seat_acc_4.5kn_bow_quarter_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_seat_acc_4.5kn_following_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_seat_acc_4.5kn_following_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_seat_acc_4.5kn_head_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_seat_acc_4.5kn_head_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_seat_acc_4.5kn_stern_quarter_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_seat_acc_4.5kn_stern_quarter_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_seat_acc_5.7kn_bow_quarter_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_seat_acc_5.7kn_bow_quarter_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_seat_acc_5.7kn_following_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_seat_acc_5.7kn_following_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_seat_acc_5.7kn_head_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_seat_acc_5.7kn_head_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_seat_acc_5.7kn_stern_quarter_bay": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seak_seat_acc_5.7kn_stern_quarter_steep": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "seakeeping_gm_t_cm": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "transition_monotonic": {
+      "comparison": "gt",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "usca_4in_pct_min": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "watertight_and_volume": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    },
+    "z_min_m": {
+      "comparison": "ge",
+      "limit": 0,
+      "unit": "native gate margin"
+    }
+  },
+  "stage2_method": "v18 exact unguided tier01 and full Capytaine, gates 18",
+  "v18_observations": {
+    "path": "../../research/rfc0092/fixtures/finalists.json",
+    "sha256": "b68f969345a0fedc2ebb21205399230ef95706e91cec8b84d8f55fc5e7ce8c17"
+  }
+}

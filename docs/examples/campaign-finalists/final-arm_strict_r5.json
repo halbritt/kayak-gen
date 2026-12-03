@@ -1,0 +1,37 @@
+{
+  "campaign": "v18",
+  "chain": "arm_strict_r5",
+  "direction": "max",
+  "metric": "speed_gain",
+  "stages": [
+    {
+      "best": 0.00232434762340746,
+      "complete": true,
+      "evaluated": 961,
+      "feasible": 386,
+      "index": 1
+    },
+    {
+      "best": 0.0025463962730884284,
+      "complete": true,
+      "evaluated": 965,
+      "feasible": 523,
+      "index": 2
+    },
+    {
+      "best": 0.002945423409578929,
+      "complete": true,
+      "evaluated": 962,
+      "feasible": 329,
+      "index": 3
+    },
+    {
+      "best": 0.0030319024783735196,
+      "complete": true,
+      "evaluated": 961,
+      "feasible": 228,
+      "index": 4
+    }
+  ],
+  "unit": "kn"
+}
