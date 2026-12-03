@@ -1,0 +1,42 @@
+{
+  "schema_version": "1",
+  "name": "synthetic-touring-example",
+  "revision": "1",
+  "load_case": {"name": "example", "paddler_mass_kg": 76, "hull_mass_kg": 16, "cargo_mass_kg": 2, "seawater_density_kg_m3": 1000},
+  "operating_conditions": {},
+  "requirements": [
+    {
+      "id": "wetted-area",
+      "requested_behavior": "Reduce the wetted surface area at the example operating load.",
+      "kind": "target", "metric": "wetted_surface_m2", "unit": "m^2", "direction": "min",
+      "decision_source": "Synthetic touring example, revision 1",
+      "frame": "operating_waterplane", "operating_basis": "load_equilibrium",
+      "tradeability": "Rank feasible candidates by this objective.",
+      "evidence_required": "Converged load equilibrium and computed wetted surface area."
+    },
+    {
+      "id": "overall-beam",
+      "requested_behavior": "Fit the synthetic width envelope with a 2 mm computational margin.",
+      "kind": "hard_limit", "metric": "form.max_overall_beam_m", "unit": "m", "maximum": 0.62,
+      "acceptance_margin": 0.002, "decision_source": "Synthetic touring example, revision 1",
+      "frame": "design_exterior", "operating_basis": "geometry",
+      "tradeability": "Reject candidates over the effective width limit.",
+      "evidence_required": "Maximum exterior beam from the geometry evaluator."
+    },
+    {
+      "id": "pinch", "kind": "report_only", "metric": "form.plan_hollow_max_deg", "unit": "deg",
+      "requested_behavior": "Report the maximum plan-view hollow angle as a diagnostic for local pinching."
+    },
+    {
+      "id": "seat-height", "kind": "proposal",
+      "requested_behavior": "Consider keeping the paddler closer to the water.",
+      "question": "Which seat datum, operating load and threshold should apply?"
+    }
+  ],
+  "search": {
+    "name": "touring-example", "base_hull": {"length_m": 5.2, "beam_oa_m": 0.55, "draft_m": 0.12},
+    "search_space": {"beam_oa_m": {"kind": "uniform", "min": 0.52, "max": 0.6}},
+    "algorithm": {"kind": "nsga2", "population_size": 4, "generations": 1, "seed": 17},
+    "budget": {"max_evaluations": 4}
+  }
+}
