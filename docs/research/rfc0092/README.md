@@ -1,6 +1,6 @@
 # Which finalist survives the replay?
 
-At a 225 lb paddler load, the apparent v16 winner depends on a friction saving the method could not establish. Removing that credit turns a 0.0524 N benefit into a 0.1201 N penalty on the deciding comparison. The v18 selected hull survives its historical running-pose test. Its advantage clears the specified minimum by only 0.00364 N after the panel-method error allowance.
+At 225 lb total displacement (102.06 kg including the 13.6 kg hull), the apparent v16 winner depends on a friction saving the method could not establish. Removing that credit turns a 0.0524 N benefit into a 0.1201 N penalty on the deciding comparison. The v18 selected hull survives its historical running-pose test. Its advantage clears the specified minimum by only 0.00364 N after the panel-method error allowance.
 
 ## The decision at 5.5 kn
 
