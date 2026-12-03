@@ -1,0 +1,11 @@
+{
+  "backend": "cpu",
+  "devices": ["cpu"],
+  "seeds": [null],
+  "threads_per_chain": 2,
+  "evaluations_per_chain": 4,
+  "wall_seconds": 90,
+  "baseline_timeout_seconds": 40,
+  "progress_timeout_seconds": 40,
+  "reduced_hydrostatic_stations": 75
+}
