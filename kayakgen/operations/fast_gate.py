@@ -1,4 +1,4 @@
-"""Run the fixed pre-push subset; the complete release gate remains separate."""
+"""Run the fixed fast subset; the complete release gate remains separate."""
 
 from kayakgen.operations.gate import gate_entry
 

@@ -46,23 +46,35 @@ updates **every** affected file in this list:
 
 ## Pre-merge requirements
 
-Every commit must pass, in this order:
+Choose checks for the behavior changed in the proposed merge (D087). Check the
+complete diff going onto the target branch, including earlier commits on it.
 
-1. **`.venv/bin/python -m pytest -q`** — the full test suite must
-   be green, with only the documented OpenFOAM opt-in skips
-   (expected: 4 when OpenFOAM opt-ins are unset). The four are env-gated behind
-   `KAYAKGEN_OPENFOAM_SMOKE=1` + `KAYAKGEN_OPENFOAM_LOCAL_RUN=1`:
-   two in `tests/test_openfoam_v2512_smoke.py` and two
-   real-solver-path stage tests in `tests/test_cfd_run_stages.py`.
-   When the env knobs are set, the gated tests must pass instead
-   of skipping. Any other skip count means the environment is
-   missing dependencies or an unexpected test skip. Resolve it before merging.
-2. **`.venv/bin/python -m ruff check kayakgen tests`** — ruff must
-   pass. The `dev` extra installs Ruff.
-3. **No `git push --force`** to `main`. Force-push is only
+| Change | Before merging |
+| --- | --- |
+| Prose, roadmap, RFC or decision only | Run `git diff --check` on the change. Check the affected links, decision IDs, status and agreement between documents. Run any documentation-specific test that consumes a changed contract or example. |
+| Python code or tests | Run `mise run lint` and focused pytest for the changed behavior and affected callers. For example, a form-metric change starts with `mise run test -- tests/test_form_metrics.py`. Include search or exporter tests when they consume the changed metric. |
+| Build scripts, hooks or configuration | Exercise the changed command through its normal entry point, including a failure case. Include affected packaging, installation or integration checks. |
+| Shared contracts or uncertain impact | Check the affected producers and consumers. Use the semantic preflight below when applicable. Use the broader fast suite or the full gate when focused checks cannot bound the impact. |
+
+For a mixed change, combine the relevant checks. Record which checks ran
+and their results when landing. The installed push hook checks branch diffs
+for whitespace errors and conflict markers. Behavioral checks are selected
+by the contributor before the push.
+
+### Release candidates
+
+Run `mise run test:full` (or `scripts/full-gate.sh`) on the frozen release
+candidate. It runs complete pytest followed by Ruff. The four default skips
+are the two OpenFOAM smoke tests and two real-solver stage tests. With both
+documented OpenFOAM opt-ins enabled, those tests must pass. Investigate any
+other skip count before release.
+
+### Git requirements
+
+1. **No `git push --force`** to `main`. Force-push is only
    permitted on operator-owned feature branches, never on `main`
    even via `--force-with-lease`.
-4. **Co-author attribution** on any commit an agent participated
+2. **Co-author attribution** on any commit an agent participated
    in: `Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>`.
 
 ### Running tests with mise
@@ -74,7 +86,7 @@ described in this document and adds nothing to its meaning:
 mise tasks ls                                      # what exists
 mise run test -- tests/test_form_metrics.py -k class   # focused pytest; a selector is required
 mise run lint                                      # Ruff over kayakgen and tests
-mise run test:fast                                 # scripts/fast-gate.sh, the pre-push check
+mise run test:fast                                 # scripts/fast-gate.sh, optional broader check
 mise run test:full                                 # scripts/full-gate.sh, the release gate
 mise run test:full -- --receipt /outside/source/full-gate.json
 ```
@@ -87,10 +99,9 @@ and stops every process the gate started. Exit 124 or 137 with a
 test failure. `scripts/test-python.sh` picks the interpreter:
 `KAYAKGEN_PY`, then this worktree's `.venv`, then the primary
 checkout's `.venv`, so a linked worktree needs no setup. The scripts
-still work when called directly, and the pre-push hook still calls
-`scripts/fast-gate.sh`.
+still work when called directly.
 
-Requirements 1 and 2 have a mechanical form: `scripts/full-gate.sh`
+The release runner `scripts/full-gate.sh`
 runs the full suite, **enforces** the skip count, then runs Ruff — it
 exports `KAYAKGEN_ENFORCE_SKIP_PIN=1` so `tests/conftest.py` also
 enforces the count inside pytest, then parses the final pytest summary
@@ -131,7 +142,7 @@ be the real repository. Do not reintroduce those variables into a check's
 environment; pass an explicit `GIT_INDEX_FILE` only to a single Git command, as
 the source snapshot does.
 
-## Renderer admission for full and pre-push gates (RFC 0082)
+## Renderer admission for full and fast gates (RFC 0082)
 
 Both shell entry points use the same maintained runner and renderer policy.
 `--renderer software` is the default; `KAYAKGEN_GATE_RENDERER` selects the
@@ -195,19 +206,16 @@ four groups and physical-adapter routing.
 
 This command emits partial source-bound evidence. `not_applicable` means no group
 was selected. Every outcome keeps `release_acceptance=false` and
-`full_release_gate_required=true`; it does not replace either pre-merge check,
-change the four-skip pin, add a git hook or promote physical validation.
+`full_release_gate_required=true`; the full release gate and its skip pin still apply to release candidates.
 
 ## Local enforcement (pre-push hook)
 
-Install the fast pre-push hook once per clone:
-
-```sh
-scripts/install-hooks.sh
-```
-
-The hook runs Ruff and the fast pytest subset, including the OpenFOAM skip
-check. Before merging, run `scripts/full-gate.sh` for the complete suite.
+Run `scripts/install-hooks.sh` in each clone to install the current hook,
+including clones with the older fast-suite hook. The hook checks the Git
+objects being pushed. For an existing branch it compares the remote tip and
+the proposed tip. For a new branch it compares against the merge base with
+the remote-tracking main branch, or the empty tree if there is no such base.
+Tags and branch deletions have no branch diff to check.
 
 ## No-claim invariants (load-bearing)
 

@@ -30,7 +30,7 @@ python -m pip install -e '.[dev]'          # tests, linting, type checking
 
 After install, `kayakgen --help` should show the command list.
 
-For source changes, the release check is `scripts/full-gate.sh`: complete
+For release candidates, the release check is `scripts/full-gate.sh`: complete
 pytest, its documented skip pin, then Ruff. On hosts with the shared mise test tasks,
 `mise run test:full` runs the same gate and `mise run test -- <paths>`
 runs focused tests; `mise tasks ls` lists the tasks. A worktree can use
@@ -46,7 +46,7 @@ full check. See [release discipline](RELEASE_DISCIPLINE.md) and
 
 `scripts/full-gate.sh --renderer software --receipt /outside/source/full.json`
 uses verified Mesa rendering by default. `scripts/fast-gate.sh` accepts the same
-renderer/receipt options for its fixed pre-push subset. Receipt destinations must
+renderer/receipt options for its fixed fast subset. Receipt destinations must
 be new and outside source or inside an ignored directory. `KAYAKGEN_PY` selects
 the supported external interpreter, and `KAYAKGEN_GATE_RENDERER` selects the
 profile without changing a hook command.

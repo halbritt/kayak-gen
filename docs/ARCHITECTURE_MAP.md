@@ -26,7 +26,7 @@ kayakgen/
 │   ├── citation_closure.py      installed Pincite classifier → phase/packet-bound closure
 │   ├── completion.py            terminal audit + declared receipts → one action
 │   ├── gate.py                  fixed full/fast plans + source-bound receipts
-│   ├── fast_gate.py             dedicated pre-push plan entry point
+│   ├── fast_gate.py             fixed fast-suite entry point
 │   ├── renderer.py              actual context evidence + renderer resource policy
 │   ├── release.py               immutable source → wheel → inactive installed verification
 │   ├── release_*.py             manifests, staging, byte audit and actual installed workflows

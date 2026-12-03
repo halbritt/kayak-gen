@@ -16,11 +16,12 @@ labels shared by the UI, evaluators and saved results.
 ## Verification
 
 Follow the [release discipline](docs/RELEASE_DISCIPLINE.md) before landing a
-change. Run focused tests during development and the full gate before merging.
+change. Use checks scoped to the diff before merging. Run the full gate for release
+candidates and when the impact of a change calls for it.
 
 ```sh
 .venv/bin/python -m pytest -q tests/test_form_metrics.py
-scripts/full-gate.sh
+scripts/full-gate.sh  # frozen release candidate
 ```
 
 Where the shared host tasks are installed, `mise run test -- <paths>`,

@@ -119,6 +119,10 @@ Release notes for the kayakgen CLI, desktop and web frontends, and Python packag
 
 ### Changed
 
+- Routine merges use change-specific checks. Release candidates run the full
+  suite. Rerun `scripts/install-hooks.sh` in existing clones to replace the
+  former fast-suite hook with the lightweight branch diff check.
+
 - The `openfoam-interfoam-local` profile supports OpenCFD v2606 and records
   the selected solver release and build. `mesh-evidence` records its mesher
   release. Bound mesh packages retain the verified mesh files so the stock

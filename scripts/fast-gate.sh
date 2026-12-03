@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The pre-push convenience gate retains its fixed Ruff/pytest subset and skip pin.
+# The optional fast gate retains its fixed Ruff/pytest subset and skip pin.
 # It shares renderer admission with the complete release gate.
 # KAYAKGEN_PY keeps worktrees usable with the primary checkout's interpreter.
 set -euo pipefail

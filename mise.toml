@@ -7,7 +7,7 @@ description = "Focused pytest; pass paths or -k after --, e.g. mise run test -- 
 run = '''bash -c '[ "$#" -gt 0 ] || { echo "test: pass a selector after --; use test:fast or test:full for a gate" >&2; exit 2; }; exec "$(scripts/test-python.sh)" -m pytest -q "$@"' test'''
 
 [tasks."test:fast"]
-description = "Fast gate (Ruff + fixed pytest subset, about 10 min); the pre-push check"
+description = "Fast gate (Ruff + fixed pytest subset, about 10 min); optional broader check"
 run = '''bash -c 'KAYAKGEN_PY="$(scripts/test-python.sh)" exec mise run host:exec --timeout 30m -- scripts/fast-gate.sh "$@"' test:fast'''
 
 [tasks."test:full"]
