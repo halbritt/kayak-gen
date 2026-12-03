@@ -57,6 +57,7 @@ class PricingInputs:
         self.rehearsal["chains"] = [
             dict(
                 seed=spec.algorithm.seed,
+                executed_package_source_sha256="f" * 64,
                 chain_spec_sha256=spec_hash(spec),
                 completed_hulls=3,
                 failed_hulls=0,
@@ -71,6 +72,7 @@ class PricingInputs:
                 "spec": spec_hash(spec),
                 "profile": self.policy["profile_sha256"],
                 "runtime": self.rehearsal["runtime"],
+                "worker_sources": ["f" * 64],
             }
         )
 

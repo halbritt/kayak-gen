@@ -64,6 +64,12 @@ def _digest(payload) -> str:
                                      allow_nan=False).encode()).hexdigest()
 
 
+def workload_hash(spec_id: str, profile_id: str, runtime: dict, worker_sources: list[str]) -> str:
+    """Identity used by the rehearsal producer and its pricing consumer."""
+    return _digest({"spec": spec_id, "profile": profile_id, "runtime": runtime,
+                    "worker_sources": worker_sources})
+
+
 def chain_health(profile: Profile, *, phase: str, seconds_since_update: float,
                  returncode: int | None) -> str | None:
     if returncode is not None:
@@ -366,8 +372,8 @@ def rehearse(spec_path: Path, profile_path: Path, out: Path) -> dict:
     report = {
         "schema": "kayakgen.campaign-rehearsal/1", "status": "hold" if holds else "go",
         "holds": holds, "search_spec_sha256": spec_id, "profile_sha256": profile_id,
-        "workload_sha256": _digest({"spec": spec_id, "profile": profile_id, "runtime": runtime,
-                                    "worker_sources": [c["executed_package_source_sha256"] for c in chains]}),
+        "workload_sha256": workload_hash(spec_id, profile_id, runtime,
+                                        [c["executed_package_source_sha256"] for c in chains]),
         "profile": profile_data, "runtime": runtime, "backend": profile.backend,
         "concurrency": len(seeds), "elapsed_seconds": elapsed,
         "completed_hulls": completed, "feasible_hulls": feasible,

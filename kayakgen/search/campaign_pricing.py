@@ -286,6 +286,7 @@ def _trial(brief, compiled, qualification, proposal, evidence, baseline, studies
 class ChainMeasurement(Record):
     model_config = ConfigDict(extra="ignore")
     seed: int
+    executed_package_source_sha256: Digest
     chain_spec_sha256: Digest
     completed_hulls: Annotated[int, Field(ge=0)]
     failed_hulls: Annotated[int, Field(ge=0)]
@@ -309,15 +310,11 @@ class RehearsalSummary(Record):
     holds: list[str]
 
     def matches_observations(self, spec):
-        identity = {
-            "spec": self.search_spec_sha256,
-            "profile": self.profile_sha256,
-            "runtime": self.runtime,
-        }
-        if (
-            record_hash(self.profile) != self.profile_sha256
-            or record_hash(identity) != self.workload_sha256
-        ):
+        from kayakgen.search.campaign_rehearsal import workload_hash
+
+        identity = workload_hash(self.search_spec_sha256, self.profile_sha256, self.runtime,
+                                 [chain.executed_package_source_sha256 for chain in self.chains])
+        if record_hash(self.profile) != self.profile_sha256 or identity != self.workload_sha256:
             return False
         seeds = self.profile.get("seeds")
         if (
