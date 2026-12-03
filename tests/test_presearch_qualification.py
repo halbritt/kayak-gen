@@ -109,3 +109,18 @@ def test_cfd_nulls_and_matched_near_twins():
     assert not valid["flags"]
     assert jumped["drag_delta_N"] == pytest.approx(-0.585336612333, abs=1e-9)
     assert "pitch drift" in jumped["flags"] and r["discrimination_bound_N"] is None
+
+
+def test_historical_command_delivers_both_finalists_and_the_qualification_hold():
+    result = CliRunner().invoke(
+        app, ["presearch", "historical", str(ROOT / "docs/research/rfc0092")]
+    )
+    assert result.exit_code == 0, result.output
+    report = json.loads(result.output)
+    assert report["finalists"]["v18"]["cleared"][0] == "iter036_cand018"
+    assert not report["finalists"]["v16"]["candidates"]["r0_s5_iter007_cand015"]["debit_only"][
+        "clears_bar"
+    ]
+    assert report["seakeeping"]["overall_status"] == "held"
+    assert report["paired_cfd"]["permitted_use"] == "report_only"
+    assert report["fresh_pair"]["fresh"] != report["fresh_pair"]["archived"]

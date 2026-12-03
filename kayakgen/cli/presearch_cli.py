@@ -71,7 +71,7 @@ def replay_command(fixture: Path):
 @presearch_app.command("historical")
 def historical_command(directory: Path):
     """Replay the RFC 0092 benchmark and its historical method controls."""
-    from kayakgen.search.finalist_replay import replay_finalists
+    from kayakgen.search.finalist_replay import compare_fresh_pair, replay_finalists
     from kayakgen.search.geometry_controls import replay_geometry_controls
     from kayakgen.search.paired_cfd_controls import replay_paired_cfd
     from kayakgen.search.seakeeping_replay import replay_seakeeping
@@ -79,6 +79,9 @@ def historical_command(directory: Path):
     def report():
         return {
             "finalists": replay_finalists(directory / "fixtures/finalists.json"),
+            "fresh_pair": compare_fresh_pair(
+                directory / "fixtures/finalists.json", directory / "fixtures/fresh_pair.json"
+            ),
             "paired_cfd": replay_paired_cfd(directory / "paired-cfd/extract.json"),
             "seakeeping": replay_seakeeping(directory / "seakeeping/controls.json"),
             "geometry": replay_geometry_controls(directory / "geometry-controls/extract.json"),

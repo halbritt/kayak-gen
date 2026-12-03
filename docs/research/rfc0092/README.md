@@ -17,6 +17,10 @@ The first opportunity to catch the v16 error is the objective review, before sea
 
 Three of six v18 finalists clear the recorded error-aware promotion checks. The selected hull’s level-pose change is **+0.006022 N** at 5.5 kn. The original contract used running pose. Including the level-pose error gives +0.009430 N. Its two hydrostatic shortfalls are **0.00085506 cm in GM** and **0.00004171 mm in GZ at 20°**, both inside the historical arithmetic tolerances. A strict floor would reject the hull. The panel error allowance covers disagreement among readings and grids. Physical resistance and hydrostatic measurement error remain unquantified.
 
+## Fresh numerical check
+
+Four new CPU panel solves used the archived 5.5 kn running sinkage and trim for the v18 baseline and selected hull on both grids. The resulting upper net change was **−0.053676 N**, compared with **−0.053644 N** from the archived GPU run. The largest individual force difference was 0.000131 N. The new calculation independently repeats this comparison at one speed and pose. The remainder of the finalist replay uses retained numerical observations.
+
 ## What the historical controls resolve
 
 | Measurement | Observation | Permitted conclusion |
