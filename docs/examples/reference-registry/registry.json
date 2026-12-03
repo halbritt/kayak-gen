@@ -1,0 +1,97 @@
+{
+  "schema_version": "1",
+  "references": [
+    {
+      "reference_id": "synthetic-sections",
+      "origin": "Analytic asymmetric station cuts generated for RFC 0092 reference-frame tests.",
+      "source_kind": "synthetic",
+      "format": "section_points",
+      "source": {
+        "path": "sections.json",
+        "sha256": "0e170309f1ee5a49bd3f434b90787478663077a11a5a9ae830319786a4fe8786"
+      },
+      "frame": {
+        "unit": "m",
+        "scale": 1,
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "origin_m": [
+          0,
+          0,
+          0
+        ],
+        "datum": "fixed paddler station at seat center, x aft, y starboard, z up"
+      },
+      "conditions": {
+        "pose": "fixed",
+        "load": {
+          "paddler_mass_kg": 60.0,
+          "hull_mass_kg": 12.0,
+          "cargo_mass_kg": 0.0,
+          "kg_above_keel_m": 0.28
+        },
+        "speed_knots": 0,
+        "sinkage_m": 0,
+        "trim_deg": 0,
+        "method": "section_width_v1"
+      },
+      "rights": {
+        "license_identifier": "MIT",
+        "attribution": "Retain the repository LICENSE notice.",
+        "source_locator": "docs/examples/reference-registry/sections.json",
+        "redistribution_authorized": true,
+        "attribution_required": true
+      },
+      "comparison_permitted": true
+    },
+    {
+      "reference_id": "scaled-twin",
+      "origin": "Analytic asymmetric station cuts generated for RFC 0092 reference-frame tests.",
+      "source_kind": "synthetic",
+      "format": "section_points",
+      "source": {
+        "path": "model-sections.json",
+        "sha256": "e3bf99a64f9210957911e1c5f0ed39f2ae595ceec18acab7b902fb0576ac4fd3"
+      },
+      "frame": {
+        "unit": "cm",
+        "scale": 3.125,
+        "axes": [
+          "y",
+          "-x",
+          "z"
+        ],
+        "origin_m": [
+          -1,
+          -0.125,
+          0
+        ],
+        "datum": "fixed paddler station at seat center, x aft, y starboard, z up"
+      },
+      "conditions": {
+        "pose": "fixed",
+        "load": {
+          "paddler_mass_kg": 60.0,
+          "hull_mass_kg": 12.0,
+          "cargo_mass_kg": 0.0,
+          "kg_above_keel_m": 0.28
+        },
+        "speed_knots": 0,
+        "sinkage_m": 0,
+        "trim_deg": 0,
+        "method": "section_width_v1"
+      },
+      "rights": {
+        "license_identifier": "MIT",
+        "attribution": "Retain the repository LICENSE notice.",
+        "source_locator": "docs/examples/reference-registry/model-sections.json",
+        "redistribution_authorized": true,
+        "attribution_required": true
+      },
+      "comparison_permitted": true
+    }
+  ]
+}
