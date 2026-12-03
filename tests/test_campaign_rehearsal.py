@@ -1,3 +1,4 @@
+import hashlib
 import json
 import shutil
 from unittest import mock
@@ -6,7 +7,11 @@ import pytest
 
 from kayakgen.search.active.runner import run_search
 from kayakgen.search.campaign_rehearsal import (
-    Profile, chain_health, device_holds, rehearse, restore_checkpoint,
+    Profile,
+    chain_health,
+    device_holds,
+    rehearse,
+    restore_checkpoint,
 )
 from kayakgen.search.campaign_rehearsal_checkpoint import pull_checkpoint
 
@@ -14,15 +19,23 @@ from kayakgen.search.campaign_rehearsal_checkpoint import pull_checkpoint
 def _inputs(directory, **changes):
     spec = {
         "name": "short local CPU benchmark",
-        "base_hull": {"length_m": 4.5, "beam_oa_m": .55, "draft_m": .12},
-        "search_space": {"beam_wl_m": {"kind": "uniform", "min": .46, "max": .53}},
+        "base_hull": {"length_m": 4.5, "beam_oa_m": 0.55, "draft_m": 0.12},
+        "search_space": {"beam_wl_m": {"kind": "uniform", "min": 0.46, "max": 0.53}},
         "algorithm": {"kind": "nsga2", "population_size": 2, "generations": 2, "seed": 23},
         "objectives": [{"metric": "displaced_mass_kg", "direction": "min"}],
-        "evaluators": {"hydrostatic_stations": 21}, "budget": {"max_evaluations": 4},
+        "evaluators": {"hydrostatic_stations": 21},
+        "budget": {"max_evaluations": 4},
     }
-    profile = {"backend": "cpu", "devices": ["cpu"], "seeds": [None], "evaluations_per_chain": 4,
-               "baseline_timeout_seconds": 30, "progress_timeout_seconds": 15, "wall_seconds": 90,
-               "reduced_hydrostatic_stations": 11} | changes
+    profile = {
+        "backend": "cpu",
+        "devices": ["cpu"],
+        "seeds": [None],
+        "evaluations_per_chain": 4,
+        "baseline_timeout_seconds": 30,
+        "progress_timeout_seconds": 15,
+        "wall_seconds": 90,
+        "reduced_hydrostatic_stations": 11,
+    } | changes
     spec_path, profile_path = directory / "spec.json", directory / "profile.json"
     spec_path.write_text(json.dumps(spec))
     profile_path.write_text(json.dumps(profile))
@@ -39,7 +52,10 @@ def test_real_rehearsal_interrupted_pull_recovery_and_resume(tmp_path):
     assert report["completed_hulls_per_hour"] == pytest.approx(4 * 3600 / report["elapsed_seconds"])
     chain = report["chains"][0]
     assert chain["chain_spec_sha256"] == report["search_spec_sha256"]
-    assert chain["baseline"]["hull_design_hash"] == chain["reduced_resolution_baseline"]["hull_design_hash"]
+    assert (
+        chain["baseline"]["hull_design_hash"]
+        == chain["reduced_resolution_baseline"]["hull_design_hash"]
+    )
     assert chain["baseline"]["values"]["displaced_mass_kg"] > 0
     assert [c["evaluations"] for c in chain["checkpoints"]] == [2, 4, 4]
 
@@ -51,13 +67,28 @@ def test_real_rehearsal_interrupted_pull_recovery_and_resume(tmp_path):
     receipt = restore_checkpoint(root / "pull", restored_first, snapshot_sha256=early)
     assert receipt["run_id"] == chain["run_id"]
     assert pull_checkpoint(restored_first, interrupted)["snapshot_sha256"] == early
+
+    # A self-consistent receipt must still describe the restored native run.
+    imported = root / "pull" / early
+    wrong = json.loads((imported / "receipt.json").read_bytes())
+    wrong["run_id"] = "another-run"
+    altered = json.dumps(wrong).encode()
+    digest = hashlib.sha256(altered).hexdigest()
+    supplied = root / "pull" / digest
+    shutil.copytree(imported, supplied)
+    (supplied / "receipt.json").write_bytes(altered)
+    with pytest.raises(ValueError, match="native run identity"):
+        restore_checkpoint(root / "pull", tmp_path / "wrong", snapshot_sha256=digest)
+
     def interrupt_partial_copy(source, destination, **_):
         destination.mkdir()
         shutil.copyfile(source / "state.json", destination / "state.json")
         raise InterruptedError("transfer stopped after copying state")
 
-    with mock.patch("kayakgen.search.campaign_rehearsal_checkpoint.shutil.copytree",
-                    side_effect=interrupt_partial_copy):
+    with mock.patch(
+        "kayakgen.search.campaign_rehearsal_checkpoint.shutil.copytree",
+        side_effect=interrupt_partial_copy,
+    ):
         with pytest.raises(InterruptedError):
             pull_checkpoint(root / "run", interrupted)
     assert json.loads((interrupted / "latest.json").read_text()) == {"snapshot_sha256": early}
@@ -103,7 +134,9 @@ def test_slow_baseline_health_and_real_stopped_worker(tmp_path):
     spec_path, profile_path = _inputs(tmp_path)
     profile = Profile.model_validate_json(profile_path.read_bytes())
     assert chain_health(profile, phase="baseline", seconds_since_update=20, returncode=None) is None
-    assert "exceeded" in chain_health(profile, phase="search", seconds_since_update=20, returncode=None)
+    assert "exceeded" in chain_health(
+        profile, phase="search", seconds_since_update=20, returncode=None
+    )
     launch = subprocess.Popen
 
     def stop_our_worker(*args, **kwargs):
@@ -120,8 +153,10 @@ def test_slow_baseline_health_and_real_stopped_worker(tmp_path):
     assert result["completed_hulls_per_hour"] is None
 
 
-@pytest.mark.parametrize("profile", [{"seeds": [None, 23]}, {"wall_seconds": float("nan")},
-                                     {"reduced_hydrostatic_stations": 21}])
+@pytest.mark.parametrize(
+    "profile",
+    [{"seeds": [None, 23]}, {"wall_seconds": float("nan")}, {"reduced_hydrostatic_stations": 21}],
+)
 def test_invalid_or_duplicated_workload_is_rejected(tmp_path, profile):
     spec_path, profile_path = _inputs(tmp_path, **profile)
     with pytest.raises(ValueError):

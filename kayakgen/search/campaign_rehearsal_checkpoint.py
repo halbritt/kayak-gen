@@ -1,4 +1,5 @@
 """Publish and recover a quiescent active-search ledger as one checked snapshot."""
+
 from __future__ import annotations
 
 import hashlib
@@ -12,7 +13,7 @@ from tempfile import TemporaryDirectory
 from kayakgen.io.json import write_text_atomic
 from kayakgen.search.active.runner import _RunnerState, _candidate_key, spec_hash
 from kayakgen.search.active.spec import load_search_spec
-from kayakgen.services.artifact_store import load_run_manifest
+from kayakgen.services.artifact_store import RunManifest, load_run_manifest
 
 
 def _hash(path: Path) -> str:
@@ -30,7 +31,7 @@ def _inventory(root: Path) -> dict[str, str]:
     return hashes
 
 
-def _check_ledger(root: Path, hashes: dict[str, str]) -> None:
+def _check_ledger(root: Path, hashes: dict[str, str]) -> RunManifest:
     manifest = load_run_manifest(root)
     if manifest is None or manifest.kind != "search" or not manifest.provenance_complete:
         raise ValueError("missing complete native search manifest")
@@ -42,12 +43,16 @@ def _check_ledger(root: Path, hashes: dict[str, str]) -> None:
     state = _RunnerState.model_validate_json((root / "state.json").read_bytes())
     if state.seed != spec.algorithm.seed:
         raise ValueError("checkpoint seed differs from its search spec")
-    if any(_candidate_key(manifest.spec_hash, entry.genome) != entry.candidate_key
-           for entry in state.pending_queue):
+    if any(
+        _candidate_key(manifest.spec_hash, entry.genome) != entry.candidate_key
+        for entry in state.pending_queue
+    ):
         raise ValueError("checkpoint pending candidate differs from its search spec")
     for member, ref in manifest.artifacts.items():
         if hashes.get(member) != ref.artifact_hash:
             raise ValueError(f"checkpoint member differs from runner manifest: {member}")
+
+    return manifest
 
 
 def _separate(source: Path, destination: Path) -> None:
@@ -68,8 +73,7 @@ def pull_checkpoint(run_dir: Path, pull_dir: Path) -> dict:
         shutil.copytree(run_dir, stage / "run", symlinks=True)
         if _inventory(stage / "run") != before:
             raise ValueError("ledger changed during pull")
-        _check_ledger(stage / "run", before)
-        run_manifest = load_run_manifest(stage / "run")
+        run_manifest = _check_ledger(stage / "run", before)
         receipt = {
             "schema": "kayakgen.campaign-pull/1",
             "run_id": run_manifest.run_id,
@@ -100,21 +104,30 @@ def verified_snapshot(pull_dir: Path, digest: str) -> tuple[Path, dict]:
         raise ValueError("checkpoint receipt digest mismatch")
     receipt = json.loads(receipt_path.read_text())
     run_dir = snapshot / "run"
-    if (run_dir.is_symlink() or receipt.get("schema") != "kayakgen.campaign-pull/1"
-            or _inventory(run_dir) != receipt.get("files")):
+    if (
+        not isinstance(receipt, dict)
+        or run_dir.is_symlink()
+        or receipt.get("schema") != "kayakgen.campaign-pull/1"
+        or _inventory(run_dir) != receipt.get("files")
+    ):
         raise ValueError("checkpoint file inventory differs")
-    _check_ledger(run_dir, receipt["files"])
+    manifest = _check_ledger(run_dir, receipt["files"])
+    if (manifest.run_id, manifest.spec_hash) != (receipt.get("run_id"), receipt.get("spec_sha256")):
+        raise ValueError("checkpoint receipt differs from native run identity")
     return run_dir, receipt
 
 
-def restore_checkpoint(pull_dir: Path, destination: Path, *, snapshot_sha256: str | None = None) -> dict:
+def restore_checkpoint(
+    pull_dir: Path, destination: Path, *, snapshot_sha256: str | None = None
+) -> dict:
     """Restore to a fresh tree. The native runner retains ownership checks on resume."""
     _separate(pull_dir, destination)
     if destination.exists() or destination.is_symlink():
         raise ValueError("restore destination already exists")
     digest = snapshot_sha256
     if digest is None:
-        digest = json.loads((pull_dir / "latest.json").read_text())["snapshot_sha256"]
+        pointer = json.loads((pull_dir / "latest.json").read_text())
+        digest = pointer.get("snapshot_sha256") if isinstance(pointer, dict) else None
     run_dir, receipt = verified_snapshot(pull_dir, digest)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=destination.parent, prefix=".restore-") as temporary:
@@ -123,5 +136,9 @@ def restore_checkpoint(pull_dir: Path, destination: Path, *, snapshot_sha256: st
         if _inventory(stage) != receipt["files"]:
             raise ValueError("restored files failed verification")
         stage.rename(destination)
-    return {"snapshot_sha256": digest, "run_id": receipt["run_id"],
-            "spec_sha256": receipt["spec_sha256"], "file_count": len(receipt["files"])}
+    return {
+        "snapshot_sha256": digest,
+        "run_id": receipt["run_id"],
+        "spec_sha256": receipt["spec_sha256"],
+        "file_count": len(receipt["files"]),
+    }

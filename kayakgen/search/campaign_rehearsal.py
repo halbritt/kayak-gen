@@ -1,4 +1,5 @@
 """Bounded target-host rehearsal using the native active search and its artifact ledger."""
+
 from __future__ import annotations
 
 import argparse
@@ -20,8 +21,13 @@ from kayakgen.io.json import write_text_atomic
 from kayakgen.model.hull import Hull
 from kayakgen.search.active.constraints import evaluate_constraints
 from kayakgen.search.active.runner import (
-    SearchRunRecord, _make_sweep_spec_shim, _objective_value, _record_has_numerical_evidence,
-    resolve_objectives, run_search, spec_hash,
+    SearchRunRecord,
+    _make_sweep_spec_shim,
+    _objective_value,
+    _record_has_numerical_evidence,
+    resolve_objectives,
+    run_search,
+    spec_hash,
 )
 from kayakgen.search.active.spec import SearchSpec, load_search_spec
 from kayakgen.search.campaign_rehearsal_checkpoint import pull_checkpoint, restore_checkpoint
@@ -60,32 +66,48 @@ def _save(path: Path, payload: dict) -> None:
 
 
 def _digest(payload) -> str:
-    return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":"),
-                                     allow_nan=False).encode()).hexdigest()
+    return hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ).hexdigest()
 
 
 def workload_hash(spec_id: str, profile_id: str, runtime: dict, worker_sources: list[str]) -> str:
     """Identity used by the rehearsal producer and its pricing consumer."""
-    return _digest({"spec": spec_id, "profile": profile_id, "runtime": runtime,
-                    "worker_sources": worker_sources})
+    return _digest(
+        {
+            "spec": spec_id,
+            "profile": profile_id,
+            "runtime": runtime,
+            "worker_sources": worker_sources,
+        }
+    )
 
 
-def chain_health(profile: Profile, *, phase: str, seconds_since_update: float,
-                 returncode: int | None) -> str | None:
+def chain_health(
+    profile: Profile, *, phase: str, seconds_since_update: float, returncode: int | None
+) -> str | None:
     if returncode is not None:
         if returncode != 0 or phase != "completed":
             return f"chain stopped in {phase} (exit {returncode})"
         return None
-    limit = (profile.baseline_timeout_seconds if phase in ("startup", "baseline")
-             else profile.progress_timeout_seconds)
+    limit = (
+        profile.baseline_timeout_seconds
+        if phase in ("startup", "baseline")
+        else profile.progress_timeout_seconds
+    )
     if seconds_since_update > limit:
         return f"{phase} exceeded progress allowance of {limit:g} s"
     return None
 
 
 def device_holds(requested: list[str], observed_by_chain: list[str]) -> list[str]:
-    holds = [f"idle requested device {device}" for device in requested if device not in observed_by_chain]
-    holds.extend(f"unexpected execution device {device}" for device in sorted(set(observed_by_chain) - set(requested)))
+    holds = [
+        f"idle requested device {device}" for device in requested if device not in observed_by_chain
+    ]
+    holds.extend(
+        f"unexpected execution device {device}"
+        for device in sorted(set(observed_by_chain) - set(requested))
+    )
     return holds
 
 
@@ -101,10 +123,16 @@ class _Progress:
         self.update("baseline")
 
     def update(self, phase: str):
-        _save(self.root / "health.json", {
-            "phase": phase, "updated_monotonic": time.monotonic(), "evaluations": self.evaluations,
-            "durable_evaluations": self.last_pulled, "observed_device": "cpu",
-        })
+        _save(
+            self.root / "health.json",
+            {
+                "phase": phase,
+                "updated_monotonic": time.monotonic(),
+                "evaluations": self.evaluations,
+                "durable_evaluations": self.last_pulled,
+                "observed_device": "cpu",
+            },
+        )
 
     def candidate_completed(self, *, realized_evaluations: int, **_):
         self.evaluations = realized_evaluations
@@ -117,12 +145,15 @@ class _Progress:
         pointer = pull_checkpoint(self.root / "run", self.root / "pull")
         finished = time.monotonic()
         self.pull_seconds += finished - started
-        self.pull_history.append({
-            **pointer, "evaluations": self.evaluations,
-            "evaluations_since_previous": self.evaluations - self.last_pulled,
-            "seconds_since_previous": finished - self.checkpoint_time,
-            "pull_seconds": finished - started,
-        })
+        self.pull_history.append(
+            {
+                **pointer,
+                "evaluations": self.evaluations,
+                "evaluations_since_previous": self.evaluations - self.last_pulled,
+                "seconds_since_previous": finished - self.checkpoint_time,
+                "pull_seconds": finished - started,
+            }
+        )
         self.checkpoint_time = finished
         self.last_pulled = self.evaluations
         self.update("search")
@@ -146,8 +177,13 @@ def _baseline(spec: SearchSpec, out: Path) -> dict:
         else:
             parameters[name] = value
     result = _evaluate_candidate(
-        hull=hull, spec=_make_sweep_spec_shim(spec), index=0, candidate_key="baseline",
-        params=parameters, attempted=spec.base_hull, out=out,
+        hull=hull,
+        spec=_make_sweep_spec_shim(spec),
+        index=0,
+        candidate_key="baseline",
+        params=parameters,
+        attempted=spec.base_hull,
+        out=out,
     )
     values = {o.metric: _objective_value(result, o.metric) for o in resolve_objectives(spec)}
     violations = evaluate_constraints(result.summary, spec.constraints)
@@ -155,10 +191,14 @@ def _baseline(spec: SearchSpec, out: Path) -> dict:
     missing.extend(item.metric for item in violations if item.actual is None)
     if result.status != "complete" or missing:
         raise ValueError(f"baseline {result.status}; missing admissible measurements {missing}")
-    return {"seconds": time.monotonic() - started, "hull_design_hash": hull.design_hash(),
-            "values": values, "constraint_violations": [v.model_dump() for v in violations],
-            "evaluator_versions": result.evaluator_versions,
-            "evaluator_settings": result.evaluator_settings}
+    return {
+        "seconds": time.monotonic() - started,
+        "hull_design_hash": hull.design_hash(),
+        "values": values,
+        "constraint_violations": [v.model_dump() for v in violations],
+        "evaluator_versions": result.evaluator_versions,
+        "evaluator_settings": result.evaluator_settings,
+    }
 
 
 def _run_chain(root: Path) -> None:
@@ -169,14 +209,21 @@ def _run_chain(root: Path) -> None:
     baseline = _baseline(spec, root / "baseline")
     reduced = None
     if profile.reduced_hydrostatic_stations is not None:
-        options = spec.evaluators.model_copy(update={"hydrostatic_stations": profile.reduced_hydrostatic_stations})
-        reduced = _baseline(spec.model_copy(update={"evaluators": options}), root / "reduced-baseline")
+        options = spec.evaluators.model_copy(
+            update={"hydrostatic_stations": profile.reduced_hydrostatic_stations}
+        )
+        reduced = _baseline(
+            spec.model_copy(update={"evaluators": options}), root / "reduced-baseline"
+        )
     comparison = None
     if reduced is not None:
-        comparison = {"scope": "same baseline hull and load; reduced hydrostatic resolution",
-                      "reduced_minus_search_seconds": reduced["seconds"] - baseline["seconds"],
-                      "reduced_minus_search_values": {key: reduced["values"][key] - value
-                                                      for key, value in baseline["values"].items()}}
+        comparison = {
+            "scope": "same baseline hull and load; reduced hydrostatic resolution",
+            "reduced_minus_search_seconds": reduced["seconds"] - baseline["seconds"],
+            "reduced_minus_search_values": {
+                key: reduced["values"][key] - value for key, value in baseline["values"].items()
+            },
+        }
     progress.update("search")
     started = time.monotonic()
     progress.checkpoint_time = started
@@ -186,23 +233,34 @@ def _run_chain(root: Path) -> None:
     search_seconds = time.monotonic() - started - progress.pull_seconds
     objectives = resolve_objectives(spec)
     feasible = [
-        row.candidate_key for row in ledger.candidates
-        if row.status == "complete" and _record_has_numerical_evidence(row, objectives)
+        row.candidate_key
+        for row in ledger.candidates
+        if row.status == "complete"
+        and _record_has_numerical_evidence(row, objectives)
         and all(_objective_value(row, o.metric) is not None for o in objectives)
     ]
-    _save(root / "result.json", {
-        "baseline": baseline, "reduced_resolution_baseline": reduced,
-        "approximation_comparison": comparison, "executed_package_source_sha256": _loaded_source_digest(),
-        "seed": spec.algorithm.seed, "chain_spec_sha256": spec_hash(spec),
-        "run_id": json.loads((root / "run/_store/manifest.json").read_text())["run_id"],
-        "method": spec.algorithm.kind, "observed_device": "cpu",
-        "search_seconds_excluding_pull": search_seconds,
-        "pull_seconds": progress.pull_seconds, "checkpoints": progress.pull_history,
-        "termination_reason": ledger.search_metadata.termination_reason,
-        "completed_hulls": ledger.completed_count + ledger.constraint_failed_count,
-        "failed_hulls": ledger.failed_count, "feasible_hulls": len(feasible),
-        "feasible_candidate_keys": feasible,
-    })
+    _save(
+        root / "result.json",
+        {
+            "baseline": baseline,
+            "reduced_resolution_baseline": reduced,
+            "approximation_comparison": comparison,
+            "executed_package_source_sha256": _loaded_source_digest(),
+            "seed": spec.algorithm.seed,
+            "chain_spec_sha256": spec_hash(spec),
+            "run_id": json.loads((root / "run/_store/manifest.json").read_text())["run_id"],
+            "method": spec.algorithm.kind,
+            "observed_device": "cpu",
+            "search_seconds_excluding_pull": search_seconds,
+            "pull_seconds": progress.pull_seconds,
+            "checkpoints": progress.pull_history,
+            "termination_reason": ledger.search_metadata.termination_reason,
+            "completed_hulls": ledger.completed_count + ledger.constraint_failed_count,
+            "failed_hulls": ledger.failed_count,
+            "feasible_hulls": len(feasible),
+            "feasible_candidate_keys": feasible,
+        },
+    )
     progress.update("completed")
 
 
@@ -215,21 +273,31 @@ def _loaded_source_digest() -> str:
         if name and name.endswith(".py"):
             path = Path(name).resolve()
             if path.is_relative_to(package):
-                sources[path.relative_to(package).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+                sources[path.relative_to(package).as_posix()] = hashlib.sha256(
+                    path.read_bytes()
+                ).hexdigest()
     return _digest(sources)
 
 
 def _runtime() -> dict:
     from kayakgen import __version__
-    dependencies = {name: importlib.metadata.version(name) for name in ("numpy", "numpy-stl", "pydantic")}
+
+    dependencies = {
+        name: importlib.metadata.version(name) for name in ("numpy", "numpy-stl", "pydantic")
+    }
     memory_limit = Path("/sys/fs/cgroup/memory.max")
     memory = memory_limit.read_text().strip() if memory_limit.is_file() else ""
     return {
-        "host": platform.node(), "machine": platform.machine(), "system": platform.platform(),
-        "python": platform.python_version(), "kayakgen": __version__,
+        "host": platform.node(),
+        "machine": platform.machine(),
+        "system": platform.platform(),
+        "python": platform.python_version(),
+        "kayakgen": __version__,
         "dependencies": dependencies,
         "cgroup_memory_limit_bytes": int(memory) if memory.isdigit() else None,
-        "cpu_affinity": sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None,
+        "cpu_affinity": sorted(os.sched_getaffinity(0))
+        if hasattr(os, "sched_getaffinity")
+        else None,
     }
 
 
@@ -245,7 +313,9 @@ def _resident_bytes(pid: int) -> int | None:
     return None
 
 
-def _watch(profile: Profile, chain_dirs: list[Path], deadline: float) -> tuple[list[str], list[dict], int | None]:
+def _watch(
+    profile: Profile, chain_dirs: list[Path], deadline: float
+) -> tuple[list[str], list[dict], int | None]:
     """Observe a real worker per seed; an exit or elapsed allowance yields a diagnosable hold."""
     running = []
     peak_rss = None
@@ -256,17 +326,33 @@ def _watch(profile: Profile, chain_dirs: list[Path], deadline: float) -> tuple[l
             env = os.environ.copy()
             # Console scripts and callers in other directories must launch this same package.
             package_parent = str(Path(__file__).resolve().parents[2])
-            env["PYTHONPATH"] = os.pathsep.join(filter(None, (package_parent, env.get("PYTHONPATH"))))
+            env["PYTHONPATH"] = os.pathsep.join(
+                filter(None, (package_parent, env.get("PYTHONPATH")))
+            )
             # The rehearsal has its own index. Restored data retains native run location checks.
             env["KAYAKGEN_INDEX_DB"] = str(root / "index.sqlite")
-            for key in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
-                        "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS"):
+            for key in (
+                "OPENBLAS_NUM_THREADS",
+                "MKL_NUM_THREADS",
+                "OMP_NUM_THREADS",
+                "VECLIB_MAXIMUM_THREADS",
+                "NUMEXPR_NUM_THREADS",
+                "BLIS_NUM_THREADS",
+            ):
                 env[key] = str(profile.threads_per_chain)
             with (root / "worker.log").open("w") as log:
                 try:
                     process = subprocess.Popen(
-                        [sys.executable, "-m", "kayakgen.search.campaign_rehearsal", "--worker", str(root)],
-                        env=env, stdout=log, stderr=subprocess.STDOUT,
+                        [
+                            sys.executable,
+                            "-m",
+                            "kayakgen.search.campaign_rehearsal",
+                            "--worker",
+                            str(root),
+                        ],
+                        env=env,
+                        stdout=log,
+                        stderr=subprocess.STDOUT,
                     )
                 except OSError as exc:
                     holds.append(f"{root.name}: cannot launch worker ({exc})")
@@ -284,13 +370,29 @@ def _watch(profile: Profile, chain_dirs: list[Path], deadline: float) -> tuple[l
                     if rss is not None:
                         rss_samples.append(rss)
                 path = root / "health.json"
-                state = json.loads(path.read_text()) if path.exists() else {
-                    "phase": "startup", "updated_monotonic": started, "evaluations": 0, "durable_evaluations": 0}
-                error = chain_health(profile, phase=state["phase"], returncode=code,
-                                     seconds_since_update=time.monotonic() - state["updated_monotonic"])
+                state = (
+                    json.loads(path.read_text())
+                    if path.exists()
+                    else {
+                        "phase": "startup",
+                        "updated_monotonic": started,
+                        "evaluations": 0,
+                        "durable_evaluations": 0,
+                    }
+                )
+                error = chain_health(
+                    profile,
+                    phase=state["phase"],
+                    returncode=code,
+                    seconds_since_update=time.monotonic() - state["updated_monotonic"],
+                )
                 if error:
                     failure = root / "failure.json"
-                    reason = json.loads(failure.read_text())["error"] if failure.exists() else "see worker.log"
+                    reason = (
+                        json.loads(failure.read_text())["error"]
+                        if failure.exists()
+                        else "see worker.log"
+                    )
                     holds.append(f"{root.name}: {error} ({reason})")
                 states.append(state)
             if rss_samples:
@@ -321,9 +423,13 @@ def rehearse(spec_path: Path, profile_path: Path, out: Path) -> dict:
     seeds = [spec.algorithm.seed if seed is None else seed for seed in profile.seeds]
     if len(set(seeds)) != len(seeds):
         raise ValueError("each chain must have a distinct effective seed")
-    if (profile.reduced_hydrostatic_stations is not None and
-            profile.reduced_hydrostatic_stations >= spec.evaluators.hydrostatic_stations):
-        raise ValueError("reduced hydrostatic station count must be smaller than the search setting")
+    if (
+        profile.reduced_hydrostatic_stations is not None
+        and profile.reduced_hydrostatic_stations >= spec.evaluators.hydrostatic_stations
+    ):
+        raise ValueError(
+            "reduced hydrostatic station count must be smaller than the search setting"
+        )
     out.mkdir(parents=True, exist_ok=False)
     profile_data = profile.model_dump(mode="json")
     _save(out / "profile.json", profile_data)
@@ -332,7 +438,9 @@ def rehearse(spec_path: Path, profile_path: Path, out: Path) -> dict:
     profile_id = _digest(profile_data)
     holds = []
     if profile.backend != "cpu":
-        holds.append(f"active search uses the CPU evaluator; requested {profile.backend} has no runner adapter")
+        holds.append(
+            f"active search uses the CPU evaluator; requested {profile.backend} has no runner adapter"
+        )
     if profile.devices != ["cpu"]:
         holds.extend(device_holds(profile.devices, []))
     deadline_seconds = profile.wall_seconds
@@ -350,7 +458,10 @@ def rehearse(spec_path: Path, profile_path: Path, out: Path) -> dict:
             root = out / f"chain-{index}"
             root.mkdir()
             algorithm = spec.algorithm.model_copy(update={"seed": seed})
-            _save(root / "input.json", spec.model_copy(update={"algorithm": algorithm}).model_dump(mode="json"))
+            _save(
+                root / "input.json",
+                spec.model_copy(update={"algorithm": algorithm}).model_dump(mode="json"),
+            )
             chain_dirs.append(root)
         errors, states, peak_rss = _watch(profile, chain_dirs, started + deadline_seconds)
         holds.extend(errors)
@@ -363,23 +474,34 @@ def rehearse(spec_path: Path, profile_path: Path, out: Path) -> dict:
             if item["failed_hulls"]:
                 holds.append(f"{root.name}: {item['failed_hulls']} evaluator failures")
             if item["completed_hulls"] < profile.evaluations_per_chain:
-                holds.append(f"{root.name}: completed {item['completed_hulls']} of "
-                             f"{profile.evaluations_per_chain} requested trials")
+                holds.append(
+                    f"{root.name}: completed {item['completed_hulls']} of "
+                    f"{profile.evaluations_per_chain} requested trials"
+                )
     if chain_dirs:
         holds.extend(device_holds(profile.devices, [c["observed_device"] for c in chains]))
     completed = sum(c["completed_hulls"] for c in chains)
     feasible = sum(c["feasible_hulls"] for c in chains)
     report = {
-        "schema": "kayakgen.campaign-rehearsal/1", "status": "hold" if holds else "go",
-        "holds": holds, "search_spec_sha256": spec_id, "profile_sha256": profile_id,
-        "workload_sha256": workload_hash(spec_id, profile_id, runtime,
-                                        [c["executed_package_source_sha256"] for c in chains]),
-        "profile": profile_data, "runtime": runtime, "backend": profile.backend,
-        "concurrency": len(seeds), "elapsed_seconds": elapsed,
-        "completed_hulls": completed, "feasible_hulls": feasible,
+        "schema": "kayakgen.campaign-rehearsal/1",
+        "status": "hold" if holds else "go",
+        "holds": holds,
+        "search_spec_sha256": spec_id,
+        "profile_sha256": profile_id,
+        "workload_sha256": workload_hash(
+            spec_id, profile_id, runtime, [c["executed_package_source_sha256"] for c in chains]
+        ),
+        "profile": profile_data,
+        "runtime": runtime,
+        "backend": profile.backend,
+        "concurrency": len(seeds),
+        "elapsed_seconds": elapsed,
+        "completed_hulls": completed,
+        "feasible_hulls": feasible,
         "completed_hulls_per_hour": 3600 * completed / elapsed if not holds else None,
         "feasible_hulls_per_hour": 3600 * feasible / elapsed if not holds else None,
-        "chains": chains, "last_worker_observations": states,
+        "chains": chains,
+        "last_worker_observations": states,
         "peak_concurrent_worker_rss_bytes": peak_rss,
         "last_observed_evaluations_since_pull": [
             state["evaluations"] - state["durable_evaluations"] for state in states

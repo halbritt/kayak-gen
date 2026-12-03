@@ -312,8 +312,12 @@ class RehearsalSummary(Record):
     def matches_observations(self, spec):
         from kayakgen.search.campaign_rehearsal import workload_hash
 
-        identity = workload_hash(self.search_spec_sha256, self.profile_sha256, self.runtime,
-                                 [chain.executed_package_source_sha256 for chain in self.chains])
+        identity = workload_hash(
+            self.search_spec_sha256,
+            self.profile_sha256,
+            self.runtime,
+            [chain.executed_package_source_sha256 for chain in self.chains],
+        )
         if record_hash(self.profile) != self.profile_sha256 or identity != self.workload_sha256:
             return False
         seeds = self.profile.get("seeds")
