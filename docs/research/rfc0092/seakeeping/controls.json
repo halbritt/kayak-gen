@@ -1,0 +1,457 @@
+{
+  "schema_version": "1",
+  "reference": {
+    "revision": "7f02cfde79f5ddbb9ee472e66603cf34d5e8f3f7",
+    "path": "data/rsi-seakeeping-reference.json",
+    "sha256": "60c6b32a731c5be9df0127901cc42ccd30997d96a0284966d9dd30499742ae68",
+    "rule_path": "rsi/gates.py",
+    "rule_sha256": "49eded6e2c91050d369a536334ba7a0c0abbac9906c586e3088932be62e9b2db",
+    "repair_path": "cad/run_capytaine_seakeeping.py",
+    "repair_sha256": "7a61b0cfcb12c7d01ce8a1c7c78f7adcb38f65f997df49751050230f1767b62c",
+    "conditions": [
+      [4.5, "bow_quarter", "Bay chop (Hs 0.35m, Tp 2.5s)"],
+      [4.5, "bow_quarter", "Steep whitecaps (Hs 0.65m, Tp 3.8s)"],
+      [4.5, "following", "Bay chop (Hs 0.35m, Tp 2.5s)"],
+      [4.5, "following", "Steep whitecaps (Hs 0.65m, Tp 3.8s)"],
+      [4.5, "head", "Bay chop (Hs 0.35m, Tp 2.5s)"],
+      [4.5, "head", "Steep whitecaps (Hs 0.65m, Tp 3.8s)"],
+      [4.5, "stern_quarter", "Bay chop (Hs 0.35m, Tp 2.5s)"],
+      [4.5, "stern_quarter", "Steep whitecaps (Hs 0.65m, Tp 3.8s)"],
+      [5.7, "bow_quarter", "Bay chop (Hs 0.35m, Tp 2.5s)"],
+      [5.7, "bow_quarter", "Steep whitecaps (Hs 0.65m, Tp 3.8s)"],
+      [5.7, "following", "Bay chop (Hs 0.35m, Tp 2.5s)"],
+      [5.7, "following", "Steep whitecaps (Hs 0.65m, Tp 3.8s)"],
+      [5.7, "head", "Bay chop (Hs 0.35m, Tp 2.5s)"],
+      [5.7, "head", "Steep whitecaps (Hs 0.65m, Tp 3.8s)"],
+      [5.7, "stern_quarter", "Bay chop (Hs 0.35m, Tp 2.5s)"],
+      [5.7, "stern_quarter", "Steep whitecaps (Hs 0.65m, Tp 3.8s)"]
+    ],
+    "condition_fields": ["speed_kn", "heading", "sea"],
+    "metric_fields": ["bow_dips_per_min", "seat_acc_rms_ms2"],
+    "k10_9_225": [
+      [4.14, 1.26],
+      [2.38, 1.316],
+      [0.0, 0.051],
+      [0.0, 0.139],
+      [11.85, 1.224],
+      [9.67, 1.346],
+      [0.0, 0.124],
+      [0.0, 0.228],
+      [6.07, 1.632],
+      [3.85, 1.65],
+      [0.0, 0.019],
+      [0.0, 0.09],
+      [15.22, 1.707],
+      [13.07, 1.785],
+      [0.0, 0.079],
+      [0.0, 0.173]
+    ],
+    "epic18x_225": [
+      [6.27, 1.416],
+      [3.92, 1.437],
+      [0.01, 0.052],
+      [0.01, 0.141],
+      [14.94, 1.412],
+      [12.5, 1.496],
+      [0.0, 0.126],
+      [0.0, 0.229],
+      [8.69, 1.828],
+      [5.9, 1.809],
+      [0.0, 0.019],
+      [0.0, 0.09],
+      [18.91, 1.928],
+      [16.46, 1.974],
+      [0.0, 0.08],
+      [0.0, 0.173]
+    ]
+  },
+  "pairs": {
+    "iter063_cand002": {
+      "raw": {
+        "source_key": "seak/iter063_cand002/capytaine_seakeeping.json",
+        "sha256": "955a4d9cdc13b3774332159878c83d4f6cea7e4ef97812aa5d03b544ab7a7483",
+        "hull_file_sha256": "09b8aee1f96096542a3644a17dc0c81fac4d18bfa0050ade66789b29fe7b5f91",
+        "quick": false,
+        "mass_kg": 102.058,
+        "lid_panels": 290,
+        "repaired_points": null,
+        "values": [
+          [4.35, 1.269],
+          [2.53, 1.322],
+          [0.0, 0.051],
+          [0.0, 0.139],
+          [12.09, 1.223],
+          [9.91, 1.347],
+          [0.0, 0.124],
+          [0.0, 0.228],
+          [6.34, 1.642],
+          [4.06, 1.658],
+          [0.0, 0.019],
+          [0.0, 0.09],
+          [15.59, 1.674],
+          [13.42, 1.766],
+          [0.0, 0.079],
+          [0.0, 0.173]
+        ]
+      },
+      "repaired": {
+        "source_key": "seakfix/iter063_cand002/capytaine_seakeeping.json",
+        "sha256": "d8a0d35fcfc75e35a5b1dfbd546bcf54533d0cbb55135c12ba56c1f72f24cd18",
+        "hull_file_sha256": "09b8aee1f96096542a3644a17dc0c81fac4d18bfa0050ade66789b29fe7b5f91",
+        "quick": false,
+        "mass_kg": 102.058,
+        "lid_panels": 290,
+        "repaired_points": [],
+        "values": [
+          [4.35, 1.269],
+          [2.53, 1.322],
+          [0.0, 0.051],
+          [0.0, 0.139],
+          [12.09, 1.223],
+          [9.91, 1.347],
+          [0.0, 0.124],
+          [0.0, 0.228],
+          [6.34, 1.642],
+          [4.06, 1.658],
+          [0.0, 0.019],
+          [0.0, 0.09],
+          [15.59, 1.674],
+          [13.42, 1.766],
+          [0.0, 0.079],
+          [0.0, 0.173]
+        ]
+      }
+    },
+    "iter075_cand007": {
+      "raw": {
+        "source_key": "seak/iter075_cand007/capytaine_seakeeping.json",
+        "sha256": "e26bc531a94a0c40175a57e7a687e3b36a71b321f307aa968abf9ed70a5d0d76",
+        "hull_file_sha256": "f0ab885003aac72cb80e10232c144b0a769b9b880bf7960e1840b31fdef84913",
+        "quick": false,
+        "mass_kg": 102.058,
+        "lid_panels": 164,
+        "repaired_points": null,
+        "values": [
+          [4.39, 1.271],
+          [2.56, 1.324],
+          [0.0, 0.051],
+          [0.0, 0.139],
+          [12.15, 1.225],
+          [9.96, 1.349],
+          [0.0, 0.124],
+          [0.0, 0.228],
+          [6.4, 1.661],
+          [4.11, 1.672],
+          [0.0, 0.019],
+          [0.0, 0.09],
+          [44.17, 7.7],
+          [34.81, 6.423],
+          [0.0, 0.079],
+          [0.0, 0.173]
+        ]
+      },
+      "repaired": {
+        "source_key": "seakfix/iter075_cand007/capytaine_seakeeping.json",
+        "sha256": "17c11bbf42bc11e7ff74de5c339662169dbbfb1eb15ef0fa20260b6feba840c4",
+        "hull_file_sha256": "f0ab885003aac72cb80e10232c144b0a769b9b880bf7960e1840b31fdef84913",
+        "quick": false,
+        "mass_kg": 102.058,
+        "lid_panels": 164,
+        "repaired_points": [
+          {
+            "speed_kn": 5.7,
+            "heading": "head",
+            "period_s": 1.2,
+            "encounter_omega": 13.43
+          },
+          {
+            "speed_kn": 5.7,
+            "heading": "bow_quarter",
+            "period_s": 1.05,
+            "encounter_omega": 13.56
+          }
+        ],
+        "values": [
+          [4.39, 1.271],
+          [2.56, 1.324],
+          [0.0, 0.051],
+          [0.0, 0.139],
+          [12.15, 1.225],
+          [9.96, 1.349],
+          [0.0, 0.124],
+          [0.0, 0.228],
+          [6.37, 1.651],
+          [4.09, 1.665],
+          [0.0, 0.019],
+          [0.0, 0.09],
+          [15.69, 1.682],
+          [13.5, 1.772],
+          [0.0, 0.079],
+          [0.0, 0.173]
+        ]
+      }
+    },
+    "iter075_cand008": {
+      "raw": {
+        "source_key": "seak/iter075_cand008/capytaine_seakeeping.json",
+        "sha256": "ee242ef00aa584ca5d179430eed2e906c9ae1b6b5de364e982c9a61fbbb5cbcc",
+        "hull_file_sha256": "4ae058d1f3d16655f09b4b3d3be7217c14fbe3835cf204525cfb88717eefd514",
+        "quick": false,
+        "mass_kg": 102.058,
+        "lid_panels": 160,
+        "repaired_points": null,
+        "values": [
+          [4.39, 1.272],
+          [2.56, 1.325],
+          [0.0, 0.051],
+          [0.0, 0.139],
+          [12.13, 1.227],
+          [9.95, 1.35],
+          [0.0, 0.124],
+          [0.0, 0.228],
+          [6.35, 1.669],
+          [4.08, 1.677],
+          [0.0, 0.019],
+          [0.0, 0.09],
+          [22.24, 3.232],
+          [18.2, 2.887],
+          [0.0, 0.079],
+          [0.0, 0.173]
+        ]
+      },
+      "repaired": {
+        "source_key": "seakfix/iter075_cand008/capytaine_seakeeping.json",
+        "sha256": "1c668b501695d35e215b24548ad2915122ad56821145ba68ceffaa981e4dc12a",
+        "hull_file_sha256": "4ae058d1f3d16655f09b4b3d3be7217c14fbe3835cf204525cfb88717eefd514",
+        "quick": false,
+        "mass_kg": 102.058,
+        "lid_panels": 160,
+        "repaired_points": [
+          {
+            "speed_kn": 5.7,
+            "heading": "head",
+            "period_s": 1.2,
+            "encounter_omega": 13.43
+          },
+          {
+            "speed_kn": 5.7,
+            "heading": "bow_quarter",
+            "period_s": 1.05,
+            "encounter_omega": 13.56
+          }
+        ],
+        "values": [
+          [4.39, 1.272],
+          [2.56, 1.325],
+          [0.0, 0.051],
+          [0.0, 0.139],
+          [12.13, 1.227],
+          [9.95, 1.35],
+          [0.0, 0.124],
+          [0.0, 0.228],
+          [6.35, 1.651],
+          [4.08, 1.665],
+          [0.0, 0.019],
+          [0.0, 0.09],
+          [15.65, 1.683],
+          [13.48, 1.773],
+          [0.0, 0.079],
+          [0.0, 0.173]
+        ]
+      }
+    }
+  },
+  "frequency_probe": {
+    "source_key": "seakdiag/diag2.json",
+    "sha256": "317e0c66982fa827ca4dc94ff769a0ae022c0b86aa8d858a251eb42967366ec0",
+    "reader_sha256": "de412121feb15223b1287858cbb0cce5d3119df4abc3d062fd7d202797fc4a38",
+    "candidate": "iter075_cand007",
+    "speed_kn": 5.7,
+    "heading": "head",
+    "periods_s": [1.05, 1.2, 1.35],
+    "fields": ["F3_abs", "F5_abs", "A33", "B33", "A55", "B55"],
+    "default": [
+      [124.55206124141938, 1726.5216314097584, 193.40443512811956, 727.0183715143154, 201.2886129245433, 936.2085785005161],
+      [14704.143307406042, 23289.877470411066, -136.18193647151935, -251.98359985673963, 291.8763180509752, 1241.2712761571381],
+      [1171.6014818593612, 2335.8760985293584, 180.48026612790613, 1019.3622388637547, 194.06513255515213, 1333.9915206407636]
+    ],
+    "fine_r0.02": [
+      [2894.5771569696235, 2404.770027503376, -35.2946958978028, -1493.173067089416, 210.51324707425783, 819.5033642410837],
+      [397.0043076786856, 1776.025611906725, 186.21732000261193, 840.1992051157014, 192.41072651759472, 1119.3432250117817],
+      [1235.5624346925767, 2437.116195302842, 182.70396792220325, 1025.3366389853982, 194.53962102181808, 1354.2459341350902]
+    ]
+  },
+  "legacy_controls": {
+    "v4_lowered": {
+      "source_key": "v4/tier2_lp750.json",
+      "sha256": "b2e74b20ca777ad82691f06cacc76322dfe4fb0029a08da76c6ba5d686109dab",
+      "design_hash": "distribution_v2_v2:c0360f82e49c738b0830479a56ab93be533d09f0dc6888f723cb729533acf699",
+      "fields": ["condition", "bow_dips_per_min", "v023_bow_dips_per_min", "recorded_margin_per_min"],
+      "rows": [
+        [
+          [4.5, "head", "Bay chop"],
+          12.2,
+          11.86,
+          -0.0621
+        ],
+        [
+          [4.5, "head", "Steep whitecaps"],
+          9.99,
+          9.68,
+          -0.0648
+        ],
+        [
+          [4.5, "bow_quarter", "Bay chop"],
+          5.0,
+          4.71,
+          -0.1194
+        ],
+        [
+          [4.5, "bow_quarter", "Steep whitecaps"],
+          2.89,
+          2.7,
+          -0.0495
+        ],
+        [
+          [5.7, "head", "Bay chop"],
+          15.58,
+          15.17,
+          -0.0825
+        ],
+        [
+          [5.7, "head", "Steep whitecaps"],
+          13.42,
+          13.04,
+          -0.0844
+        ],
+        [
+          [5.7, "bow_quarter", "Bay chop"],
+          6.4,
+          6.11,
+          -0.0984
+        ],
+        [
+          [5.7, "bow_quarter", "Steep whitecaps"],
+          4.1,
+          3.88,
+          -0.0618
+        ]
+      ],
+      "rule_revision": "c9dbc98ee7f3f9f4f376fb5d1f5aad1f81a1f591"
+    },
+    "v4_held": {
+      "source_key": "v4/tier2_held100.json",
+      "sha256": "5951b58874fadd6ce3a46fc45d189d524785f0cba8bf12050eead57d88582bf3",
+      "design_hash": "distribution_v2_v2:09266776898a74fbfede7c2449750f03b6e9f437f12ba561b5292be24224bd56",
+      "fields": ["condition", "bow_dips_per_min", "v023_bow_dips_per_min", "recorded_margin_per_min"],
+      "rows": [
+        [
+          [4.5, "head", "Bay chop"],
+          11.75,
+          11.86,
+          0.3879
+        ],
+        [
+          [4.5, "head", "Steep whitecaps"],
+          9.58,
+          9.68,
+          0.3452
+        ],
+        [
+          [4.5, "bow_quarter", "Bay chop"],
+          4.32,
+          4.71,
+          0.5606
+        ],
+        [
+          [4.5, "bow_quarter", "Steep whitecaps"],
+          2.47,
+          2.7,
+          0.3705
+        ],
+        [
+          [5.7, "head", "Bay chop"],
+          15.06,
+          15.17,
+          0.4375
+        ],
+        [
+          [5.7, "head", "Steep whitecaps"],
+          12.94,
+          13.04,
+          0.3956
+        ],
+        [
+          [5.7, "bow_quarter", "Bay chop"],
+          6.03,
+          6.11,
+          0.2716
+        ],
+        [
+          [5.7, "bow_quarter", "Steep whitecaps"],
+          3.82,
+          3.88,
+          0.2182
+        ]
+      ],
+      "rule_revision": "c9dbc98ee7f3f9f4f376fb5d1f5aad1f81a1f591"
+    },
+    "v5_held": {
+      "source_key": "v5/v5_held100.json",
+      "sha256": "ab1d66418d6d009bd9dd9080df059fd00142116bd8dccf98662f25529e1d0a80",
+      "design_hash": "distribution_v2_v2:09266776898a74fbfede7c2449750f03b6e9f437f12ba561b5292be24224bd56",
+      "fields": ["condition", "bow_dips_per_min", "v023_bow_dips_per_min", "epic_bow_dips_per_min"],
+      "rows": [
+        [
+          [4.5, "head", "Bay chop"],
+          11.73,
+          11.85,
+          14.94
+        ],
+        [
+          [4.5, "head", "Steep whitecaps"],
+          9.56,
+          9.67,
+          12.5
+        ],
+        [
+          [4.5, "bow_quarter", "Bay chop"],
+          4.08,
+          4.14,
+          6.27
+        ],
+        [
+          [4.5, "bow_quarter", "Steep whitecaps"],
+          2.34,
+          2.38,
+          3.92
+        ],
+        [
+          [5.7, "head", "Bay chop"],
+          15.13,
+          15.22,
+          18.91
+        ],
+        [
+          [5.7, "head", "Steep whitecaps"],
+          12.99,
+          13.07,
+          16.46
+        ],
+        [
+          [5.7, "bow_quarter", "Bay chop"],
+          6.0,
+          6.07,
+          8.69
+        ],
+        [
+          [5.7, "bow_quarter", "Steep whitecaps"],
+          3.8,
+          3.85,
+          5.9
+        ]
+      ],
+      "rule_revision": "8f0bb8ffe120d79c48e56d82d949ed1c1925eae6"
+    }
+  }
+}
