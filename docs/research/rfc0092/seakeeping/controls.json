@@ -453,5 +453,19 @@
       ],
       "rule_revision": "8f0bb8ffe120d79c48e56d82d949ed1c1925eae6"
     }
+  },
+  "above_water_control": {
+    "candidate": "iter075_cand007",
+    "condition": [
+      5.7,
+      "head",
+      "Bay chop (Hs 0.35m, Tp 2.5s)"
+    ],
+    "bow_station_from_stem_fraction": 0.03,
+    "bow_fb_3pct_m": 0.2445240698903958,
+    "bow_rel_sig_cm": 30.34,
+    "reported_increment_cm": 0.01,
+    "reported_increment_per_min": 0.01,
+    "synthetic_freeboard_reduction_m": 0.03
   }
 }

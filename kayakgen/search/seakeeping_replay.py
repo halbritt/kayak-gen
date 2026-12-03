@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from pathlib import Path
 
-CONTROLS_SHA256 = "4586924f67ea93bf3ce2dfb65a9699cb3084a66acfe80f615fc0880b321c20ca"
+CONTROLS_SHA256 = "233fb9932cb4e5fae66d622b33862dd1d91ae48806f62a1993c56144476a37b7"
 
 
 def _floor(heading: str, epic: float, baseline: float) -> float:
@@ -66,6 +67,45 @@ def _legacy_rate_margins(control: dict, *, version: int) -> list[dict]:
             }
         )
     return results
+
+
+def _freeboard_control(data: dict, repaired: dict) -> dict:
+    """Bound the Rice rate ratio for a changed observation threshold on the same response."""
+    control = data["above_water_control"]
+    reference = data["reference"]
+    idx = reference["conditions"].index(control["condition"])
+    old_rate = repaired["values"][idx][reference["metric_fields"].index("bow_dips_per_min")]
+    limit = _floor(
+        control["condition"][1], reference["epic18x_225"][idx][0], reference["k10_9_225"][idx][0]
+    )
+    old_height = control["bow_fb_3pct_m"]
+    new_height = old_height - control["synthetic_freeboard_reduction_m"]
+    if not 0 < new_height < old_height:
+        raise ValueError("the lowered crossing point must remain above the waterplane")
+    # Significant relative motion in cm is 200 * sqrt(m0). The ratio cancels
+    # m2 and all factors other than exp(-threshold^2 / (2*m0)).
+    rate_radius = control["reported_increment_per_min"] / 2
+    height_radius = control["reported_increment_cm"] / 2
+    bounds = []
+    for rate in (old_rate - rate_radius, old_rate + rate_radius):
+        for significant_cm in (
+            control["bow_rel_sig_cm"] - height_radius,
+            control["bow_rel_sig_cm"] + height_radius,
+        ):
+            m0 = (significant_cm / 200) ** 2
+            bounds.append(rate * math.exp((old_height**2 - new_height**2) / (2 * m0)))
+    return {
+        "classification": "synthetic_above_water_threshold",
+        "candidate_response": control["candidate"],
+        "condition": control["condition"],
+        "original_freeboard_m": old_height,
+        "synthetic_freeboard_m": new_height,
+        "original_rate_per_min": old_rate,
+        "authorized_limit_per_min": limit,
+        "synthetic_rate_rounding_interval_per_min": [min(bounds), max(bounds)],
+        "exceeds_limit_throughout_rounding_interval": min(bounds) > limit,
+        "scope": "Linear repaired response, same wetted body and inertia. The interval covers rounding of stored rates and amplitudes only.",
+    }
 
 
 def replay_seakeeping(path: str | Path) -> dict:
@@ -132,6 +172,9 @@ def replay_seakeeping(path: str | Path) -> dict:
         "controls": {
             "near_twins_and_reference": pairs,
             "frequency_probe": frequency,
+            "synthetic_above_water": _freeboard_control(
+                data, data["pairs"][data["above_water_control"]["candidate"]]["repaired"]
+            ),
             "legacy": legacy,
         },
         "holds": [

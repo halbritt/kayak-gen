@@ -17,3 +17,9 @@ The diagnostic for `iter075_cand007` at 1.20 s shows the source of the discrepan
 ## Missing control
 
 A full repaired run that exceeds the authorized bow-dip limit remains missing. A local inventory of 168 archived files named `capytaine_seakeeping.json` found 57 full-run files with repair annotations. None had a bow-dip violation on the historical target rows examined. Files may repeat cached runs. An independently verified violating hull at the same load, on the full frequency grid and under the applicable floor is still required. The replay therefore returns `held`.
+
+## Synthetic above-water control
+
+At 5.7 kn in head-on Bay chop, lower only the bow crossing threshold at 3% of length from the stem by 30 mm, leaving it above the waterline. Keep the wetted hull, prescribed operating load, mass properties and repaired linear response of `iter075_cand007` fixed. This models a change to the freeboard threshold used in the linear crossing calculation. It does not predict changes to a constructed hull or water on deck.
+
+The historical Rice rate has the form $r(h) = C \exp[-h^2/(2m_0)]$, where $C$ depends on the unchanged second and zeroth spectral moments. Dividing the two rates cancels $C$. Recover $m_0$ from the stored significant relative bow motion, $200\sqrt{m_0}$ in cm. The original observations were 30.34 cm and 15.69 crossings/min at a height of 0.244524 m. Propagating half of the published reporting increments gives **21.154–21.171 dips/min** for the lowered threshold. Even the lower endpoint exceeds the authorized 18.91 dips/min limit. This interval covers reporting precision only. The historical negative-control requirement above remains open.

@@ -61,3 +61,16 @@ def test_extract_tampering_fails_before_replay(tmp_path):
     altered.write_bytes(PACKET.read_bytes().replace(b"44.17", b"14.17"))
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
         replay_seakeeping(altered)
+
+
+def test_lowering_only_the_crossing_height_fails_the_authorized_floor():
+    report = replay_seakeeping(PACKET)
+    probe = report["controls"]["synthetic_above_water"]
+    low, high = probe["synthetic_rate_rounding_interval_per_min"]
+    assert probe["original_freeboard_m"] - probe["synthetic_freeboard_m"] == pytest.approx(0.030)
+    assert probe["original_rate_per_min"] < probe["authorized_limit_per_min"] == 18.91
+    assert low == pytest.approx(21.15376237)
+    assert high == pytest.approx(21.17142441)
+    assert low > probe["authorized_limit_per_min"]
+    assert probe["exceeds_limit_throughout_rounding_interval"]
+    assert report["overall_status"] == "held"
