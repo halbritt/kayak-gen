@@ -8,6 +8,10 @@ layout, public surfaces, durable artifacts, claim/readiness vocabulary, and
 the no-claim rules. Then dive into `docs/UBIQUITOUS_LANGUAGE.md` for term
 definitions and `docs/DDD.md` for aggregate ownership.
 
+## Pre-search verification
+
+`kayakgen presearch` connects the class brief in `search.class_brief` with the source and frame in `eval.reference_registry`. `search.method_qualification` binds the method controls to both inputs. The historical replay modules in `search` consume the [Milestone 1 fixtures](research/rfc0092/README.md). The command reads local evidence and returns machine-readable decisions. Search execution is a separate operation.
+
 ## Physical identity schemes
 
 RFC 0068 retains bare legacy SHA-256 design values for lofted hulls and uses

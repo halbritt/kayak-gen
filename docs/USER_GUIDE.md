@@ -282,6 +282,23 @@ carry the record.
 
 ## CLI Commands
 
+### `presearch`
+
+Compile a class brief, inspect the exact reference, and check whether each proposed measurement resolves its decision. Run these examples from the repository root.
+
+```sh
+kayakgen presearch brief docs/examples/class_brief.json
+kayakgen presearch reference docs/examples/reference-registry/registry.json synthetic-sections --use compare
+kayakgen presearch qualify docs/examples/class_brief.json docs/examples/method-qualification/registry.json docs/examples/method-qualification/packet.json
+kayakgen presearch historical docs/research/rfc0092
+```
+
+The brief output includes the exact revision digest, questions, and a generated exploratory search specification when the decisions are complete. The reference command emits a baseline binding. Pass that digest to `kayakgen presearch compare REGISTRY BASELINE CANDIDATE BINDING fixed` to compare matched sections. A running-pose comparison uses `running` and the corresponding per-hull sinkage and trim.
+
+The qualification packet names each active requirement, its source-bound method, two or more numerical settings, accepted error, detectable change and four controls with known values. The null reproduces the reference. The near twin tests direction at small separation. The lower and upper controls bracket the domain. An optional `candidate_value` tests the candidate interval against its hard limit, including the brief’s margin. The example inputs are analytic fixtures. A missing control, unresolved limit or mismatched frame gives a hold. Inspect the returned `status` and `holds` fields even when the command successfully writes a report. The scalar packet supports one measurement frame per term. Station-dependent and multi-speed qualifications require further evidence.
+
+The [Milestone 1 evidence](research/rfc0092/README.md) explains the two finalist decisions. Use `presearch replay docs/research/rfc0092/fixtures/finalists.json` for just the finalist arithmetic. The historical command also checks the archived geometry, CFD and seakeeping controls.
+
 ### `init`
 
 Write a default hull JSON:

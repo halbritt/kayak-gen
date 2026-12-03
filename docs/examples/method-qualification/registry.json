@@ -1,0 +1,115 @@
+{
+  "schema_version": "1",
+  "references": [
+    {
+      "reference_id": "overall-beam",
+      "origin": "Analytic scalar fixture for the qualification workflow.",
+      "source_kind": "synthetic",
+      "format": "scalar_readings",
+      "source": {
+        "path": "overall-beam.json",
+        "sha256": "93c09e79e0d7cf9321c22fd9f27cdb10922da7b7d878d11af190810c32b50e04"
+      },
+      "frame": {
+        "unit": "m",
+        "scale": 1,
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "origin_m": [
+          0,
+          0,
+          0
+        ],
+        "datum": "design_exterior"
+      },
+      "conditions": {
+        "pose": "fixed",
+        "load": {
+          "name": "example",
+          "paddler_mass_kg": 76.0,
+          "hull_mass_kg": 16.0,
+          "cargo_mass_kg": 2.0,
+          "kg_above_keel_m": 0.25,
+          "kg_reference": "keel",
+          "kg_reference_value_m": null,
+          "seat_height_above_keel_m": null,
+          "seawater_density_kg_m3": 1000.0,
+          "components": []
+        },
+        "speed_knots": 0,
+        "sinkage_m": 0,
+        "trim_deg": 0,
+        "method": "analytic_scalar_control"
+      },
+      "rights": {
+        "license_identifier": "MIT",
+        "attribution": "Retain the repository LICENSE notice.",
+        "source_locator": "docs/examples/method-qualification/overall-beam.json",
+        "redistribution_authorized": true,
+        "attribution_required": true
+      },
+      "comparison_permitted": true,
+      "limitations": [
+        "Synthetic test of decision arithmetic."
+      ]
+    },
+    {
+      "reference_id": "wetted-area",
+      "origin": "Analytic scalar fixture for the qualification workflow.",
+      "source_kind": "synthetic",
+      "format": "scalar_readings",
+      "source": {
+        "path": "wetted-area.json",
+        "sha256": "5e2954bc11c063b3ef8de94473b51d81e1bdae0b31962b651a0f1852a7d354bb"
+      },
+      "frame": {
+        "unit": "m",
+        "scale": 1,
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "origin_m": [
+          0,
+          0,
+          0
+        ],
+        "datum": "operating_waterplane"
+      },
+      "conditions": {
+        "pose": "fixed",
+        "load": {
+          "name": "example",
+          "paddler_mass_kg": 76.0,
+          "hull_mass_kg": 16.0,
+          "cargo_mass_kg": 2.0,
+          "kg_above_keel_m": 0.25,
+          "kg_reference": "keel",
+          "kg_reference_value_m": null,
+          "seat_height_above_keel_m": null,
+          "seawater_density_kg_m3": 1000.0,
+          "components": []
+        },
+        "speed_knots": 0,
+        "sinkage_m": 0,
+        "trim_deg": 0,
+        "method": "analytic_scalar_control"
+      },
+      "rights": {
+        "license_identifier": "MIT",
+        "attribution": "Retain the repository LICENSE notice.",
+        "source_locator": "docs/examples/method-qualification/wetted-area.json",
+        "redistribution_authorized": true,
+        "attribution_required": true
+      },
+      "comparison_permitted": true,
+      "limitations": [
+        "Synthetic test of decision arithmetic."
+      ]
+    }
+  ]
+}

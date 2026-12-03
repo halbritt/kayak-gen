@@ -11,6 +11,7 @@ import typer
 from kayakgen.cli.design_report_cli import design_report_command
 from kayakgen.cli.high_angle_gz import build_high_angle_gz_block, parse_heel_grid_deg
 from kayakgen.cli.migrate_geometry_cli import migrate_geometry_command
+from kayakgen.cli.presearch_cli import presearch_app
 from kayakgen.cli.runs_cli import runs_app
 from kayakgen.cli.sensitivity_cli import sensitivity_command
 from kayakgen.cli.stability_cli import stability_app
@@ -58,6 +59,7 @@ calibration_app = typer.Typer(
     help="Calibration-campaign ingest, acceptance, and artifact writers (RFC 0054).",
 )
 app.add_typer(calibration_app, name="calibration")
+app.add_typer(presearch_app, name="presearch")
 app.add_typer(runs_app, name="runs")
 app.add_typer(stability_app, name="stability")
 app.command("sensitivity")(sensitivity_command)

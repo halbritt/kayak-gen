@@ -6,6 +6,8 @@ Release notes for the kayakgen CLI, desktop and web frontends, and Python packag
 
 ### Added
 
+- Added the `presearch` CLI for class-brief compilation, reference-frame comparisons, method controls and replay of historical 10.9 finalist decisions (RFC 0092).
+
 - RFC 0091: `distribution_v2.surface_fairing` (`SurfaceFairingSpec`) fits the
   keel-to-seam hull and topsides net jointly on a pure-NumPy tensor-product
   cubic B-spline with `C^2` stem and girth-boundary fades, locking the class

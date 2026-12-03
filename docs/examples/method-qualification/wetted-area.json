@@ -1,0 +1,9 @@
+{
+  "readings": [
+    {
+      "metric": "wetted_surface_m2",
+      "unit": "m^2",
+      "value": 2.5
+    }
+  ]
+}

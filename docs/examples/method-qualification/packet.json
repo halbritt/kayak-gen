@@ -1,0 +1,98 @@
+{
+  "schema_version": "1",
+  "brief_sha256": "ec93a583570c8b44b94973fdbf594252ccff07305439749d95bde477c0ba3721",
+  "studies": [
+    {
+      "requirement_id": "overall-beam",
+      "metric": "form.max_overall_beam_m",
+      "unit": "m",
+      "frame": "design_exterior",
+      "reference_id": "overall-beam",
+      "method": "analytic_scalar_control",
+      "conditions": "Analytic scalar examples at the stated load, rounded to four or five decimal places.",
+      "max_error": 5e-05,
+      "detectable_change": 0.0008,
+      "controls": [
+        {
+          "kind": "null",
+          "expected": 0.6,
+          "observed": {
+            "four_decimals": 0.6,
+            "five_decimals": 0.6
+          }
+        },
+        {
+          "kind": "near_twin",
+          "expected": 0.6004999999999999,
+          "observed": {
+            "four_decimals": 0.6005,
+            "five_decimals": 0.6005
+          }
+        },
+        {
+          "kind": "lower",
+          "expected": 0.5,
+          "observed": {
+            "four_decimals": 0.5,
+            "five_decimals": 0.5
+          }
+        },
+        {
+          "kind": "upper",
+          "expected": 0.65,
+          "observed": {
+            "four_decimals": 0.65,
+            "five_decimals": 0.65
+          }
+        }
+      ],
+      "binding_sha256": "d6efdbfcefcf7a7c25dc84438aae1cb6d8a103b918363a7bd7a2fe6d6f57bbdb"
+    },
+    {
+      "requirement_id": "wetted-area",
+      "metric": "wetted_surface_m2",
+      "unit": "m^2",
+      "frame": "operating_waterplane",
+      "reference_id": "wetted-area",
+      "method": "analytic_scalar_control",
+      "conditions": "Analytic scalar examples at the stated load, rounded to four or five decimal places.",
+      "max_error": 5e-05,
+      "detectable_change": 0.0015,
+      "controls": [
+        {
+          "kind": "null",
+          "expected": 2.5,
+          "observed": {
+            "four_decimals": 2.5,
+            "five_decimals": 2.5
+          }
+        },
+        {
+          "kind": "near_twin",
+          "expected": 2.501,
+          "observed": {
+            "four_decimals": 2.501,
+            "five_decimals": 2.501
+          }
+        },
+        {
+          "kind": "lower",
+          "expected": 2,
+          "observed": {
+            "four_decimals": 2,
+            "five_decimals": 2
+          }
+        },
+        {
+          "kind": "upper",
+          "expected": 3,
+          "observed": {
+            "four_decimals": 3,
+            "five_decimals": 3
+          }
+        }
+      ],
+      "binding_sha256": "d0e7a25706724f9e68805379d07a80b09430d4065a5cb3a1436aa57234d5ef3e"
+    }
+  ]
+}
