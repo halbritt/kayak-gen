@@ -1,0 +1,218 @@
+{
+  "sources_sha256": {
+    "verify-agent3129/tier1_clean_results.json": "05a2b539db1694e8b2601ee8cc2e4d27562d952d56e4f7d5b829af26de60aa07",
+    "verify-agent3129/v7/split/split_iter013_cand002.json": "6b00d6489b19f2503122ca9a8a3b429a5036caf4f4213d77eff2a7637e7a2682",
+    "campaigns/k109_rsi_v16_deep/panel_sweep/out/peak_hollow.json": "26be9862a21a0a34341e417948a2c65a2831eadc88fac781581b8a196b703859",
+    "campaigns/k109_rsi_v16_deep/panel_sweep/out/hulls.json": "06ca520d1445737ab823e3a4157a4693f7ee2483f500266cfb602a871841f544",
+    "campaigns/k109_rsi_v16_deep/panel_sweep/out/fill_twins.json": "b4fd2dce812d313c69e61711f3f83d870dd313264be505af8034ded1a11fb6a4",
+    "campaigns/k109_rsi_v16_deep/node_peecee-wsl/arm_strict/stage05/ledger.jsonl": "e66ec190dd41944764bdfc8feb8ba493af289a00f4aa695082228d685a661733",
+    "campaigns/k109_rsi_v16_deep/panel_sweep/meshes/Wfill100.npz": "48835b39510f278077827ab2be95577520a27b9528c070c91c5131d35a8ab79a",
+    "verify-agent3129/scripts/verify_tier1.py": "1b34ffb14eaa1dbf6f22bca55421655fa84742c6ab0138485706630786caa075",
+    "verify-agent3129/scripts/drag_split.py": "a24f4143478d07c4041d9d3f7c90d3696a4c92f4bb2522984b8c3b40d13aa34a",
+    "campaigns/k109_rsi_v16_deep/panel_sweep/make_fill.py": "764a14f0c059b99bb6dab71e644a642ac57b13b100e9a07a8b10dd052cd9df5d",
+    "campaigns/k109_rsi_v16_deep/panel_sweep/peak_hollow.py": "cd503b41311b9490fd6ac61e7aa91084b80776166e9f1fd5eaa3ac610943e0f0",
+    "campaigns/k109_rsi_v16_deep/panel_sweep/fill_tools.py": "541a120712689ce5cd7ceaebc338939d5d0f486ead81965d2643c095d442f12e"
+  },
+  "catch": {
+    "offsets_forward_m": [
+      0,
+      0.8,
+      0.9,
+      1,
+      1.1,
+      1.2
+    ],
+    "limit_widening_mm": 2.0,
+    "height_above_waterline_m": 0.1,
+    "reference_lcg_x_m": 0.039463260394473766,
+    "reference_waterline_m": 0.08863753689861269,
+    "readings": {
+      "baseline": {
+        "catch_widths_own_mm": [
+          527.5320096076091,
+          430.8256643072574,
+          415.2172062330695,
+          399.17924734904733,
+          382.70709066782234,
+          365.78746016831093
+        ],
+        "catch_widths_fixed_frame_mm": [
+          527.5320096076091,
+          430.8256643072574,
+          415.2172062330695,
+          399.17924734904733,
+          382.70709066782234,
+          365.78746016831093
+        ],
+        "own_lcb_x_m": 0.039463260394473766,
+        "own_waterline_m": 0.08863753689861269,
+        "design_hash": "distribution_v2_v2:a753b604c5348cf250a98ebcfba2b0c193ed5f166afdf34b4ecac75e0d039f2d",
+        "original_gate_passed": true,
+        "exact_225lb_speed_kn": {
+          "40": 4.472708425016168,
+          "60": 5.078898361746561,
+          "90": 5.6712173710483444,
+          "120": 6.170673653021132
+        },
+        "published_225lb_speed_kn": {
+          "40": 4.47,
+          "60": 5.08,
+          "90": 5.67,
+          "120": 6.17
+        }
+      },
+      "iter021_cand002": {
+        "catch_widths_own_mm": [
+          542.3015596661589,
+          458.33058582440765,
+          443.28181031380973,
+          427.448448467743,
+          410.89427517604594,
+          393.6690128519694
+        ],
+        "catch_widths_fixed_frame_mm": [
+          543.7020318723977,
+          460.14448442951783,
+          445.17126639251,
+          429.42086002357485,
+          412.9335632513084,
+          395.7813289206732
+        ],
+        "own_lcb_x_m": 0.032578730639259666,
+        "own_waterline_m": 0.09032794630820797,
+        "design_hash": "distribution_v2_v2:1ab98f733bf88508a3147a8e6b76f7cdae27d20d478ac30a9b77c0c994969d9c",
+        "original_gate_passed": true,
+        "exact_225lb_speed_kn": {
+          "40": 4.469706350985409,
+          "60": 5.085397178019222,
+          "90": 5.68330795333652,
+          "120": 6.185087405373452
+        },
+        "published_225lb_speed_kn": {
+          "40": 4.47,
+          "60": 5.09,
+          "90": 5.68,
+          "120": 6.19
+        }
+      },
+      "iter046_cand006": {
+        "catch_widths_own_mm": [
+          546.5759909166079,
+          461.6230889113644,
+          446.4482369532777,
+          430.4583493841307,
+          413.75867652277867,
+          396.3631707068559
+        ],
+        "catch_widths_fixed_frame_mm": [
+          548.9764071090107,
+          465.61591928391636,
+          450.623074170695,
+          434.8515239454599,
+          418.3102300247744,
+          401.1034830935062
+        ],
+        "own_lcb_x_m": 0.018207308799506192,
+        "own_waterline_m": 0.09054077682892253,
+        "design_hash": "distribution_v2_v2:73d503ced7909a9f47d08d2ba53e2fb5cf0779ca16c5505d3cf20e5ba4227c67",
+        "original_gate_passed": true,
+        "exact_225lb_speed_kn": {
+          "40": 4.4671004310359335,
+          "60": 5.086266610905739,
+          "90": 5.685787582100591,
+          "120": 6.188062126623496
+        },
+        "published_225lb_speed_kn": {
+          "40": 4.47,
+          "60": 5.09,
+          "90": 5.69,
+          "120": 6.19
+        }
+      }
+    }
+  },
+  "friction": {
+    "candidate": "iter129_cand005",
+    "load_lb": 225,
+    "speed_kn": 5.5,
+    "readings": {
+      "baseline": {
+        "rf_one_coeff_N": 23.70744682374489,
+        "rf_by_position_N": 23.70744682374489,
+        "rw_N": 4.703037619144777,
+        "wet_m2": 2.011763186661488,
+        "first_025m_charge_N": 0.44133491711703743
+      },
+      "iter129_cand005": {
+        "rf_one_coeff_N": 23.782536300113364,
+        "rf_by_position_N": 23.81400883147885,
+        "rw_N": 4.478982182764779,
+        "wet_m2": 2.0186680115648867,
+        "first_025m_charge_N": 0.5172926513292316
+      }
+    }
+  },
+  "hollow": {
+    "limit_mm": 0.75,
+    "ledger_heights_mm": [
+      50,
+      60,
+      70,
+      80,
+      90,
+      101.6
+    ],
+    "dense_height_range_mm": [
+      40,
+      90
+    ],
+    "dense_height_step_mm": 1,
+    "dense_longitudinal_step_m": 0.002,
+    "readings": {
+      "baseline": {
+        "candidate_id": "baseline",
+        "file_sha256": "1c50480c779c74dfdb21b3fab37bca1217a1324ba4e016f7ba5643ae2967ceca",
+        "design_hash": "distribution_v2_v2:096b37dcb356d66fd0c1577ed0e0d96f001348e7c97456c54ebf1aa35da0794a",
+        "sampled_mm": 0.13128781936371306,
+        "ledger_margin_mm": 0.618712180636287,
+        "peak_mm": 0.352272130005403,
+        "height_mm": 55.000000000000014,
+        "aft_m": 0.34099999999996244,
+        "band_over_0.1mm": [
+          51.00000000000001,
+          60.00000000000002
+        ],
+        "gap_volume_cm3_per_side": 0.8947578527633526,
+        "michell_5p5_N": 5.120243086541019
+      },
+      "winner": {
+        "candidate_id": "iter007_cand015",
+        "file_sha256": "6795db62223ef028bfb73a3a658cd9c31e300a41835ecc89f75205871acbbb50",
+        "design_hash": "distribution_v2_v2:1b8654973c1ef4089e9caec50591656f198dd72b012c0c32ab73e0571e087657",
+        "sampled_mm": 0.7400422172609139,
+        "ledger_margin_mm": 0.009957782739086096,
+        "peak_mm": 1.1126210988773448,
+        "height_mm": 56.000000000000014,
+        "aft_m": 0.36099999999996024,
+        "band_over_0.1mm": [
+          50.00000000000001,
+          70.00000000000003
+        ],
+        "gap_volume_cm3_per_side": 3.7477197806190587,
+        "michell_5p5_N": 5.672908075817242
+      },
+      "Wfill100": {
+        "sampled_mm": 0.04814675422730105,
+        "file_sha256": "48835b39510f278077827ab2be95577520a27b9528c070c91c5131d35a8ab79a",
+        "moved_vertices": 1710,
+        "max_move_mm": 1.075725058633336,
+        "peak_mm": 0.09218145295467745,
+        "height_mm": 55.000000000000014,
+        "aft_m": 0.26099999999997125,
+        "band_over_0.1mm": null,
+        "gap_volume_cm3_per_side": 0.6507531861782504,
+        "michell_5p5_N": 5.670243875481231
+      }
+    }
+  }
+}
