@@ -299,6 +299,10 @@ The qualification packet names each active requirement, its source-bound method,
 
 The [Milestone 1 evidence](research/rfc0092/README.md) explains the two finalist decisions. Use `presearch replay docs/research/rfc0092/fixtures/finalists.json` for just the finalist arithmetic. The historical command also checks the archived geometry, CFD and seakeeping controls.
 
+### `construction-survey`
+
+Use a hull and a construction profile to generate lower-shell sections and bounded installed ply mass. With `--tool-dir DIRECTORY`, the command stages split cavity STLs and a manifest after checking the serialized solids. The [worked split-shell example](examples/construction/README.md) gives the command, units, geometric limits and material assumptions.
+
 ### `init`
 
 Write a default hull JSON:

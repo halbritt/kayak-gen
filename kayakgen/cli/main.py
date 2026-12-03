@@ -67,6 +67,24 @@ app.command("design-report")(design_report_command)
 app.command("migrate-geometry")(migrate_geometry_command)
 
 
+@app.command("construction-survey")
+def construction_survey_command(hull: Path, profile: Path, tool_dir: Path | None = None):
+    """Inspect lower-shell cavity sections, tool clearance and installed ply mass."""
+    from kayakgen.io.json import load_hull
+    from kayakgen.services.construction_survey import ConstructionProfile, construction_survey
+
+    try:
+        spec = ConstructionProfile.model_validate_json(profile.read_bytes())
+        report = construction_survey(load_hull(hull), spec)
+        if tool_dir is not None:
+            from kayakgen.services.cavity_segments import write_cavity_segments
+
+            report["tool"] = write_cavity_segments(report, tool_dir)
+        typer.echo(json.dumps(report, allow_nan=False))
+    except (OSError, ValueError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+
+
 @app.command()
 def init(
     out: Path = typer.Argument(..., help="Where to write the default Hull JSON."),

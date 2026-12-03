@@ -1,0 +1,24 @@
+{
+  "schema_version": "lower-shell-survey/1",
+  "surface": "lower_hull",
+  "compensation_m": 0,
+  "withdrawal": "positive_z",
+  "flange_width_m": 0.025,
+  "backing_depth_m": 0.02,
+  "inspection_tolerance_m": 0.000001,
+  "shop_envelope_m": [3.0, 0.75, 0.40],
+  "intervals_per_segment": 12,
+  "materials": {
+    "demonstration-ply": {
+      "source": "Synthetic analytical panel control",
+      "revision": "1",
+      "mass_basis": "cured_including_resin",
+      "areal_mass_kg_m2": [0.29, 0.31],
+      "cured_thickness_mm": [0.24, 0.26]
+    }
+  },
+  "segments": [
+    {"end_fraction": 0.5, "schedule": [{"material": "demonstration-ply", "plies": 2, "orientation_deg": 45}]},
+    {"end_fraction": 1.0, "schedule": [{"material": "demonstration-ply", "plies": 2, "orientation_deg": 45}]}
+  ]
+}

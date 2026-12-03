@@ -6,6 +6,8 @@ Release notes for the kayakgen CLI, desktop and web frontends, and Python packag
 
 ### Added
 
+- Added `construction-survey` for lower-shell tooling sections, inspected cavity STLs and installed ply estimates.
+
 - Added the `presearch` CLI for class-brief compilation, reference-frame comparisons, method controls and replay of historical 10.9 finalist decisions (RFC 0092).
 
 - RFC 0091: `distribution_v2.surface_fairing` (`SurfaceFairingSpec`) fits the
