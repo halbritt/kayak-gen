@@ -97,6 +97,7 @@ def construction_key(case, root, spec):
     from kayakgen import eval as evaluation
 
     from kayakgen import io
+    from kayakgen.services import build_export
 
     for file in Path(io.__file__).parent.rglob("*.py"):
         sources[f"io/{file.relative_to(Path(io.__file__).parent).as_posix()}"] = digest(file)
@@ -107,6 +108,7 @@ def construction_key(case, root, spec):
     return record_hash(
         {
             "hydrostatic_case": case,
+            "builder_writer_version": build_export.KAYAKGEN_VERSION,
             "tool": spec.tooling.sha256,
             "laminate": spec.laminate.sha256,
             "hull_record": spec.design.sha256,

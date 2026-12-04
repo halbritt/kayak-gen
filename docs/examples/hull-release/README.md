@@ -18,3 +18,11 @@ The packaged `release.json` contains relative paths to all inputs. Use it as the
 The supported profile is `computed_composite` with hull-and-deck tooling. A trimmed shell requires matched finished openings in the tooling and laminate profiles. Every release includes the chosen license text. Supply the rights applicable to your design and source evidence. The native Hull exterior can differ from boat-specific CAD, including the sculpted stems in Kayak 10.9.
 
 For the historical v18 finalist adapter, supply a pinned `construction_brief` file alongside the release inputs. The archived comparison gives 225 lb total. Kayak 10.9 commit `228457c`, file `rsi/evaluator.py`, used a 13.6 kg bare-hull target, a 0.25 m vertical centre of gravity and 1025 kg/m³ water in the Tier 0 calculations. The panel calculations used hull-specific longitudinal centres of gravity. A construction profile must identify the load it will build and weigh. Applying the historical performance verdict to that load requires fresh evidence.
+
+To repeat the 10.9 control, point the script at the preserved directory containing `iter036_cand018.hull.json` and `baseline.hull.json`. Use a fresh output path.
+
+```sh
+python docs/examples/hull-release/v18_control.py /path/to/v18/inputs ./v18-control
+```
+
+The recorded run is in [v18-result.json](v18-result.json). The original winner cleared the archived finalist comparisons. At the aft deck station x = −2.72186194 m, the example tooling needed 2.31160961 µm of draw relief. The profile allows 2 µm. Staging retained the diagnostic and produced no complete revision.

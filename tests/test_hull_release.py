@@ -83,7 +83,8 @@ def test_plot_only_uses_verified_numerics_and_solver_edits_invalidate(
     assert after["case_sha256"] != before["case_sha256"]
 
 
-def test_mesh_and_settings_change_identity(staged):
+def test_mesh_and_settings_change_identity(staged, monkeypatch):
+    from kayakgen.services import build_export
     from kayakgen.services.hull_release_inputs import selection
 
     root = Path(staged[1]["archive"]).parent
@@ -93,6 +94,9 @@ def test_mesh_and_settings_change_identity(staged):
     finer = release.numerical.hydrostatic_case(hull, baseline, spec.stations + 2, scope)
     assert case["design"]["vertices_sha256"] != finer["design"]["vertices_sha256"]
     assert record_hash(case) != record_hash(finer)
+    key = release.construction_key(case, root, spec)
+    monkeypatch.setattr(build_export, "KAYAKGEN_VERSION", "different-writer-edition")
+    assert release.construction_key(case, root, spec) != key
 
 
 def test_failed_restage_and_mismatched_selection_preserve_current(staged, tmp_path, monkeypatch):

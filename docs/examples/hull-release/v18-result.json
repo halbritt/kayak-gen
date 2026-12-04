@@ -1,0 +1,32 @@
+{
+  "baseline_file_sha256": "1c50480c779c74dfdb21b3fab37bca1217a1324ba4e016f7ba5643ae2967ceca",
+  "complete_revision_selected": false,
+  "declared_construction_brief_sha256": "87ad1c3affe9c56eb2f490db7c63bf4cfb3f23295d8dd6b456fceeaa2ea331de",
+  "design_file_sha256": "9ab35a03c754bbd95b0b61456a21f8e90bd0c79f6ff1d801ad4fbf30f56456c5",
+  "entrant": "iter036_cand018",
+  "finalist_contract_sha256": "08a6c06769ac099120f7fa48759d02950674b062a7b87ab47150b592639697ec",
+  "geometry_basis": "kayakgen Hull exterior in its design datum",
+  "historical_finalists": [
+    "iter021_cand010",
+    "iter032_cand014",
+    "iter036_cand018"
+  ],
+  "historical_qualification": "historical_v18",
+  "historical_tier0": {
+    "bare_hull_target_kg": 13.6,
+    "kg_above_keel_m": 0.25,
+    "scope": "Tier 0 bookkeeping uses the design total less 13.6 kg as paddler mass. The historical panel operation computes hull-specific longitudinal centres of gravity.",
+    "seawater_density_kg_m3": 1025,
+    "source": "kayak-10-9@228457c:rsi/evaluator.py",
+    "source_git_blob": "fdacf36b7544b57d99ec69f75c2174949b181e56"
+  },
+  "historical_total_lb": 225.0,
+  "laminate_profile_sha256": "1249b77cc177c77704dcdab3bd972c7841cd156209f118b94d916e4145ee45fd",
+  "load_basis": "Separately declared construction load. Historical finalist observations establish total weight only.",
+  "qualified_conditions": "v18 gates 18, historical load and running-pose contract",
+  "reason": "deck at finished x=-2.72186194 m: withdrawal undercut needs 2.31160961e-06 m draw relief; allowance is 2e-06 m",
+  "sculpted_stems_included": false,
+  "stage": "held",
+  "tool_profile_sha256": "6ceca3840ebcbfce2bf86247ae2f4503b88ea92990beb568daeb9307a93249f8",
+  "transfer_to_new_load": "requires fresh qualification"
+}
