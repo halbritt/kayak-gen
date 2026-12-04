@@ -1,6 +1,8 @@
 import csv
 import hashlib
 import json
+from zipfile import ZipFile
+from xml.etree import ElementTree as ET
 from pathlib import Path
 
 import numpy as np
@@ -33,11 +35,18 @@ def assembled(tmp_path_factory):
 def test_compensated_split_registration_and_design_identity(assembled):
     out, m = assembled
     assert m["status"] == "go" and m["inspection_status"] == "passed"
+    assert m["brief_sha256"] == json.loads(PROFILE.read_bytes())["brief_sha256"]
     assert m["physical_trial"] == "pending"
     assert m["profile_sha256"] == hashlib.sha256(PROFILE.read_bytes()).hexdigest()
     assert m["hull_design_hash"] == Hull().design_hash()
     assert {p["side"] for p in m["parts"]} == {"hull", "deck", "bow_end", "stern_end"}
     assert len(m["parts"]) == 6
+    with ZipFile(out / "assembly.3mf") as package:
+        model = ET.fromstring(package.read("3D/3dmodel.model"))
+    assert model.attrib["unit"] == "millimeter"
+    assert [o.attrib["name"] for o in model.findall(".//{*}object")] == [
+        p["file"] for p in m["parts"]
+    ]
     assert all(p["signed_volume_m3"] > 0 and p["triangles"] >= 12 for p in m["parts"])
     assert len(m["longitudinal_joins"]) == 2
     assert all(join["axial_gap_m"] == 0 for join in m["longitudinal_joins"])
@@ -149,6 +158,12 @@ def test_lower_vertical_tool_and_distribution_fixture(tmp_path):
     assert result["hull_design_hash"] == b.design_hash()
     assert [part["side"] for part in result["parts"]] == ["hull"]
     assert result["assembly_checks"] == []
+    longer = b.model_copy(update={"length_m": b.length_m + 0.1})
+    changed = tooling.build_female_tool(longer, p, tmp_path / "longer")
+    assert changed["profile_sha256"] == result["profile_sha256"]
+    assert changed["hull_design_hash"] != result["hull_design_hash"]
+    assert changed["files"]["hull-001.stl"] != result["files"]["hull-001.stl"]
+    assert changed["parts"][0]["extents_m"][0] == pytest.approx((b.length_m + 0.1) * 1.002)
 
 
 def test_rebuild_verifies_bytes_and_inventory(tmp_path):

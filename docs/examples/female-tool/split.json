@@ -1,6 +1,7 @@
 {
   "schema_version": "female-tool/1",
   "brief_revision": "1",
+  "brief_sha256": "ec93a583570c8b44b94973fdbf594252ccff07305439749d95bde477c0ba3721",
   "surface": "finished_exterior",
   "units": "m",
   "datum": "amidships_design_waterline",

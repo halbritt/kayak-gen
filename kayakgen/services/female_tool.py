@@ -13,8 +13,10 @@ import numpy as np
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from stl import Mode, mesh
 
+from kayakgen.eval.reference_registry import Digest
 from kayakgen.model.hull import Hull
 from kayakgen.services.cavity_segments import _inspect, _tool_triangles
+from kayakgen.services.female_tool_assembly import write_assembly
 from kayakgen.services.female_tool_sections import (
     arc,
     cavity_z,
@@ -61,6 +63,7 @@ class Insert(ToolInput):
 class FemaleToolProfile(ToolInput):
     schema_version: Literal["female-tool/1"]
     brief_revision: Text
+    brief_sha256: Digest
     surface: Literal["finished_exterior", "lower_hull"]
     units: Literal["m"]
     datum: Literal["amidships_design_waterline"]
@@ -124,7 +127,16 @@ def _stations(profile, start, end, length):
             np.r_[np.sin(interior * np.pi / 2) ** 2, 0.125, 0.25, 0.375, 0.625, 0.75, 0.875], 15
         )
     )
-    return f, (start + (end - start) * f - 0.5) * length
+    positions = start + (end - start) * f
+    positions[0], positions[-1] = start, end
+    return f, (positions - 0.5) * length
+
+
+def _draw_arc(section, side, x, profile):
+    try:
+        return arc(section[side], profile.compensation_scale, profile.max_draw_relief_m)
+    except ValueError as exc:
+        raise ValueError(f"{side} at finished x={x:.9g} m: {exc}") from exc
 
 
 def _part_mesh(grid, bed, side):
@@ -285,7 +297,7 @@ def _closing_plates(out, groups, beds, profile):
     return caps
 
 
-def _trim(profile, geometry):
+def _trim(profile, geometry, hull_length):
     tracks = []
     if profile.cockpit is not None:
         c = profile.cockpit
@@ -310,7 +322,7 @@ def _trim(profile, geometry):
         points = []
         for t in np.linspace(0, 2 * np.pi, 49):
             x, y = cx + rx * np.cos(t), cy + ry * np.sin(t)
-            if abs(x) > geometry.L / 2:
+            if abs(x) > hull_length / 2:
                 raise ValueError(f"{name}: trim lies beyond a stem")
             upper = starboard_curves(geometry, x, "hull_deck_split")["deck"]
             if np.any(np.diff(upper[:, 0]) < -1e-8) or abs(y) > upper[-1, 0]:
@@ -368,7 +380,7 @@ def _write_tool(hull, profile, profile_digest, out):
             drawings = [[] for _ in xs]
             for side in sides:
                 sign = 1 if side == "hull" else -1
-                exact = [arc(c[side], scale, profile.max_draw_relief_m) for c in raw]
+                exact = [_draw_arc(c, side, x, profile) for c, x in zip(raw, xs)]
                 count = max(map(len, exact))
                 sections = [
                     keyed_flange(subdivide(c, count), f, profile) for c, f in zip(exact, fs)
@@ -381,8 +393,8 @@ def _write_tool(hull, profile, profile_digest, out):
                     keyed_flange(mirrored(c[side]) * scale, f, profile)
                     for c, f in zip(mid, (fs[1:] + fs[:-1]) / 2)
                 ]
-                for c in mid:
-                    arc(c[side], scale, profile.max_draw_relief_m)
+                for c, x in zip(mid, (xs[:-1] + xs[1:]) / 2):
+                    _draw_arc(c, side, x, profile)
                 path = out / f"{side}-{number:03}.stl"
                 _save_stl(path, _part_mesh(zip(xs * scale, sections), beds[side], side))
                 checks, observations = _inspect_part(
@@ -483,13 +495,15 @@ def _write_tool(hull, profile, profile_digest, out):
 
     if "deck" in sides:
         parts.extend(_closing_plates(out, groups, beds, profile))
+    write_assembly(out, parts)
     # Auxiliary trim instructions retain the modeled blank; cutting happens after cure.
     _save(
         out / "trim.json",
         {
             "brief_revision": profile.brief_revision,
+            "brief_sha256": profile.brief_sha256,
             "seam": trim,
-            "deck_postcure_marks": _trim(profile, geometry),
+            "deck_postcure_marks": _trim(profile, geometry, hull.length_m),
             "cockpit": profile.cockpit.model_dump() if profile.cockpit else None,
             "cockpit_rim_allowance_m": profile.cockpit_rim_allowance_m,
             "inserts": [i.model_dump() for i in profile.inserts],
@@ -528,6 +542,7 @@ def _write_tool(hull, profile, profile_digest, out):
         "hull_design_hash": hull.design_hash(),
         "profile_sha256": profile_digest,
         "brief_revision": profile.brief_revision,
+        "brief_sha256": profile.brief_sha256,
         "surface": profile.surface,
         "layout": profile.layout,
         "compensation_scale": scale,

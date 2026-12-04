@@ -41,7 +41,9 @@ def arc(half, scale, relief=0.0):
         if np.max(np.abs(corrected - half[:, 0])) * scale > relief or np.any(
             np.diff(corrected) < 0
         ):
-            raise ValueError("withdrawal undercut inside a split half exceeds allowed draw relief")
+            raise ValueError(
+                f"withdrawal undercut needs {float(np.max(abs(corrected - half[:, 0])) * scale):.9g} m draw relief; allowance is {relief:.9g} m"
+            )
         half[:, 0] = corrected
     return mirrored(half) * scale
 
