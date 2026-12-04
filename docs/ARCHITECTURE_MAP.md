@@ -16,6 +16,8 @@ definitions and `docs/DDD.md` for aggregate ownership.
 
 `services.construction_survey` samples the lower exterior at the tooling station planes and integrates ply area on the same grid. `services.cavity_segments` writes and inspects each tool solid. The construction survey binds the geometry using `Hull.design_hash()` and records the material and tooling profile.
 
+`services.female_tool` owns split tooling and serialized-part inspection. `services.laminate` owns layer accounting, inner sections, fit and load feedback. `services.hull_release` freezes the selected inputs and stages a revision with its evidence, construction outputs and archive. `services.release_comparison` independently compares reference archive contents.
+
 ## Physical identity schemes
 
 RFC 0068 retains bare legacy SHA-256 design values for lofted hulls and uses

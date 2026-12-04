@@ -1,0 +1,93 @@
+[
+  {
+    "case": "touring",
+    "design": "40f3f53617d3fabd3fd758224fa1391dfafcccb616b38bc8ba9a114498140b84",
+    "holds": [],
+    "mass_kg": [
+      4.295435525123007,
+      4.758363315457609
+    ],
+    "projected_load_kg": 82.5268994202903,
+    "required_displaced_volume_m3": 0.0825268994202903,
+    "fits": [
+      {
+        "name": "foot rail",
+        "station_fraction": 0.38,
+        "center_y_m": 0,
+        "bottom_z_m": -0.04,
+        "width_m": 0.18,
+        "height_m": 0.06,
+        "available_width_over_required_height_m": 0.4240661472109292,
+        "width_margin_m": 0.24406614721092923,
+        "status": "pass"
+      },
+      {
+        "name": "seat",
+        "station_fraction": 0.5,
+        "center_y_m": 0,
+        "bottom_z_m": -0.045,
+        "width_m": 0.24,
+        "height_m": 0.045,
+        "available_width_over_required_height_m": 0.4641872878805666,
+        "width_margin_m": 0.22418728788056663,
+        "status": "pass",
+        "cutout_basis": "conservative clearance inside the continued shell envelope"
+      }
+    ],
+    "trimmed_area_m2": 0.18316568855740245,
+    "checksum": "da0f276e39de36f4e11cd9d03fb2bc8ddaaecedff15a935cf6f17350ed83f6ba"
+  },
+  {
+    "case": "prior-10-9",
+    "design": "distribution_v2_v2:32f88a7e3f3ee3b9827964b1dc3a0bdf2d486d92b8b3bc56d052fa7fdf8bdba2",
+    "holds": [],
+    "mass_kg": [
+      4.844698194015956,
+      5.351494899960271
+    ],
+    "projected_load_kg": 83.09809654698812,
+    "required_displaced_volume_m3": 0.08309809654698812,
+    "fits": [
+      {
+        "name": "foot rail",
+        "station_fraction": 0.38,
+        "center_y_m": 0,
+        "bottom_z_m": -0.04,
+        "width_m": 0.18,
+        "height_m": 0.06,
+        "available_width_over_required_height_m": 0.3964504866494055,
+        "width_margin_m": 0.21645048664940553,
+        "status": "pass"
+      },
+      {
+        "name": "seat",
+        "station_fraction": 0.5,
+        "center_y_m": 0,
+        "bottom_z_m": -0.045,
+        "width_m": 0.24,
+        "height_m": 0.045,
+        "available_width_over_required_height_m": 0.40768510483414605,
+        "width_margin_m": 0.16768510483414606,
+        "status": "pass",
+        "cutout_basis": "conservative clearance inside the continued shell envelope"
+      }
+    ],
+    "trimmed_area_m2": 0.1836554647034089,
+    "checksum": "a599ec22b1b71e44884f86e910daca90ebb581211ed733eb68c00e424f715f61"
+  },
+  {
+    "case": "actual-10-9-plate8",
+    "outer_skin_known_area_control": {
+      "single_coverage_area_m2": 2.0,
+      "installed_ply_area_m2": 2.0,
+      "purchased_area_m2": 2.0,
+      "offcut_area_m2": 0.0,
+      "postcure_trim_area_m2": 0.0,
+      "purchased_sheet_mass_kg": null,
+      "installed_resin_mass_kg": null,
+      "purchased_liquid_resin_mass_kg": null,
+      "installed_mass_kg": null,
+      "stack_mm": null
+    }
+  }
+]

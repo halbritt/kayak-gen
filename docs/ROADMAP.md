@@ -8,8 +8,11 @@ describes the commands available today.
 The [accepted hull-class development plan](rfcs/0092-hull-class-development-plan.md)
 uses the 10.9 campaign as a replay fixture and a future K1 brief to test transfer
 from requirements through verification, female tooling, laminate and hull release.
-The owner accepted the [historical replay](research/rfc0092/README.md) on December 3.
-The [Milestone 2 controls](research/rfc0092/milestone2/README.md) cover local campaign pricing, interruption and finalist verification. The [first construction profile](examples/construction/README.md) generates split lower-shell cavity segments and installed ply estimates. Complete tooling, fit, process evidence and release regeneration remain open for Milestone 3.
+The owner approved the [historical replay](research/rfc0092/README.md) and
+[Milestone 2 campaign controls](research/rfc0092/milestone2/README.md) on December 3.
+The [Milestone 3 evidence](research/rfc0092/milestone3/README.md) covers inspected
+female tooling, a geometry-based laminate estimate and an independently checked
+release bundle. The shop trial, finished mass and on-water comparison remain open.
 
 ## Evidence still needed
 

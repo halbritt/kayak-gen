@@ -1,0 +1,67 @@
+{
+  "original": {
+    "design": "40f3f53617d3fabd3fd758224fa1391dfafcccb616b38bc8ba9a114498140b84",
+    "tool_manifest_sha256": "bbecae6e67eb602541ce6a7852e477beb3501ceca9c3daf4e203e50893542164",
+    "tool_trim_sha256": "79e196b16b7e90128c5f2c4155da18c68c462ecf1cc54affdae8ef39aa16050d",
+    "profile_sha256": "1b698fd7f9473ceb65b74582f5e94985607b1c62d204cc72176dc4aba6e5db28",
+    "installed_mass_kg": [
+      4.295435525123007,
+      4.758363315457609
+    ],
+    "nominal_combined_mass_kg": 82.5268994202903,
+    "cg_xyz_m": [
+      -0.03699436008126816,
+      0.0010218343186638506,
+      -0.011588135560443092
+    ],
+    "displaced_volume_m3": 0.0825268994202903,
+    "available_width_m": {
+      "foot rail": 0.4240661472109292,
+      "seat": 0.4641872878805666
+    },
+    "files": {
+      "inner-sections.json": "46401082c9f47f046253316249f29cfdae4c931d3727d9f61b188266112dc4fb",
+      "placement.json": "78e00ed19bad785e8fb1739509009c1e23988d679cacfae6ec4e12e911eb30b5",
+      "parts.json": "a7d58627c1700ec59dc5f15981977be84836bee4ff6dd2e66057ee8338c74422"
+    },
+    "area_m2": 4.673973741169187,
+    "postcure_opening_area_m2": 0.18316568855740245
+  },
+  "beam-plus-10mm": {
+    "design": "52f2a99d00d974b96df7ee0476092c23bd4c3127d0f7d52d7ac3dc57b6a2add4",
+    "tool_manifest_sha256": "3b924d75096efbb8d58286325de4cf77cdebab09a1890406f359c3a33ad90d0e",
+    "tool_trim_sha256": "2ad0444cef52f6f1130ec2c0c5bb9db24c03437bf831a8f7ed2f396e69256044",
+    "profile_sha256": "1b698fd7f9473ceb65b74582f5e94985607b1c62d204cc72176dc4aba6e5db28",
+    "installed_mass_kg": [
+      4.3399380627869855,
+      4.806528200926787
+    ],
+    "nominal_combined_mass_kg": 82.57323313185688,
+    "cg_xyz_m": [
+      -0.03664777958100069,
+      0.0010221836519816539,
+      -0.011434832115446346
+    ],
+    "displaced_volume_m3": 0.08257323313185688,
+    "available_width_m": {
+      "foot rail": 0.43149859920107697,
+      "seat": 0.47234378318255055
+    },
+    "files": {
+      "inner-sections.json": "abc2274f8582f072742efb024606725dc717a505616536c97d20f4afbe9029f9",
+      "placement.json": "7f0967e43b90f64476951f5dec19152f068b6da11fa41a2242918d99515a46b8",
+      "parts.json": "f9b4bec79f3715d6cd2bbb299b68f5294bcfe1e5e768245ce5bd1e4d658e63b7"
+    },
+    "area_m2": 4.7390832180635485,
+    "postcure_opening_area_m2": 0.1831612510224227
+  },
+  "delta": {
+    "nominal_installed_mass_kg": 0.046333711566575175,
+    "displaced_volume_m3": 4.633371156657906e-05,
+    "area_m2": 0.06510947689436186,
+    "available_width_m": {
+      "foot rail": 0.007432451990147748,
+      "seat": 0.008156495301983924
+    }
+  }
+}

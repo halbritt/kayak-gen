@@ -1,0 +1,126 @@
+{
+  "v025": {
+    "source": "a028fa34c140c11fef257655382d3c6f1bc2d249",
+    "hull_json_sha256": "1c50480c779c74dfdb21b3fab37bca1217a1324ba4e016f7ba5643ae2967ceca",
+    "outer_stl_sha256": "a28ee6a1dc90fb5aa26346b1b93d5d3efc70c980ba8336e1d722da74c0d9c722",
+    "builder": {
+      "equivalent": true,
+      "members": [
+        {
+          "member": "deck_centreline.svg",
+          "status": "identical",
+          "reference_sha256": "7e4e4175b2a9a8b9067e06f307bc33e4573dc1bf0874f87938b243f1a42a71df",
+          "candidate_sha256": "7e4e4175b2a9a8b9067e06f307bc33e4573dc1bf0874f87938b243f1a42a71df"
+        },
+        {
+          "member": "finished-stations.dxf",
+          "status": "equivalent_dxf",
+          "reference_sha256": "d1b8b792564fc4e7451652bef54a5f62860918e51dd146121ef3b0cbbaefe641",
+          "candidate_sha256": "109009a0f8160e58db37413e6af9e4569d11d5e2db11f4a2533f055ff5766e1f"
+        },
+        {
+          "member": "kayak-10-9-specs.json",
+          "status": "identical",
+          "reference_sha256": "bb1dc78f761fc33547dfbd6735744fd531ca245dd336a6be79747f054055066f",
+          "candidate_sha256": "bb1dc78f761fc33547dfbd6735744fd531ca245dd336a6be79747f054055066f"
+        },
+        {
+          "member": "kayak-10-9.hull.json",
+          "status": "identical",
+          "reference_sha256": "1c50480c779c74dfdb21b3fab37bca1217a1324ba4e016f7ba5643ae2967ceca",
+          "candidate_sha256": "1c50480c779c74dfdb21b3fab37bca1217a1324ba4e016f7ba5643ae2967ceca"
+        },
+        {
+          "member": "keel.svg",
+          "status": "identical",
+          "reference_sha256": "289e2b1d4e8837fe154dc5dda9115bf058b5b922167696d2dae39356ba2d2662",
+          "candidate_sha256": "289e2b1d4e8837fe154dc5dda9115bf058b5b922167696d2dae39356ba2d2662"
+        },
+        {
+          "member": "offsets.csv",
+          "status": "identical",
+          "reference_sha256": "8f348ae0946dda6c818ddf5af6ae77b248548f94215585e27f04e9eeb5cdf3b3",
+          "candidate_sha256": "8f348ae0946dda6c818ddf5af6ae77b248548f94215585e27f04e9eeb5cdf3b3"
+        },
+        {
+          "member": "sections.dxf",
+          "status": "equivalent_dxf",
+          "reference_sha256": "f6b79ad527b560d810ba735c7052c609878011a65c35ec936d1a241e4a729011",
+          "candidate_sha256": "9186da4a1f86928ddd2aa800c1fbb0ba6e9dc23ee8cc449b4977e1309013e5f2"
+        },
+        {
+          "member": "sheer.svg",
+          "status": "identical",
+          "reference_sha256": "b11c81658e6724963ddd822ace588b61adb8ecc6fe7774e89fb72f7af29365fe",
+          "candidate_sha256": "b11c81658e6724963ddd822ace588b61adb8ecc6fe7774e89fb72f7af29365fe"
+        },
+        {
+          "member": "station_molds.dxf",
+          "status": "equivalent_dxf",
+          "reference_sha256": "260195339edf89a2e73bb872d7b1a888335e58d3c44fa92e6dc716b780ddfb3e",
+          "candidate_sha256": "c58c7a3aeac78df969cfe14454f3fd82d170bd743023d874ede8b57429521b44"
+        },
+        {
+          "member": "waterline.svg",
+          "status": "identical",
+          "reference_sha256": "6d13e490cfe344424e161902b2853b499cd88fde1abc953c84c6b4dbadcfb68b",
+          "candidate_sha256": "6d13e490cfe344424e161902b2853b499cd88fde1abc953c84c6b4dbadcfb68b"
+        }
+      ]
+    },
+    "rebuilt_zip_member_counts": {
+      "kayak-10-9-3d-assemblies.zip": 5,
+      "kayak-10-9-builder-dxf-offsets.zip": 10,
+      "kayak-10-9-female-mold-stls.zip": 16,
+      "kayak-10-9-hull-inspection-h2s.3mf": 5,
+      "kayak-10-9-hull-only-h2s.3mf": 5,
+      "kayak-10-9-scale-1to8-h2s-bow.3mf": 4,
+      "kayak-10-9-scale-1to8-h2s-plate.3mf": 4,
+      "kayak-10-9-scale-1to8-stls.zip": 8
+    },
+    "rebuilt_site_reference_files": [
+      "models/kayak-10-9-finished.glb",
+      "models/kayak-10-9-h2s-stepped-cradle-strongback.glb",
+      "models/kayak-10-9-scale-1to8-h2s-plate-preview.glb",
+      "models/kayak-10-9-xray-cutaway.glb",
+      "plates/h2s_1to8_plate_and_model_preview.png",
+      "plates/plate1_lines_plan.png",
+      "plates/plate2_general_arrangement.png",
+      "plates/plate3_hydrostatics_and_gz.png",
+      "plates/plate4_ergonomics_and_3boat.png",
+      "plates/plate6_seakeeping_and_windage.png",
+      "plates/plate7_3d_views.png",
+      "plates/plate8_construction_and_tooling.png",
+      "plates/stepped_cradle_cross_section.png",
+      "renders/render_ortho_bow_quarter.png",
+      "renders/render_ortho_stern_quarter.png",
+      "renders/render_side_profile.png",
+      "renders/render_top_plan.png",
+      "renders/stepped_cradle_closeup.png",
+      "renders/stepped_cradle_cutaway_port_only.png",
+      "renders/stepped_cradle_studio_quarter.png"
+    ],
+    "tar_headers_with_owner_names": 23,
+    "reference_basis": "seven retained base exports, two committed inputs, one independently regenerated finished section drawing"
+  },
+  "v026": {
+    "tag_source": "d8935655b1b2b29201462eeb549b17b2acba09ca",
+    "plot_source": "228457c0d13ebdc899b9888b638f128e1c9d2bf9",
+    "release_url": "https://github.com/halbritt/kayak-10-9/releases/tag/v0.2.6",
+    "corrected_assets_verified": 10,
+    "changed_assets": [
+      "SHA256SUMS.txt",
+      "kayak-10-9-site-assets.tar.gz"
+    ],
+    "site_member_count": 101,
+    "changed_site_members": [
+      {
+        "member": "plates/plate5_openfoam_cfd.png",
+        "status": "changed",
+        "reference_sha256": "fa5a769bb401e008ef1c9f70e3edb668122a36caef4a8c3f27eabe6f1e3da674",
+        "candidate_sha256": "9e68c87fdc1518ecc54d7c3ffac24737ff0224034228381acf296d6494517ef9"
+      }
+    ],
+    "retained_numerical_sha256": "05333a834fb52381be9211d1b32d9899de38fce3753e64b6945e93e54ba65143"
+  }
+}

@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+import tarfile
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -86,15 +87,33 @@ def controls(boat, source, second_finished, retained, evidence_dir, published, r
         boat, CORRECTED, "data/openfoam-cfd-metrics.json"
     ):
         raise ValueError("the recorded solver results changed between revisions")
-    with ZipFile(source / "release" / BUILDER) as archive:
-        if archive.testzip():
-            raise ValueError("invalid v0.2.5 builder ZIP")
+    release = source / "release"
+    checksum_lines = (release / "SHA256SUMS.txt").read_text().splitlines()
+    payloads = {line.split("  ", 1)[1]: line.split("  ", 1)[0] for line in checksum_lines}
+    if set(payloads) != {p.name for p in release.iterdir()} - {"SHA256SUMS.txt"}:
+        raise ValueError("incomplete v0.2.5 checksum inventory")
+    zip_counts = {}
+    for name, expected_hash in sorted(payloads.items()):
+        if sha(release / name) != expected_hash:
+            raise ValueError(f"invalid v0.2.5 asset checksum: {name}")
+        if name.endswith((".zip", ".3mf")):
+            with ZipFile(release / name) as archive:
+                if not archive.namelist() or archive.testzip():
+                    raise ValueError(f"empty or invalid v0.2.5 archive: {name}")
+                zip_counts[name] = len(archive.namelist())
+    with tarfile.open(release / SITE) as site_archive:
+        members = site_archive.getmembers()
+        site_files = sorted(m.name for m in members if m.isfile())
+        retained_owner_headers = sum(bool(m.uname or m.gname) for m in members)
     return {
         "v025": {
             "source": V025,
             "hull_json_sha256": sha(expected / "kayak-10-9.hull.json"),
             "outer_stl_sha256": shell_hash,
             "builder": builder,
+            "rebuilt_zip_member_counts": zip_counts,
+            "rebuilt_site_reference_files": site_files,
+            "tar_headers_with_owner_names": retained_owner_headers,
             "reference_basis": "seven retained base exports, two committed inputs, one independently regenerated finished section drawing",
         },
         "v026": {

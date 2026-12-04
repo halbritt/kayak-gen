@@ -1,0 +1,26 @@
+{
+  "schema": "kayakgen.rfc0092-historical-draw/1",
+  "status": "hold",
+  "brief_scope": "Identical synthetic touring tooling profile applied as a geometry probe to the 10.9 v0.2.6 exterior; no historical manufacturing claim.",
+  "brief_sha256": "ec93a583570c8b44b94973fdbf594252ccff07305439749d95bde477c0ba3721",
+  "hull_design_hash": "distribution_v2_v2:32f88a7e3f3ee3b9827964b1dc3a0bdf2d486d92b8b3bc56d052fa7fdf8bdba2",
+  "hull_file_sha256": "9ab35a03c754bbd95b0b61456a21f8e90bd0c79f6ff1d801ad4fbf30f56456c5",
+  "profile_sha256": "5dd3bbee5894964263eb68833d6049ef6cdb2df0fdb17bd6c963666e073ea9f1",
+  "allowed_draw_relief_m": 2e-06,
+  "elapsed_seconds": 2.9778134080115706,
+  "build_error": "deck at finished x=-2.72186194 m: withdrawal undercut needs 2.31160961e-06 m draw relief; allowance is 2e-06 m",
+  "exceedances": [
+    {
+      "side": "deck",
+      "datum": "interstation_midpoint",
+      "finished_x_m": -2.721861935475708,
+      "from_bow_m": 0.013138064524291782,
+      "cross_section_vertex": 37,
+      "finished_yz_m": [
+        0.002190627885811499,
+        0.02334442025998902
+      ],
+      "compensated_retreat_m": 2.319758040821328e-06
+    }
+  ]
+}

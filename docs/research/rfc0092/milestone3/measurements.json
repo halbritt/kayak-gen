@@ -1,0 +1,208 @@
+{
+  "runs": [
+    {
+      "run": "cold-1",
+      "stage_seconds": 6.248,
+      "independent_zip_verify_seconds": 5.944,
+      "revision": "79ad985c81b59df35f292a21409560361d0aa0c6df66c76d8d806f3a1d5cf9a6",
+      "archive_sha256": "6deeb482bc1ad09692796d690fe1d8059db5df558592dbeff4eb9530a599da60",
+      "numerical_reused": false,
+      "construction_reused": false,
+      "files": 99,
+      "design": "40f3f53617d3fabd3fd758224fa1391dfafcccb616b38bc8ba9a114498140b84"
+    },
+    {
+      "run": "cold-2",
+      "stage_seconds": 6.822,
+      "independent_zip_verify_seconds": 6.032,
+      "revision": "79ad985c81b59df35f292a21409560361d0aa0c6df66c76d8d806f3a1d5cf9a6",
+      "archive_sha256": "6deeb482bc1ad09692796d690fe1d8059db5df558592dbeff4eb9530a599da60",
+      "numerical_reused": false,
+      "construction_reused": false,
+      "files": 99,
+      "design": "40f3f53617d3fabd3fd758224fa1391dfafcccb616b38bc8ba9a114498140b84"
+    },
+    {
+      "run": "drawing-correction",
+      "stage_seconds": 1.248,
+      "independent_zip_verify_seconds": 5.833,
+      "revision": "30ab09781ce7c3eb4ac7ff37d5a10e72a6aea42453f97c02f05098e1894958b7",
+      "archive_sha256": "b219023350e37b549ad497cba9fe7d3ea8a74392e732937a848a047d98abeab5",
+      "numerical_reused": true,
+      "construction_reused": true,
+      "files": 99,
+      "design": "40f3f53617d3fabd3fd758224fa1391dfafcccb616b38bc8ba9a114498140b84"
+    }
+  ],
+  "claims": {
+    "performance_basis": "Analytic scalar examples at the stated load, rounded to four or five decimal places.",
+    "outer_master": "The hull and deck STL files describe the untrimmed design master. The tool trim tracks and laminate sections define the installed openings.",
+    "physical": {
+      "recorded": [],
+      "status": "pending"
+    },
+    "structural": {
+      "reason": "no independent strength review or test record supplied",
+      "status": "unknown"
+    },
+    "trim_state": {
+      "shell_state": "finished_trimmed_shell",
+      "deck_openings": [
+        {
+          "feature": "cockpit_opening_trim",
+          "center_x_m": 0,
+          "center_y_m": 0,
+          "length_m": 0.696,
+          "width_m": 0.336
+        }
+      ],
+      "postcure_opening_area_m2": 0.18316568855740245,
+      "tool_trim_sha256": "79e196b16b7e90128c5f2c4155da18c68c462ecf1cc54affdae8ef39aa16050d",
+      "weighing_configuration": "Synthetic split shell with trimmed cockpit, bonded seam, coating, seat and foot rail",
+      "cockpit_trim": {
+        "center_x_m": 0,
+        "center_y_m": 0,
+        "length_m": 0.72,
+        "width_m": 0.36
+      },
+      "insert_marks": [],
+      "cockpit_rim_allowance_m": 0.012,
+      "seam_trim_allowance_m": 0.008,
+      "laminate_cutouts": []
+    },
+    "qualification": "fixture_only",
+    "geometry_basis": "kayakgen Hull exterior in its design datum",
+    "construction_load_feedback": {
+      "approved_lcg_m": 0.0,
+      "approved_load_case": {
+        "cargo_mass_kg": 2.0,
+        "components": [],
+        "hull_mass_kg": 16.0,
+        "kg_above_keel_m": 0.25,
+        "kg_reference": "keel",
+        "kg_reference_value_m": null,
+        "name": "example",
+        "paddler_mass_kg": 76.0,
+        "seat_height_above_keel_m": null,
+        "seawater_density_kg_m3": 1000.0
+      },
+      "approved_total_mass_kg": 94.0,
+      "approved_vertical_cg_above_keel_m": 0.25,
+      "installed_mass_bounds_kg": [
+        4.295435525123007,
+        4.758363315457609
+      ],
+      "required_displaced_volume_m3": 0.0825268994202903,
+      "requires_comparison_reverification": true,
+      "status": "converged",
+      "updated_lcg_m": -0.002029274677496597,
+      "updated_load_case": {
+        "cargo_mass_kg": 2.0,
+        "components": [
+          {
+            "kg_above_keel_m": 0.25,
+            "mass_kg": 76.0,
+            "name": "paddler",
+            "x_m": 0.0
+          },
+          {
+            "kg_above_keel_m": 0.10792715412754213,
+            "mass_kg": 4.526899420290308,
+            "name": "hull",
+            "x_m": -0.03699436008126816
+          },
+          {
+            "kg_above_keel_m": 0.25,
+            "mass_kg": 2.0,
+            "name": "cargo",
+            "x_m": 0.0
+          }
+        ],
+        "hull_mass_kg": 4.526899420290308,
+        "kg_above_keel_m": 0.25,
+        "kg_reference": "keel",
+        "kg_reference_value_m": null,
+        "name": "example",
+        "paddler_mass_kg": 76.0,
+        "seat_height_above_keel_m": null,
+        "seawater_density_kg_m3": 1000.0
+      },
+      "updated_total_mass_kg": 82.5268994202903,
+      "updated_vertical_cg_above_keel_m": 0.2422067896875222,
+      "upright_trim_equilibrium": {
+        "buoyancy_lcb_m": -2.886579864025407e-16,
+        "displaced_mass_kg": 82.52690128217647,
+        "displacement_error_kg": 1.8618861616914728e-06,
+        "draft_at_midship_m": 0.09178199613766388,
+        "equilibrium_draft_m": 0.09178199613766388,
+        "equilibrium_iterations": 1,
+        "equilibrium_max_iterations": 60,
+        "equilibrium_tolerance_kg": 1.0,
+        "gz_curve": null,
+        "initial_GM0_m": 0.10766113519860396,
+        "load_case": {
+          "cargo_mass_kg": 2.0,
+          "components": [
+            {
+              "kg_above_keel_m": 0.25,
+              "mass_kg": 76.0,
+              "name": "paddler",
+              "x_m": 0.0
+            },
+            {
+              "kg_above_keel_m": 0.10792715412754213,
+              "mass_kg": 4.526899420290308,
+              "name": "hull",
+              "x_m": -0.03699436008126816
+            },
+            {
+              "kg_above_keel_m": 0.25,
+              "mass_kg": 2.0,
+              "name": "cargo",
+              "x_m": 0.0
+            }
+          ],
+          "hull_mass_kg": 4.526899420290308,
+          "kg_above_keel_m": 0.25,
+          "kg_reference": "keel",
+          "kg_reference_value_m": null,
+          "name": "example",
+          "paddler_mass_kg": 76.0,
+          "seat_height_above_keel_m": null,
+          "seawater_density_kg_m3": 1000.0
+        },
+        "load_lcg_m": -0.002029274677496597,
+        "load_mass_kg": 82.5268994202903,
+        "method": "equilibrium_trim",
+        "moment_error_kg_m": 0.1674697472058799,
+        "moment_tolerance_kg_m": 0.26,
+        "sinkage_m": -0.028218003862336118,
+        "status": "converged",
+        "trim_angle_deg": 0.0,
+        "warnings": [
+          "fixed_body_operating_pose_v1",
+          "operating_world_frame_centroids",
+          "high_angle_gz_not_implemented",
+          "equilibrium_trim_solved"
+        ]
+      }
+    },
+    "outstanding": [
+      "Hydrodynamic performance is limited to the finalist's model, load and comparison conditions.",
+      "Physical tool inspection remains outstanding.",
+      "Demolding trial remains outstanding.",
+      "Coupon or component test remains outstanding.",
+      "Finished weigh-in remains outstanding.",
+      "Strength under operating loads requires independent structural evidence.",
+      "Physical fit requires a trial with the intended paddler and equipment.",
+      "Synthetic reference measurements qualify only the worked fixture.",
+      "Construction load feedback requires independent re-verification before transferring the finalist verdict."
+    ],
+    "fabrication_qualified": false,
+    "profile_scope": {
+      "performance": "Only the selected finalist comparison and native design-waterline hydrostatics are included.",
+      "cad": "Native design sections, offsets, tool assembly and split solids are included. A boat-specific parametric CAD master requires its original construction history.",
+      "operating_load": "The constructed mass and longitudinal centre of gravity are calculated. Sea trials and an updated finalist comparison require separate records."
+    }
+  }
+}

@@ -305,6 +305,21 @@ For a campaign proposal, start with the [local rehearsal](examples/campaign-rehe
 
 Use a hull and a construction profile to generate lower-shell sections and bounded installed ply mass. With `--tool-dir DIRECTORY`, the command stages split cavity STLs and a manifest after checking the serialized solids. The [worked split-shell example](examples/construction/README.md) gives the command, units, geometric limits and material assumptions.
 
+### Digital tooling, laminate and hull release
+
+Stage the worked composite design in a fresh directory, then verify it independently.
+
+```sh
+kayakgen hull-release stage docs/examples/hull-release/release.json local-release
+kayakgen hull-release verify local-release
+```
+
+The selected revision is in `local-release/current.json`. Its manifest names the design, frozen baseline, qualified finalist, construction profiles and payload hashes. Read the comparison and claims before interpreting the plates. The example contains a synthetic material system. Fit, construction load feedback and outstanding physical evidence are reported with the design.
+
+To inspect components separately, run `kayakgen female-tool HULL PROFILE OUT` and `kayakgen laminate HULL PROFILE OUT --tool-manifest TOOL/manifest.json`. Use the [tooling](examples/female-tool/README.md), [laminate](examples/laminate/README.md) and [release](examples/hull-release/README.md) profiles for input units, evidentiary scope and worked controls.
+
+`kayakgen hull-release compare REFERENCE CANDIDATE` compares a directory, ZIP or tar against an independent build. Each member has its own status and digest. The comparator recognizes volatile writer fields in ASCII DXFs and retains geometry, drawing text and units. See the [Milestone 3 evidence](research/rfc0092/milestone3/README.md) for the pinned 10.9 releases.
+
 ### `init`
 
 Write a default hull JSON:

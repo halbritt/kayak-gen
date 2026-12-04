@@ -1,0 +1,159 @@
+{
+  "schema": "kayakgen.rfc0092-geometry-propagation/1",
+  "test": "One 10 mm increase in overall design beam; same length, draft, remaining design fields and construction profile.",
+  "source": "docs/examples/hull-release/verification/design.hull.json",
+  "profile_sha256": "5dd3bbee5894964263eb68833d6049ef6cdb2df0fdb17bd6c963666e073ea9f1",
+  "units": "m",
+  "runs": {
+    "original": {
+      "status": "go",
+      "hull_design_hash": "40f3f53617d3fabd3fd758224fa1391dfafcccb616b38bc8ba9a114498140b84",
+      "input_sha256": "652d393c45b899000240d731576e1f00ec1a1692a2a28a3a1acf52401615f639",
+      "beam_oa_m": 0.57,
+      "midship_width_m": {
+        "design": 0.57,
+        "cavity": 0.57114,
+        "tool": 0.65514
+      },
+      "elapsed_seconds": 4.723714924883097,
+      "parts": {
+        "hull-001.stl": "bbe102ae10022434fe0ccc35d050fdfe8ba4d4ea934e2b0ed4561e33c4319a0e",
+        "deck-001.stl": "23af2021a819886d0bfd6b673780da0868bc4135c6fd18e9fa88bda799fc818b",
+        "hull-002.stl": "ddbff8490170942ed8d99929cad0e5801a7c9a28b4cf64c1aa8af1b2849546fd",
+        "deck-002.stl": "d41ca531e1d386e68f610cda2d52030c79f4eb4c2e52259e65bfe44f270c8213",
+        "bow-end.stl": "ed7a44f8a50de0827e6a5940b074c1da1fa7c0e57a8b4488d6b7b1dc2b1a5061",
+        "stern-end.stl": "f327fef6a4b9f8546fa13f337abe36804e568869c7e453be24ec8743fa287ff3"
+      },
+      "assembly_sha256": "b5af295d593b927a0d4eb4739589cdf4c9b1db8624d05f2150bc7da523804192",
+      "section_sha256": "a61f7679f66449dabf62b5c2fdc34b8ad03cab9deed6e8517597250d2c86b4ca",
+      "mating_checks": [
+        {
+          "segment": 1,
+          "max_flange_separation_m": 4.336808689942018e-19,
+          "max_solid_overlap_m": 4.336808689942018e-19
+        },
+        {
+          "segment": 2,
+          "max_flange_separation_m": 4.336808689942018e-19,
+          "max_solid_overlap_m": 4.336808689942018e-19
+        }
+      ],
+      "tool_manifest_sha256": "bbecae6e67eb602541ce6a7852e477beb3501ceca9c3daf4e203e50893542164",
+      "stl_midship_width_m": {
+        "tool": 0.6551399827003479,
+        "cavity": 0.5711399912834167
+      }
+    },
+    "beam-plus-10mm": {
+      "status": "go",
+      "hull_design_hash": "52f2a99d00d974b96df7ee0476092c23bd4c3127d0f7d52d7ac3dc57b6a2add4",
+      "input_sha256": "61a55a872aad3bf06e597fb824e37bedf890f3a6c1666f022e5645a75c212cc1",
+      "beam_oa_m": 0.58,
+      "midship_width_m": {
+        "design": 0.58,
+        "cavity": 0.58116,
+        "tool": 0.66516
+      },
+      "elapsed_seconds": 4.088330012978986,
+      "parts": {
+        "hull-001.stl": "eff4623dacad514e1cce405cf57ce93d9a7f4178de35cfeb2fa9544e659c4c7b",
+        "deck-001.stl": "5b7e5a6c8a2c4d1fbe3e79616436bc11c906c6dc8d152cb073792f7ab5dca6a0",
+        "hull-002.stl": "5851c353450c502de81818e9e314b43fc621432da05271a7b32cc257404c3f4b",
+        "deck-002.stl": "d8038a7b2f05d75862e8cd0a88c9e078afb990fc86b7e4ff2a368fbcd8fa3797",
+        "bow-end.stl": "ed7a44f8a50de0827e6a5940b074c1da1fa7c0e57a8b4488d6b7b1dc2b1a5061",
+        "stern-end.stl": "f327fef6a4b9f8546fa13f337abe36804e568869c7e453be24ec8743fa287ff3"
+      },
+      "assembly_sha256": "efb93ab80c5a91307b4a648378af9e46cbf3ba486c78fec817a598dcdaa27304",
+      "section_sha256": "ba83290f3c6af9115fde39f49305b66d3160c08c16b9c4e76770ea7c46c7402e",
+      "mating_checks": [
+        {
+          "segment": 1,
+          "max_flange_separation_m": 4.336808689942018e-19,
+          "max_solid_overlap_m": 4.336808689942018e-19
+        },
+        {
+          "segment": 2,
+          "max_flange_separation_m": 4.336808689942018e-19,
+          "max_solid_overlap_m": 2.168404344971009e-19
+        }
+      ],
+      "tool_manifest_sha256": "3b924d75096efbb8d58286325de4cf77cdebab09a1890406f359c3a33ad90d0e",
+      "stl_midship_width_m": {
+        "tool": 0.6651600003242493,
+        "cavity": 0.5811600089073181
+      }
+    }
+  },
+  "delta_midship_width_m": {
+    "design": 0.010000000000000009,
+    "cavity": 0.010020000000000029,
+    "tool": 0.010020000000000029
+  },
+  "changed_parts": [
+    "hull-001.stl",
+    "deck-001.stl",
+    "hull-002.stl",
+    "deck-002.stl"
+  ],
+  "delta_stl_midship_width_m": {
+    "tool": 0.010020017623901367,
+    "cavity": 0.010020017623901367
+  },
+  "width_methods": {
+    "midship_width_m": "Station drawing CSV at design x=0.",
+    "stl_midship_width_m": "Read binary hull-001.stl at x=0 m. Outermost vertices bound the tool; four flange vertex columns per side precede the cavity rim."
+  },
+  "brief_sha256": "ec93a583570c8b44b94973fdbf594252ccff07305439749d95bde477c0ba3721",
+  "tested_commit": "d015b3d",
+  "historical_v026_geometry_probe": {
+    "schema": "kayakgen.rfc0092-historical-draw/1",
+    "status": "hold",
+    "brief_scope": "Identical synthetic touring tooling profile applied as a geometry probe to the 10.9 v0.2.6 exterior; no historical manufacturing claim.",
+    "brief_sha256": "ec93a583570c8b44b94973fdbf594252ccff07305439749d95bde477c0ba3721",
+    "hull_design_hash": "distribution_v2_v2:32f88a7e3f3ee3b9827964b1dc3a0bdf2d486d92b8b3bc56d052fa7fdf8bdba2",
+    "hull_file_sha256": "9ab35a03c754bbd95b0b61456a21f8e90bd0c79f6ff1d801ad4fbf30f56456c5",
+    "profile_sha256": "5dd3bbee5894964263eb68833d6049ef6cdb2df0fdb17bd6c963666e073ea9f1",
+    "allowed_draw_relief_m": 2e-06,
+    "elapsed_seconds": 2.9778134080115706,
+    "build_error": "deck at finished x=-2.72186194 m: withdrawal undercut needs 2.31160961e-06 m draw relief; allowance is 2e-06 m",
+    "exceedances": [
+      {
+        "side": "deck",
+        "datum": "interstation_midpoint",
+        "finished_x_m": -2.721861935475708,
+        "from_bow_m": 0.013138064524291782,
+        "cross_section_vertex": 37,
+        "finished_yz_m": [
+          0.002190627885811499,
+          0.02334442025998902
+        ],
+        "compensated_retreat_m": 2.319758040821328e-06
+      }
+    ]
+  },
+  "laminate_propagation": {
+    "record": "../laminate/propagation/comparison.json",
+    "record_sha256": "8c254b5f1ea1b4e85c70bb256d930fc70813d9d332d983dba86ea684e471d80c",
+    "profile_sha256": "1b698fd7f9473ceb65b74582f5e94985607b1c62d204cc72176dc4aba6e5db28",
+    "delta": {
+      "nominal_installed_mass_kg": 0.046333711566575175,
+      "displaced_volume_m3": 4.633371156657906e-05,
+      "area_m2": 0.06510947689436186,
+      "available_width_m": {
+        "foot rail": 0.007432451990147748,
+        "seat": 0.008156495301983924
+      }
+    },
+    "per_design": {
+      "original": [
+        4.295435525123007,
+        4.758363315457609
+      ],
+      "beam-plus-10mm": [
+        4.3399380627869855,
+        4.806528200926787
+      ]
+    },
+    "per_design_quantity": "modeled installed mass interval, kg; checked hull design and tool manifest digests against both G builds."
+  }
+}

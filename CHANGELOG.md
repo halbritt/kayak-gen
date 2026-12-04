@@ -6,6 +6,8 @@ Release notes for the kayakgen CLI, desktop and web frontends, and Python packag
 
 ### Added
 
+- Added `female-tool`, `laminate` and `hull-release` commands for inspecting compensated tooling, accounting for the installed structure, and staging and verifying a computed hull design.
+
 - Added RFC 0092 campaign pricing, bounded CPU rehearsals, checkpoint restore, roster stopping decisions and staged finalist verification under `presearch`.
 
 - Added `construction-survey` for lower-shell tooling sections, inspected cavity STLs and installed ply estimates.

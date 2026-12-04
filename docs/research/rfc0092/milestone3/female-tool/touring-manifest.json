@@ -1,0 +1,246 @@
+{
+  "schema_version": "female-tool/1",
+  "status": "go",
+  "inspection_status": "passed",
+  "units": "m",
+  "hull_design_hash": "40f3f53617d3fabd3fd758224fa1391dfafcccb616b38bc8ba9a114498140b84",
+  "profile_sha256": "5dd3bbee5894964263eb68833d6049ef6cdb2df0fdb17bd6c963666e073ea9f1",
+  "brief_revision": "1",
+  "brief_sha256": "ec93a583570c8b44b94973fdbf594252ccff07305439749d95bde477c0ba3721",
+  "surface": "finished_exterior",
+  "layout": "hull_deck_split",
+  "compensation_scale": 1.002,
+  "max_draw_relief_m": 2e-06,
+  "process_capability": {
+    "source": "Synthetic digital tooling control",
+    "revision": "1",
+    "max_cure_temperature_c": 100.0,
+    "dimensional_tolerance_mm": 0.2
+  },
+  "parts": [
+    {
+      "file": "hull-001.stl",
+      "side": "hull",
+      "segment": 1,
+      "x_limits_m": [
+        -2.6052,
+        0.0
+      ],
+      "pull_direction": "positive_z",
+      "sha256": "bbe102ae10022434fe0ccc35d050fdfe8ba4d4ea934e2b0ed4561e33c4319a0e",
+      "triangles": 8000,
+      "extents_m": [
+        2.6052000522613525,
+        0.6551399827003479,
+        0.14123999467119575
+      ],
+      "signed_volume_m3": 0.10595786196111494,
+      "max_section_vertex_error_m": 1.0366482280433108e-07,
+      "section_planes": 45,
+      "max_station_outline_error_m": 1.4429962806280833e-08,
+      "max_midplane_outline_error_m": 0.00636124071161926,
+      "max_draw_relief_applied_m": 0.0
+    },
+    {
+      "file": "deck-001.stl",
+      "side": "deck",
+      "segment": 1,
+      "x_limits_m": [
+        -2.6052,
+        0.0
+      ],
+      "pull_direction": "negative_z",
+      "sha256": "23af2021a819886d0bfd6b673780da0868bc4135c6fd18e9fa88bda799fc818b",
+      "triangles": 8000,
+      "extents_m": [
+        2.6052000522613525,
+        0.6551399827003479,
+        0.1312199980020523
+      ],
+      "signed_volume_m3": 0.07680296717589401,
+      "max_section_vertex_error_m": 1.0366380001467165e-07,
+      "section_planes": 45,
+      "max_station_outline_error_m": 1.436767432805297e-08,
+      "max_midplane_outline_error_m": 0.0063612407116173195,
+      "max_draw_relief_applied_m": 0.0
+    },
+    {
+      "file": "hull-002.stl",
+      "side": "hull",
+      "segment": 2,
+      "x_limits_m": [
+        0.0,
+        2.6052
+      ],
+      "pull_direction": "positive_z",
+      "sha256": "ddbff8490170942ed8d99929cad0e5801a7c9a28b4cf64c1aa8af1b2849546fd",
+      "triangles": 8000,
+      "extents_m": [
+        2.6052000522613525,
+        0.6551399827003479,
+        0.14123999467119575
+      ],
+      "signed_volume_m3": 0.10595786196111494,
+      "max_section_vertex_error_m": 1.0366482280433108e-07,
+      "section_planes": 45,
+      "max_station_outline_error_m": 1.4429962754733451e-08,
+      "max_midplane_outline_error_m": 0.00636124071161926,
+      "max_draw_relief_applied_m": 0.0
+    },
+    {
+      "file": "deck-002.stl",
+      "side": "deck",
+      "segment": 2,
+      "x_limits_m": [
+        0.0,
+        2.6052
+      ],
+      "pull_direction": "negative_z",
+      "sha256": "d41ca531e1d386e68f610cda2d52030c79f4eb4c2e52259e65bfe44f270c8213",
+      "triangles": 8000,
+      "extents_m": [
+        2.6052000522613525,
+        0.6551399827003479,
+        0.1312199980020523
+      ],
+      "signed_volume_m3": 0.07680296717589397,
+      "max_section_vertex_error_m": 1.0366380001467165e-07,
+      "section_planes": 45,
+      "max_station_outline_error_m": 1.436767432805297e-08,
+      "max_midplane_outline_error_m": 0.0063612407116173195,
+      "max_draw_relief_applied_m": 0.0
+    },
+    {
+      "side": "bow_end",
+      "file": "bow-end.stl",
+      "x_limits_m": [
+        -2.6231999999999998,
+        -2.6052
+      ],
+      "pull_direction": "positive_x",
+      "end_face_gap_m": 0.0,
+      "sha256": "ed7a44f8a50de0827e6a5940b074c1da1fa7c0e57a8b4488d6b7b1dc2b1a5061",
+      "triangles": 12,
+      "extents_m": [
+        0.017999887466430664,
+        0.08420039713382721,
+        0.269459992647171
+      ],
+      "signed_volume_m3": 0.000408392937832798,
+      "max_section_vertex_error_m": 6.032234759688273e-08
+    },
+    {
+      "side": "stern_end",
+      "file": "stern-end.stl",
+      "x_limits_m": [
+        2.6052,
+        2.6231999999999998
+      ],
+      "pull_direction": "negative_x",
+      "end_face_gap_m": 0.0,
+      "sha256": "f327fef6a4b9f8546fa13f337abe36804e568869c7e453be24ec8743fa287ff3",
+      "triangles": 12,
+      "extents_m": [
+        0.017999887466430664,
+        0.08420039713382721,
+        0.269459992647171
+      ],
+      "signed_volume_m3": 0.0004083929378327957,
+      "max_section_vertex_error_m": 6.032234759688273e-08
+    }
+  ],
+  "assembly_checks": [
+    {
+      "segment": 1,
+      "max_flange_separation_m": 4.336808689942018e-19,
+      "max_solid_overlap_m": 4.336808689942018e-19
+    },
+    {
+      "segment": 2,
+      "max_flange_separation_m": 4.336808689942018e-19,
+      "max_solid_overlap_m": 4.336808689942018e-19
+    }
+  ],
+  "longitudinal_joins": [
+    {
+      "side": "hull",
+      "between": [
+        1,
+        2
+      ],
+      "x_m": 0.0,
+      "axial_gap_m": 0.0,
+      "section_error_m": 1.0173212070213004e-08
+    },
+    {
+      "side": "deck",
+      "between": [
+        1,
+        2
+      ],
+      "x_m": 0.0,
+      "axial_gap_m": 0.0,
+      "section_error_m": 1.3459030133267169e-08
+    }
+  ],
+  "inspection_scope": "Serialized transverse contours at every loft station, join, end and interstation midpoint; piecewise-linear mold, nominal digital fit.",
+  "physical_trial": "pending",
+  "files": {
+    "assembly.3mf": "b5af295d593b927a0d4eb4739589cdf4c9b1db8624d05f2150bc7da523804192",
+    "assembly.json": "b034a23660f8ef79ea52f883c97b9c8937a632a76e7998737a189242e63b0e4f",
+    "bow-end.stl": "ed7a44f8a50de0827e6a5940b074c1da1fa7c0e57a8b4488d6b7b1dc2b1a5061",
+    "deck-001.stl": "23af2021a819886d0bfd6b673780da0868bc4135c6fd18e9fa88bda799fc818b",
+    "deck-002.stl": "d41ca531e1d386e68f610cda2d52030c79f4eb4c2e52259e65bfe44f270c8213",
+    "hull-001.stl": "bbe102ae10022434fe0ccc35d050fdfe8ba4d4ea934e2b0ed4561e33c4319a0e",
+    "hull-002.stl": "ddbff8490170942ed8d99929cad0e5801a7c9a28b4cf64c1aa8af1b2849546fd",
+    "section-001-000.svg": "207d14efea1b7b86afe201252b89c7352eb48ec10bbb56fc0efc8d7e59269f05",
+    "section-001-001.svg": "ddfdf3ba1c5a29fc568fbad400c02b0a690d14e1e4071cde13eea4e1e8c43e3e",
+    "section-001-002.svg": "af41a6558929ef7c02f10ec9984f01c30c6e85dfd61f36375be29b44a6c09f08",
+    "section-001-003.svg": "cabd5b501178d9a1db3c23911dc6db85bf09a1fff918ef88a52513a87586c352",
+    "section-001-004.svg": "777025b5a7ea589b7485b746b9a12786c90b43785a5813b8c2fa691e72883973",
+    "section-001-005.svg": "893ea4ec6c2aa333dd4856983765dbda198db1658b7c5a33dbe94e9b202338ec",
+    "section-001-006.svg": "15a4c95a665f89a64a4e0b604d2d464761cb59110e3c43997b062c1678232e91",
+    "section-001-007.svg": "91af1932604e04c4820838aa93ec7a2b85134b1263c5782f1d1db93b00934711",
+    "section-001-008.svg": "44b9721efc2628d166bc14921af6e3fa35d71014f6d1dcf6e76cbd73d4c47847",
+    "section-001-009.svg": "4394a523345ef46ae51c9136c49ac609b5cdbeff520fa2761c4ff01b46a4c4ae",
+    "section-001-010.svg": "900b1830c1d9d8d9fd59a05859fca1d4b0b3c7eb04af366054e647f891cf7862",
+    "section-001-011.svg": "3e69ea5d521d6db5ab2d1552d3fe3d88472a01f80bc403ad13f707fd411edf03",
+    "section-001-012.svg": "783eaf638d21e2898789eded1cb88b87a3f2dc2f107cc6756162f888baea2ebe",
+    "section-001-013.svg": "ae10cba13d4b36afe1bdc44c196806c00a7105d55605fb1fbbe832d32d8a87e0",
+    "section-001-014.svg": "ed14c3e952856b0e4fd40874a9e27a30f00ffa2f0e43729b64255e59daf1a19e",
+    "section-001-015.svg": "37708fd81a47adf5a63d5bd90e674a376a29ed3691cd40b0c1e0d64a90d9f5ec",
+    "section-001-016.svg": "c5344ac8e185bc73738efee179667ef53653eaad44442a1f27290364103ebd4b",
+    "section-001-017.svg": "7509097957046e124e800d3194f0f3a219307b4a0d3938089f519647bb6ef28c",
+    "section-001-018.svg": "23f61e000e3ebf9bffdc91d0f3ee86ac7d7013381f78bb435c17c3bd10c334d8",
+    "section-001-019.svg": "7ae725f79a975fe56f9397b91d481571624d98916148c74bcd6cc29802cb8079",
+    "section-001-020.svg": "71695a75957d2349f38db97b9c147ca340ff63596c6f5cb3dd08172979d72c0b",
+    "section-001-021.svg": "b011e4f4e65401ea50783759578fb78d662376274d9a7c979345f94099f58867",
+    "section-001-022.svg": "c911376a095fbe8bf052552050b782dae9129beadef27d4f9ca6e81445048c4a",
+    "section-002-000.svg": "c911376a095fbe8bf052552050b782dae9129beadef27d4f9ca6e81445048c4a",
+    "section-002-001.svg": "6c685c562506d4eaf183d4e99b62d9217867f60d2ce4e68e295e1dcb939a6209",
+    "section-002-002.svg": "87265b17eb40c7615222925734249280dba6cc468296d688fd40001d85a5de9f",
+    "section-002-003.svg": "46bdba5a1d1c27c7dcb54d5217d90795a169fd73043badb96139ab78e24cca4a",
+    "section-002-004.svg": "4bb5131b72bb288c61dc2e22e8d3d27a69aefc4c7efdb4b25906dfd822d4f625",
+    "section-002-005.svg": "8118433f38cb1b6145172298564899278d6fda372263812642002589382f3aeb",
+    "section-002-006.svg": "72ef12113501c86660c094e072291deae1eb4c0efa17c3bb5f90540e22096d4a",
+    "section-002-007.svg": "aa355c3ff161dcd77b84bfd20c52d842c6fcce7d8bf5a0dbf221de12e9f66b32",
+    "section-002-008.svg": "92c23d9ef1139951ee20a3d46eaa0d7cf0bb6fe7648e5d8de26372746fabb2ad",
+    "section-002-009.svg": "971f719f543198d80e0501c869ed31134258ec4ba055bfdbb48453b95a5cc07c",
+    "section-002-010.svg": "08ae117ae0c3938a84eb194b51f41e8e8482054a77fc1bfb651046cbe91a30f5",
+    "section-002-011.svg": "98fdeea3d759f025a07771fe5522e0804d819db9677dbab42d36794c0b142eee",
+    "section-002-012.svg": "4deb4ea83e1e35e2780daabcdf826c3ed5f5192aebdcdbfa5489f731393b2d13",
+    "section-002-013.svg": "d768647d2a5af93e0bbcd2a41769ba0772286e71795e1d31183b5648cdad3738",
+    "section-002-014.svg": "3fddb5dca037f802a688b3c763c7b0fd1cc6dbbcca260454b1242a5857dd317c",
+    "section-002-015.svg": "5979881ad4db179d562e51fd4c25a72482d03f4fa4e3ed1413ff388198bd2675",
+    "section-002-016.svg": "dda4761a1dfbc43666a01fc78dc77ce68e540d837bf645a0add68337d82d96dc",
+    "section-002-017.svg": "9b7e202efab183c9f25f3f9c3218069431557fb4deaa192628f9c0ace001e07d",
+    "section-002-018.svg": "3dd5855198643b46351d215742383f404c1a4fddb6db86197b1237c62a860116",
+    "section-002-019.svg": "aad91a2004fa89b5663d38409405bb8c30751ba03797421ef5bfeddb56e08fb6",
+    "section-002-020.svg": "c5648e9f00b66d09a5ea2cbf6c7d0dd97e0d6709dcda8de0ad9a598828d66626",
+    "section-002-021.svg": "925f40d6830243a17ff615b25e305341f49f0fb59764d0a36e9c6e7d81d08c0d",
+    "section-002-022.svg": "e0cc589bb1d70da006695eb85cbb4783a4fa82eecc42daeb396444bc1b4a1b16",
+    "sections.csv": "a61f7679f66449dabf62b5c2fdc34b8ad03cab9deed6e8517597250d2c86b4ca",
+    "stern-end.stl": "f327fef6a4b9f8546fa13f337abe36804e568869c7e453be24ec8743fa287ff3",
+    "trim.json": "79e196b16b7e90128c5f2c4155da18c68c462ecf1cc54affdae8ef39aa16050d"
+  }
+}
