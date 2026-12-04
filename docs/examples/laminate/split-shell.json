@@ -1,0 +1,235 @@
+{
+  "schema_version": "laminate/1",
+  "brief_sha256": "ec93a583570c8b44b94973fdbf594252ccff07305439749d95bde477c0ba3721",
+  "brief_revision": "1",
+  "weighing_configuration": "Synthetic split shell with trimmed cockpit, bonded seam, coating, seat and foot rail",
+  "omissions": [
+    "paddle, removable cargo and paddler are excluded from the hull weighing configuration"
+  ],
+  "outstanding_mass_items": [],
+  "materials": {
+    "file": "materials.json",
+    "sha256": "f39f4cee86b511400467fa7ee4066cf064b97d935069c0499d092f01506bd178"
+  },
+  "shop": {
+    "file": "shop.json",
+    "sha256": "1fc07ff8d0cd3da4fa7bb5f635741d317a35ac447431e620a68f8aebb50752ef"
+  },
+  "operating_load_case": {
+    "name": "example",
+    "paddler_mass_kg": 76,
+    "hull_mass_kg": 16,
+    "cargo_mass_kg": 2,
+    "seawater_density_kg_m3": 1000
+  },
+  "layers": [
+    {
+      "id": "continuous-shell",
+      "material": "prepreg",
+      "count": 2,
+      "angle_deg": 45,
+      "cut_waste_fraction": 0.15,
+      "coverage": [
+        {
+          "x": [
+            0,
+            1
+          ],
+          "perimeter": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seat-doubler",
+      "material": "dry-glass",
+      "count": 1,
+      "angle_deg": 0,
+      "cut_waste_fraction": 0.15,
+      "coverage": [
+        {
+          "x": [
+            0.41,
+            0.53
+          ],
+          "perimeter": [
+            0.12,
+            0.41
+          ]
+        },
+        {
+          "x": [
+            0.49,
+            0.57
+          ],
+          "perimeter": [
+            0.12,
+            0.41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core-insert",
+      "material": "foam",
+      "count": 1,
+      "angle_deg": 0,
+      "cut_waste_fraction": 0.15,
+      "coverage": [
+        {
+          "x": [
+            0.41,
+            0.53
+          ],
+          "perimeter": [
+            0.12,
+            0.41
+          ]
+        },
+        {
+          "x": [
+            0.49,
+            0.57
+          ],
+          "perimeter": [
+            0.12,
+            0.41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insert-bond-film",
+      "material": "film",
+      "count": 2,
+      "angle_deg": 0,
+      "cut_waste_fraction": 0.15,
+      "coverage": [
+        {
+          "x": [
+            0.41,
+            0.53
+          ],
+          "perimeter": [
+            0.12,
+            0.41
+          ]
+        },
+        {
+          "x": [
+            0.49,
+            0.57
+          ],
+          "perimeter": [
+            0.12,
+            0.41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "split-seam-bond",
+      "material": "film",
+      "count": 1,
+      "angle_deg": 0,
+      "cut_waste_fraction": 0.15,
+      "coverage": [
+        {
+          "x": [
+            0.485,
+            0.515
+          ],
+          "perimeter": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "surface-finish",
+      "material": "coat",
+      "count": 1,
+      "angle_deg": 0,
+      "cut_waste_fraction": 0.15,
+      "coverage": [
+        {
+          "x": [
+            0,
+            1
+          ],
+          "perimeter": [
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "cutouts": [],
+  "assembly_parts": [
+    {
+      "name": "seat",
+      "source": "Synthetic component mass control",
+      "revision": "1",
+      "installed_mass_kg": [
+        0.8,
+        0.9
+      ],
+      "cg_xyz_m": [
+        0.02,
+        0,
+        -0.05
+      ]
+    },
+    {
+      "name": "foot rail",
+      "source": "Synthetic component mass control",
+      "revision": "1",
+      "installed_mass_kg": [
+        0.3,
+        0.4
+      ],
+      "cg_xyz_m": [
+        -0.5,
+        0,
+        -0.03
+      ]
+    }
+  ],
+  "fits": [
+    {
+      "name": "seat",
+      "station_fraction": 0.5,
+      "bottom_z_m": -0.045,
+      "height_m": 0.045,
+      "width_m": 0.24
+    },
+    {
+      "name": "foot rail",
+      "station_fraction": 0.38,
+      "bottom_z_m": -0.04,
+      "height_m": 0.06,
+      "width_m": 0.18
+    }
+  ],
+  "cure": {
+    "temperature_c": 75,
+    "minutes": 60,
+    "pressure_kpa": 40,
+    "required_tool_tolerance_mm": 0.5
+  },
+  "stations": 25,
+  "perimeter_intervals": 64,
+  "deck_openings": [
+    {
+      "feature": "cockpit_opening_trim",
+      "center_x_m": 0,
+      "center_y_m": 0,
+      "length_m": 0.696,
+      "width_m": 0.336
+    }
+  ]
+}

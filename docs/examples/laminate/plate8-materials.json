@@ -1,0 +1,15 @@
+{
+  "schema_version": "laminate-materials/1",
+  "materials": {
+    "outer-spread-tow": {
+      "source": "kayak-10-9 cad/build_plates.py, Plate 8 outer skin. Figure gives 160–200 g/m² without a cured-resin basis or thickness.",
+      "revision": "228457c0d13ebdc899b9888b638f128e1c9d2bf9, file sha256 ca49a4d42678df75aaa5f44572cce04e66c37094cedb44d77a110b3db1ae6bfc",
+      "kind": "ply", "mass_basis": "unknown", "areal_mass_kg_m2": [0.16, 0.20]
+    },
+    "inner-spread-tow": {
+      "source": "kayak-10-9 cad/build_plates.py, Plate 8 inner skin. Figure gives 100–130 g/m² without a cured-resin basis or thickness.",
+      "revision": "228457c0d13ebdc899b9888b638f128e1c9d2bf9, file sha256 ca49a4d42678df75aaa5f44572cce04e66c37094cedb44d77a110b3db1ae6bfc",
+      "kind": "ply", "mass_basis": "unknown", "areal_mass_kg_m2": [0.10, 0.13]
+    }
+  }
+}

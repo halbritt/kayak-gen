@@ -1,0 +1,19 @@
+{
+  "source": "Synthetic shop capability control",
+  "revision": "1",
+  "temperature_c": [
+    10,
+    100
+  ],
+  "max_minutes": 120,
+  "pressure_kpa": [
+    0,
+    70
+  ],
+  "tool": {
+    "source": "Synthetic coupon tool rating",
+    "revision": "1",
+    "max_cure_temperature_c": 95,
+    "dimensional_tolerance_mm": 0.4
+  }
+}

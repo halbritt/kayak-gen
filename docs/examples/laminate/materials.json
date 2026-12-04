@@ -1,0 +1,168 @@
+{
+  "schema_version": "laminate-materials/1",
+  "materials": {
+    "prepreg": {
+      "source": "Synthetic two-piece shell and analytical panel fixture",
+      "revision": "1",
+      "kind": "ply",
+      "mass_basis": "cured_including_resin",
+      "areal_mass_kg_m2": [
+        0.3,
+        0.32
+      ],
+      "thickness_mm": [
+        0.24,
+        0.26
+      ],
+      "cured_resin_to_fiber_mass_ratio": null,
+      "density_kg_m3": null,
+      "cure_temperature_c": [
+        65,
+        90
+      ],
+      "cure_minutes": [
+        45,
+        80
+      ],
+      "pressure_kpa": [
+        25,
+        60
+      ],
+      "purchased_areal_mass_kg_m2": [
+        0.31,
+        0.34
+      ]
+    },
+    "dry-glass": {
+      "source": "Synthetic two-piece shell and analytical panel fixture",
+      "revision": "1",
+      "kind": "ply",
+      "mass_basis": "dry_fiber",
+      "areal_mass_kg_m2": [
+        0.19,
+        0.21
+      ],
+      "thickness_mm": [
+        0.22,
+        0.28
+      ],
+      "cured_resin_to_fiber_mass_ratio": [
+        0.5,
+        0.6
+      ],
+      "density_kg_m3": null,
+      "cure_temperature_c": [
+        65,
+        90
+      ],
+      "cure_minutes": [
+        45,
+        80
+      ],
+      "pressure_kpa": [
+        25,
+        60
+      ],
+      "liquid_resin_to_cured_mass_ratio": [
+        1.1,
+        1.2
+      ]
+    },
+    "foam": {
+      "source": "Synthetic two-piece shell and analytical panel fixture",
+      "revision": "1",
+      "kind": "core",
+      "mass_basis": "cured_density",
+      "areal_mass_kg_m2": null,
+      "thickness_mm": [
+        2.9,
+        3.1
+      ],
+      "cured_resin_to_fiber_mass_ratio": null,
+      "density_kg_m3": [
+        59,
+        61
+      ],
+      "cure_temperature_c": [
+        65,
+        90
+      ],
+      "cure_minutes": [
+        45,
+        80
+      ],
+      "pressure_kpa": [
+        25,
+        60
+      ],
+      "purchased_areal_mass_kg_m2": [
+        0.18,
+        0.2
+      ]
+    },
+    "film": {
+      "source": "Synthetic two-piece shell and analytical panel fixture",
+      "revision": "1",
+      "kind": "adhesive",
+      "mass_basis": "cured_including_resin",
+      "areal_mass_kg_m2": [
+        0.05,
+        0.06
+      ],
+      "thickness_mm": [
+        0.05,
+        0.06
+      ],
+      "cured_resin_to_fiber_mass_ratio": null,
+      "density_kg_m3": null,
+      "cure_temperature_c": [
+        65,
+        90
+      ],
+      "cure_minutes": [
+        45,
+        80
+      ],
+      "pressure_kpa": [
+        25,
+        60
+      ],
+      "purchased_areal_mass_kg_m2": [
+        0.055,
+        0.07
+      ]
+    },
+    "coat": {
+      "source": "Synthetic two-piece shell and analytical panel fixture",
+      "revision": "1",
+      "kind": "finish",
+      "mass_basis": "cured_including_resin",
+      "areal_mass_kg_m2": [
+        0.045,
+        0.055
+      ],
+      "thickness_mm": [
+        0.03,
+        0.05
+      ],
+      "cured_resin_to_fiber_mass_ratio": null,
+      "density_kg_m3": null,
+      "cure_temperature_c": [
+        65,
+        90
+      ],
+      "cure_minutes": [
+        45,
+        80
+      ],
+      "pressure_kpa": [
+        25,
+        60
+      ],
+      "purchased_areal_mass_kg_m2": [
+        0.05,
+        0.06
+      ]
+    }
+  }
+}
