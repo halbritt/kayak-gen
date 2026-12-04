@@ -1,5 +1,7 @@
 # Milestone 3 · From a selected hull to a checked construction bundle
 
+The owner approved the digital milestone on 2026-12-03 at revision `48724b4` ([decision D090](../../../DECISION_LOG.md)).
+
 The touring example turns a qualified synthetic finalist into a local computed release. Its recipient can reproduce the geometry, check the finished cockpit trim against the tool, recalculate the laminate and hydrostatics, and see the outstanding physical tests. The original kayak 10.9 serves as a separate historical control. Its selected v0.2.6 exterior holds under the touring mold profile.
 
 ## What changed when the hull changed

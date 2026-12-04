@@ -10,7 +10,7 @@ uses the 10.9 campaign as a replay fixture and a future K1 brief to test transfe
 from requirements through verification, female tooling, laminate and hull release.
 The owner approved the [historical replay](research/rfc0092/README.md) and
 [Milestone 2 campaign controls](research/rfc0092/milestone2/README.md) on December 3.
-The [Milestone 3 evidence](research/rfc0092/milestone3/README.md) covers inspected
+The owner also approved the digital scope of Milestone 3 (D090). Its [evidence](research/rfc0092/milestone3/README.md) covers inspected
 female tooling, a geometry-based laminate estimate and an independently checked
 release bundle. The shop trial, finished mass and on-water comparison remain open.
 
