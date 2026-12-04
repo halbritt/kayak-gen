@@ -1,0 +1,29 @@
+{
+  "schema_version": "female-tool/1",
+  "brief_revision": "1",
+  "surface": "finished_exterior",
+  "units": "m",
+  "datum": "amidships_design_waterline",
+  "layout": "hull_deck_split",
+  "pull_directions": ["positive_z", "negative_z"],
+  "compensation_scale": 1.002,
+  "max_draw_relief_m": 0.000002,
+  "segment_ends_fraction": [0.5, 1.0],
+  "intervals_per_segment": 16,
+  "inspection_tolerance_m": 0.00002,
+  "interstation_tolerance_m": 0.018,
+  "shop_envelope_m": [3.1, 0.85, 0.45],
+  "flange_width_m": 0.042,
+  "backing_depth_m": 0.018,
+  "registration_height_m": 0.003,
+  "seam_trim_allowance_m": 0.008,
+  "cockpit_rim_allowance_m": 0.012,
+  "cockpit": {"center_x_m": 0, "center_y_m": 0, "length_m": 0.72, "width_m": 0.36},
+  "inserts": [],
+  "process_capability": {
+    "source": "Synthetic digital tooling control",
+    "revision": "1",
+    "max_cure_temperature_c": 100,
+    "dimensional_tolerance_mm": 0.2
+  }
+}
