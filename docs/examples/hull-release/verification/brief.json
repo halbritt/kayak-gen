@@ -1,0 +1,79 @@
+{
+  "load_case": {
+    "cargo_mass_kg": 2,
+    "hull_mass_kg": 16,
+    "name": "example",
+    "paddler_mass_kg": 76,
+    "seawater_density_kg_m3": 1000
+  },
+  "name": "synthetic-touring-example",
+  "operating_conditions": {},
+  "requirements": [
+    {
+      "decision_source": "Synthetic touring example, revision 1",
+      "direction": "min",
+      "evidence_required": "Converged load equilibrium and computed wetted surface area.",
+      "frame": "operating_waterplane",
+      "id": "wetted-area",
+      "kind": "target",
+      "metric": "wetted_surface_m2",
+      "operating_basis": "load_equilibrium",
+      "requested_behavior": "Reduce the wetted surface area at the example operating load.",
+      "tradeability": "Rank feasible candidates by this objective.",
+      "unit": "m^2"
+    },
+    {
+      "acceptance_margin": 0.002,
+      "decision_source": "Synthetic touring example, revision 1",
+      "evidence_required": "Maximum exterior beam from the geometry evaluator.",
+      "frame": "design_exterior",
+      "id": "overall-beam",
+      "kind": "hard_limit",
+      "maximum": 0.62,
+      "metric": "form.max_overall_beam_m",
+      "operating_basis": "geometry",
+      "requested_behavior": "Fit the synthetic width envelope with a 2 mm computational margin.",
+      "tradeability": "Reject candidates over the effective width limit.",
+      "unit": "m"
+    },
+    {
+      "id": "pinch",
+      "kind": "report_only",
+      "metric": "form.plan_hollow_max_deg",
+      "requested_behavior": "Report the maximum plan-view hollow angle as a diagnostic for local pinching.",
+      "unit": "deg"
+    },
+    {
+      "id": "seat-height",
+      "kind": "proposal",
+      "question": "Which seat datum, operating load and threshold should apply?",
+      "requested_behavior": "Consider keeping the paddler closer to the water."
+    }
+  ],
+  "revision": "1",
+  "schema_version": "1",
+  "search": {
+    "algorithm": {
+      "generations": 1,
+      "kind": "nsga2",
+      "population_size": 4,
+      "seed": 17
+    },
+    "base_hull": {
+      "beam_oa_m": 0.55,
+      "draft_m": 0.12,
+      "length_m": 5.2
+    },
+    "budget": {
+      "max_evaluations": 4
+    },
+    "name": "touring-example",
+    "search_space": {
+      "beam_oa_m": {
+        "kind": "uniform",
+        "max": 0.6,
+        "min": 0.52
+      }
+    }
+  }
+}

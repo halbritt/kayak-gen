@@ -1,0 +1,13 @@
+{
+  "baseline": "92238cbe165f965e0c5f68c75317073d471f064f97c77d0557afa908beae2b68",
+  "conditions": "Analytic scalar examples at the stated load, rounded to four or five decimal places.",
+  "design": "40f3f53617d3fabd3fd758224fa1391dfafcccb616b38bc8ba9a114498140b84",
+  "method": "analytic_scalar_control",
+  "readings": {
+    "wetted-area": {
+      "lower": 2.4899500000000003,
+      "unit": "m^2",
+      "upper": 2.49005
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "brief_sha256": "ec93a583570c8b44b94973fdbf594252ccff07305439749d95bde477c0ba3721",
+  "schema_version": "1",
+  "studies": [
+    {
+      "binding_sha256": "a40b7b4d58a6f3dde5c244720fdbcd07986aebe6214516b9e6d2e54245889045",
+      "candidate_value": 0.59,
+      "conditions": "Analytic scalar examples at the stated load, rounded to four or five decimal places.",
+      "controls": [
+        {
+          "expected": 0.6,
+          "kind": "null",
+          "observed": {
+            "five_decimals": 0.6,
+            "four_decimals": 0.6
+          }
+        },
+        {
+          "expected": 0.6004999999999999,
+          "kind": "near_twin",
+          "observed": {
+            "five_decimals": 0.6005,
+            "four_decimals": 0.6005
+          }
+        },
+        {
+          "expected": 0.5,
+          "kind": "lower",
+          "observed": {
+            "five_decimals": 0.5,
+            "four_decimals": 0.5
+          }
+        },
+        {
+          "expected": 0.65,
+          "kind": "upper",
+          "observed": {
+            "five_decimals": 0.65,
+            "four_decimals": 0.65
+          }
+        }
+      ],
+      "detectable_change": 0.0008,
+      "frame": "design_exterior",
+      "max_error": 5e-05,
+      "method": "analytic_scalar_control",
+      "metric": "form.max_overall_beam_m",
+      "reference_id": "baseline-overall-beam",
+      "requirement_id": "overall-beam",
+      "unit": "m"
+    },
+    {
+      "binding_sha256": "b554b22eb344af20bfd2708373df523ef31edb9ea77c96701692b4fff77356dd",
+      "candidate_value": 2.49,
+      "conditions": "Analytic scalar examples at the stated load, rounded to four or five decimal places.",
+      "controls": [
+        {
+          "expected": 2.5,
+          "kind": "null",
+          "observed": {
+            "five_decimals": 2.5,
+            "four_decimals": 2.5
+          }
+        },
+        {
+          "expected": 2.501,
+          "kind": "near_twin",
+          "observed": {
+            "five_decimals": 2.501,
+            "four_decimals": 2.501
+          }
+        },
+        {
+          "expected": 2,
+          "kind": "lower",
+          "observed": {
+            "five_decimals": 2,
+            "four_decimals": 2
+          }
+        },
+        {
+          "expected": 3,
+          "kind": "upper",
+          "observed": {
+            "five_decimals": 3,
+            "four_decimals": 3
+          }
+        }
+      ],
+      "detectable_change": 0.0015,
+      "frame": "operating_waterplane",
+      "max_error": 5e-05,
+      "method": "analytic_scalar_control",
+      "metric": "wetted_surface_m2",
+      "reference_id": "baseline-wetted-area",
+      "requirement_id": "wetted-area",
+      "unit": "m^2"
+    }
+  ]
+}

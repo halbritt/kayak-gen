@@ -1,0 +1,55 @@
+{
+  "baseline": "92238cbe165f965e0c5f68c75317073d471f064f97c77d0557afa908beae2b68",
+  "campaign": "synthetic-touring-release",
+  "candidates": {
+    "touring": {
+      "design": "40f3f53617d3fabd3fd758224fa1391dfafcccb616b38bc8ba9a114498140b84",
+      "qualification": {
+        "candidate_references": {
+          "overall-beam": "design-overall-beam",
+          "wetted-area": "design-wetted-area"
+        },
+        "packet": {
+          "path": "qualification.json",
+          "sha256": "e31dd014509c6d45252cea0b8050a450281e0584eab7c13ca1f0beb750fd5dc6"
+        }
+      },
+      "stage1": {
+        "path": "stage1.json",
+        "sha256": "f8f4e970c04e3afc06780a91c1e5b7119797723fe51bfb2d8f6e8e8574806a16"
+      },
+      "stage2": {
+        "path": "stage2.json",
+        "sha256": "eb491881c604ec36a1892516e63ada7d2099bd088a60c3234af696b7a1d5dd11"
+      }
+    }
+  },
+  "conditions": "Analytic scalar examples at the stated load, rounded to four or five decimal places.",
+  "method_inputs": {
+    "brief": {
+      "path": "brief.json",
+      "sha256": "4ce36067a0e837501853278b09d55d1075d37c8745fc289c83455242f013ab59"
+    },
+    "registry": {
+      "path": "registry.json",
+      "sha256": "14652041f4e71b29b888ed7886d3bee42eb172a9a40a9d4f9e3b6215173a0b76"
+    }
+  },
+  "schema_version": "1",
+  "stage1_gates": {
+    "wetted-area": {
+      "comparison": "le",
+      "limit": 2.499,
+      "unit": "m^2"
+    }
+  },
+  "stage1_method": "analytic_scalar_control",
+  "stage2_gates": {
+    "overall-beam": {
+      "comparison": "le",
+      "limit": 0.618,
+      "unit": "m"
+    }
+  },
+  "stage2_method": "analytic_scalar_control"
+}

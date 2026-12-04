@@ -1,0 +1,241 @@
+{
+  "references": [
+    {
+      "comparison_permitted": true,
+      "conditions": {
+        "load": {
+          "cargo_mass_kg": 2.0,
+          "components": [],
+          "hull_mass_kg": 16.0,
+          "kg_above_keel_m": 0.25,
+          "kg_reference": "keel",
+          "kg_reference_value_m": null,
+          "name": "example",
+          "paddler_mass_kg": 76.0,
+          "seat_height_above_keel_m": null,
+          "seawater_density_kg_m3": 1000.0
+        },
+        "method": "analytic_scalar_control",
+        "pose": "fixed",
+        "sinkage_m": 0,
+        "speed_knots": 0,
+        "trim_deg": 0
+      },
+      "format": "scalar_readings",
+      "frame": {
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "datum": "design_exterior",
+        "origin_m": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "unit": "m"
+      },
+      "hull": {
+        "path": "baseline.hull.json",
+        "sha256": "e826e0cd56ac414a40626b0e2313c9ec9c67134aba0093fc7a1ea51db03269dc"
+      },
+      "limitations": [
+        "Synthetic test of decision arithmetic."
+      ],
+      "origin": "Synthetic scalar control with declared fixture hull identity.",
+      "reference_id": "baseline-overall-beam",
+      "rights": {
+        "attribution": "Retain the repository LICENSE notice.",
+        "attribution_required": true,
+        "license_identifier": "MIT",
+        "redistribution_authorized": true,
+        "source_locator": "docs/examples/method-qualification/overall-beam.json"
+      },
+      "source": {
+        "path": "baseline-overall-beam.json",
+        "sha256": "93c09e79e0d7cf9321c22fd9f27cdb10922da7b7d878d11af190810c32b50e04"
+      },
+      "source_kind": "synthetic"
+    },
+    {
+      "comparison_permitted": true,
+      "conditions": {
+        "load": {
+          "cargo_mass_kg": 2.0,
+          "components": [],
+          "hull_mass_kg": 16.0,
+          "kg_above_keel_m": 0.25,
+          "kg_reference": "keel",
+          "kg_reference_value_m": null,
+          "name": "example",
+          "paddler_mass_kg": 76.0,
+          "seat_height_above_keel_m": null,
+          "seawater_density_kg_m3": 1000.0
+        },
+        "method": "analytic_scalar_control",
+        "pose": "fixed",
+        "sinkage_m": 0,
+        "speed_knots": 0,
+        "trim_deg": 0
+      },
+      "format": "scalar_readings",
+      "frame": {
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "datum": "design_exterior",
+        "origin_m": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "unit": "m"
+      },
+      "hull": {
+        "path": "design.hull.json",
+        "sha256": "652d393c45b899000240d731576e1f00ec1a1692a2a28a3a1acf52401615f639"
+      },
+      "limitations": [
+        "Synthetic test of decision arithmetic."
+      ],
+      "origin": "Synthetic scalar control with declared fixture hull identity.",
+      "reference_id": "design-overall-beam",
+      "rights": {
+        "attribution": "Retain the repository LICENSE notice.",
+        "attribution_required": true,
+        "license_identifier": "MIT",
+        "redistribution_authorized": true,
+        "source_locator": "docs/examples/method-qualification/overall-beam.json"
+      },
+      "source": {
+        "path": "design-overall-beam.json",
+        "sha256": "895f56e498358bf8a9b0cfec819e8562c983e7396a261579658fbe6c6d3c8ebc"
+      },
+      "source_kind": "synthetic"
+    },
+    {
+      "comparison_permitted": true,
+      "conditions": {
+        "load": {
+          "cargo_mass_kg": 2.0,
+          "components": [],
+          "hull_mass_kg": 16.0,
+          "kg_above_keel_m": 0.25,
+          "kg_reference": "keel",
+          "kg_reference_value_m": null,
+          "name": "example",
+          "paddler_mass_kg": 76.0,
+          "seat_height_above_keel_m": null,
+          "seawater_density_kg_m3": 1000.0
+        },
+        "method": "analytic_scalar_control",
+        "pose": "fixed",
+        "sinkage_m": 0,
+        "speed_knots": 0,
+        "trim_deg": 0
+      },
+      "format": "scalar_readings",
+      "frame": {
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "datum": "operating_waterplane",
+        "origin_m": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "unit": "m"
+      },
+      "hull": {
+        "path": "baseline.hull.json",
+        "sha256": "e826e0cd56ac414a40626b0e2313c9ec9c67134aba0093fc7a1ea51db03269dc"
+      },
+      "limitations": [
+        "Synthetic test of decision arithmetic."
+      ],
+      "origin": "Synthetic scalar control with declared fixture hull identity.",
+      "reference_id": "baseline-wetted-area",
+      "rights": {
+        "attribution": "Retain the repository LICENSE notice.",
+        "attribution_required": true,
+        "license_identifier": "MIT",
+        "redistribution_authorized": true,
+        "source_locator": "docs/examples/method-qualification/wetted-area.json"
+      },
+      "source": {
+        "path": "baseline-wetted-area.json",
+        "sha256": "5e2954bc11c063b3ef8de94473b51d81e1bdae0b31962b651a0f1852a7d354bb"
+      },
+      "source_kind": "synthetic"
+    },
+    {
+      "comparison_permitted": true,
+      "conditions": {
+        "load": {
+          "cargo_mass_kg": 2.0,
+          "components": [],
+          "hull_mass_kg": 16.0,
+          "kg_above_keel_m": 0.25,
+          "kg_reference": "keel",
+          "kg_reference_value_m": null,
+          "name": "example",
+          "paddler_mass_kg": 76.0,
+          "seat_height_above_keel_m": null,
+          "seawater_density_kg_m3": 1000.0
+        },
+        "method": "analytic_scalar_control",
+        "pose": "fixed",
+        "sinkage_m": 0,
+        "speed_knots": 0,
+        "trim_deg": 0
+      },
+      "format": "scalar_readings",
+      "frame": {
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "datum": "operating_waterplane",
+        "origin_m": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "unit": "m"
+      },
+      "hull": {
+        "path": "design.hull.json",
+        "sha256": "652d393c45b899000240d731576e1f00ec1a1692a2a28a3a1acf52401615f639"
+      },
+      "limitations": [
+        "Synthetic test of decision arithmetic."
+      ],
+      "origin": "Synthetic scalar control with declared fixture hull identity.",
+      "reference_id": "design-wetted-area",
+      "rights": {
+        "attribution": "Retain the repository LICENSE notice.",
+        "attribution_required": true,
+        "license_identifier": "MIT",
+        "redistribution_authorized": true,
+        "source_locator": "docs/examples/method-qualification/wetted-area.json"
+      },
+      "source": {
+        "path": "design-wetted-area.json",
+        "sha256": "e166dac95b63d45a5811913cf7b7e3ff75095745f4fb0ea747c5c50bdc6f1fba"
+      },
+      "source_kind": "synthetic"
+    }
+  ],
+  "schema_version": "1"
+}

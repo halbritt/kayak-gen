@@ -1,0 +1,21 @@
+{
+  "Cm": 0.85,
+  "Cp": 0.55,
+  "LCB_frac": 0.5,
+  "beam_oa_m": 0.57,
+  "beam_wl_m": null,
+  "bow_rake": 1.0,
+  "center_box_ratio": 0.33,
+  "deck_flatness": 8.0,
+  "deck_height_m": 0.23,
+  "distribution_v2": null,
+  "draft_m": 0.12,
+  "geometry_kind": "lofted",
+  "hull_class": null,
+  "length_m": 5.2,
+  "name": "Touring fixture",
+  "rocker_bow_m": 0.0,
+  "rocker_stern_m": 0.0,
+  "schema_version": "1",
+  "stern_rake": 1.0
+}

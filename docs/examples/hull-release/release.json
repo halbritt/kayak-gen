@@ -1,0 +1,36 @@
+{
+  "baseline": {
+    "path": "verification/baseline.hull.json",
+    "sha256": "e826e0cd56ac414a40626b0e2313c9ec9c67134aba0093fc7a1ea51db03269dc"
+  },
+  "design": {
+    "path": "verification/design.hull.json",
+    "sha256": "652d393c45b899000240d731576e1f00ec1a1692a2a28a3a1acf52401615f639"
+  },
+  "drawing_units": "m",
+  "edition": "fixture-r1",
+  "laminate": {
+    "path": "../laminate/split-shell.json",
+    "sha256": "1b698fd7f9473ceb65b74582f5e94985607b1c62d204cc72176dc4aba6e5db28"
+  },
+  "license": {
+    "path": "../../../LICENSE",
+    "sha256": "eb2c2cc0a4e09076d5f351219eb772c59b94a48c2c4476a59398d5b769dd77c2"
+  },
+  "profile": "computed_composite",
+  "schema_version": "hull-release-input/1",
+  "shell_state": "finished_trimmed_shell",
+  "stations": 11,
+  "tooling": {
+    "path": "../female-tool/split.json",
+    "sha256": "5dd3bbee5894964263eb68833d6049ef6cdb2df0fdb17bd6c963666e073ea9f1"
+  },
+  "verification": {
+    "contract": {
+      "path": "contract.json",
+      "sha256": "a229bc42b67d0653264b14e4e1dd44a48bb9e8f2fbd7b07cfb0624644d19785b"
+    },
+    "entrant": "touring",
+    "root": "verification"
+  }
+}

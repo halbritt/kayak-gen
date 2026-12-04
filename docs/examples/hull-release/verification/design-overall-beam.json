@@ -1,0 +1,9 @@
+{
+  "readings": [
+    {
+      "metric": "form.max_overall_beam_m",
+      "unit": "m",
+      "value": 0.59
+    }
+  ]
+}
