@@ -320,6 +320,8 @@ def test_tool_trim_evidence_controls_post_cure_mass_eligibility(tmp_path):
     shop = Shop.model_validate_json((EXAMPLE / "shop.json").read_bytes())
     g = {
         "schema_version": "female-tool/1",
+        "brief_sha256": profile.brief_sha256,
+        "brief_revision": profile.brief_revision,
         "hull_design_hash": hull.design_hash(),
         "status": "go",
         "process_capability": shop.tool.model_dump(),
@@ -336,6 +338,13 @@ def test_tool_trim_evidence_controls_post_cure_mass_eligibility(tmp_path):
     surface = json.loads((tmp_path / "trimmed/inner-sections.json").read_bytes())
     middle = next(row for row in surface["sections"] if row["station_fraction"] == 0.5)
     assert middle["cutout_perimeter_intervals"] and middle["installed_inner_arcs_yz_m"]
+    g["brief_sha256"] = "0" * 64
+    tool.write_text(json.dumps(g))
+    other_brief = build_laminate(
+        hull, EXAMPLE / "split-shell.json", tmp_path / "other-brief", tool_manifest=tool
+    )
+    assert other_brief["holds"] == ["tool brief identity differs from laminate brief"]
+    g["brief_sha256"] = profile.brief_sha256
     points[1][1] += 0.015
     g["files"]["trim.json"] = _evidence_file(tmp_path, "trim.json", trim)["sha256"]
     g["process_capability"]["max_cure_temperature_c"] = 50

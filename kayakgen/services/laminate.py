@@ -393,6 +393,11 @@ def build_laminate(
             or record.get("status") != "go"
         ):
             holds.append("tool manifest does not pass for the selected hull")
+        if (
+            record.get("brief_sha256") != spec.brief_sha256
+            or record.get("brief_revision") != spec.brief_revision
+        ):
+            holds.append("tool brief identity differs from laminate brief")
         trim_id = record.get("files", {}).get("trim.json")
         if trim_id is None:
             holds.append("tool trim evidence missing")
