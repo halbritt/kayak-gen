@@ -25,4 +25,4 @@ To repeat the 10.9 control, point the script at the preserved directory containi
 python docs/examples/hull-release/v18_control.py /path/to/v18/inputs ./v18-control
 ```
 
-The recorded run is in [v18-result.json](v18-result.json). The original winner cleared the archived finalist comparisons. At the aft deck station x = −2.72186194 m, the example tooling needed 2.31160961 µm of draw relief. The profile allows 2 µm. Staging retained the diagnostic and produced no complete revision.
+The recorded run is in [v18-result.json](v18-result.json). The original winner cleared the archived finalist comparisons. At the bow deck station x = −2.72186194 m, the example tooling needed 2.31160961 µm of draw relief. The profile allows 2 µm. Staging retained the diagnostic and produced no complete revision.
