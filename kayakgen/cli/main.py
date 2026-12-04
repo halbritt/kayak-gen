@@ -8,6 +8,7 @@ from typing import cast
 
 import typer
 
+from kayakgen.cli.construction_cli import female_tool, hull_release, laminate
 from kayakgen.cli.design_report_cli import design_report_command
 from kayakgen.cli.high_angle_gz import build_high_angle_gz_block, parse_heel_grid_deg
 from kayakgen.cli.migrate_geometry_cli import migrate_geometry_command
@@ -60,6 +61,9 @@ calibration_app = typer.Typer(
 )
 app.add_typer(calibration_app, name="calibration")
 app.add_typer(presearch_app, name="presearch")
+app.add_typer(hull_release, name="hull-release")
+app.command("female-tool")(female_tool)
+app.command("laminate")(laminate)
 app.add_typer(runs_app, name="runs")
 app.add_typer(stability_app, name="stability")
 app.command("sensitivity")(sensitivity_command)
