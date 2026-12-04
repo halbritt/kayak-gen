@@ -17,3 +17,5 @@ The supplied intent is direct-to-female-mold prepreg construction and a boat “
 | Which stages and resource limits may the team execute, and what is required for an on-water or public release decision? | Search admission, physical trials, comparative performance claims and publication. |
 
 The outputs available now are a traceable list of open decisions and reusable examples of brief compilation, finalist comparison, geometry, fit and release verification. A K1 requirements-to-check matrix depends on the selected rules, baseline and load cases. A K1 numerical ranking, mold design, material order, physical construction or publication needs its corresponding decisions.
+
+The [training K1 research and comparative trial](K1-TRAINER.md) proposes a starting hull class, weighing configuration and local race format for the training-first use case.
